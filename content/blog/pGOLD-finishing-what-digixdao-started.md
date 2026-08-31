@@ -29,7 +29,7 @@ Both companies stress the huge benefits of having onchain gold: it provides dire
 
 Centralized gold stablecoins come with heavy constraints, mostly stemming from the physical management of gold reserves: a synthetic asset tracking gold would deliver the core functionality users are looking for, without having to bear the cumbersome consequences of management and physical redemptions. Enter GOLDp.
 
-GOLDp, just like USDp, needs no trust placed in a counterparty, and makes no compromises. Backed by pETH, it is redeemable for its collateral without KYC or size requirements: it offers exposure to the price of 1 ounce of gold, onchain, with no intermediaries other than the Polaris protocol itself.
+GOLDp, just like USDp, needs no trust placed in a counterparty, and makes no compromises. In the shipped testnet design, it is backed by pETH and designed to be redeemable for that collateral without KYC or size requirements: it offers exposure to the price of 1 ounce of gold, onchain, with no intermediaries other than the Polaris protocol itself.
 
 ![Comparison of GOLDp with XAUT and PAXG across collateral, redemption, fees, decentralization and trust.](/infographics/pgold-vs-centralized-gold.png "GOLDp replaces physical custody and issuer controls with pETH collateral and permissionless redemption.")
 

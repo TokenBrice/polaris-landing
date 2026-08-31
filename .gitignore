@@ -9,6 +9,7 @@ output/
 # build scratch
 .blog-build-*
 .blog-backup-*
+*.css.staged
 
 # review captures
 *.log

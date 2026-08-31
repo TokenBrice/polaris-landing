@@ -6,7 +6,7 @@ author: "Polaris Team"
 authorId: "polaris"
 topic: "USDp"
 image: "/blog/pusd-no-counterparty-cover.png"
-coverAlt: "A dollar symbol centered in the Polaris star above the words No Counterparty, No Ceiling."
+coverAlt: "A dollar symbol centered in the Polaris star above the words No Counterparty, Designed Without a Ceiling."
 ---
 
 Stablecoin yield today is largely borrowed from offchain sources: T-bills, CEX lending, custodial strategies. That means counterparty risk, opaque mechanics and yields that don't scale with onchain activity. USDp is built differently.

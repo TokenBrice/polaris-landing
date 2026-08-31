@@ -134,7 +134,7 @@ But consider the full picture. Each conversion that dilutes POLAR holders simult
 
 **The dilution is productive**. Every unit of dilution corresponds to a concrete improvement in the protocol's fundamentals. This is structurally different from emission token models like CRV, where token inflation is disconnected from any direct corresponding protocol benefit. 
 
-There's also a natural ceiling: **conversion parameters are bounded by immutable ranges**. vePOLAR stewards can adjust the conversion rate within predefined limits and **they can even set it to zero, disabling conversion entirely**; but they cannot exceed the hard cap. The protocol cannot hyperinflate POLAR because the mechanism won't allow it. 
+Conversion parameters are confined within predefined protocol boundaries. vePOLAR stewards can adjust the conversion rate within those boundaries and **they can even set it to zero, disabling conversion entirely**; but they cannot move it beyond the protocol's predefined limits. This constrains POLAR issuance through conversion without relying on steward discretion. 
 
 Still, thanks to the stewardship control on the Dutch auction parameters and rebate, the mechanism can be finetuned to best fit the current market conditions. For the founding team specifically, this means progressive dilution as a structural guarantee, not a promise. The faster Polaris grows, the more attractive conversions become, the more POLAR is minted and the more the team's initial share is diluted. We addressed this directly in [the stewardship article](/blog/stewardship-not-governance/): we will be more than happy with a smaller share of a bigger pie.
 

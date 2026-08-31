@@ -160,27 +160,28 @@
      station. That is the headline, drawn literally: every star traces a
      circle about the mark, which never moves.
 
-     Trails come from never clearing the sky canvas — each frame lays a
-     near-transparent wash of the background over it, so old positions decay
-     into arcs the way a long exposure records them. Foreground bodies live
-     on a second canvas that IS cleared, so they stay crisp.            */
+     Trails come from never clearing a persistent sky layer — each frame lays
+     a near-transparent wash of the background over it, so old positions decay
+     into arcs the way a long exposure records them. Temporary sky light and
+     foreground bodies live on layers that ARE cleared, so they can resolve
+     cleanly while the ambient long exposure keeps accumulating.        */
   function initHero() {
     let sky = document.getElementById('heroSky');
     const fore = document.getElementById('heroFore');
     if (!sky || !fore) return;
 
     const actions = document.querySelector('.hero__actions');
-    let sctx, fctx, W, H, cx, cy, R, maxR, mark, guard, spread;
+    let sctx, tctx, ectx, fctx, W, H, cx, cy, R, maxR, mark, guard, spread;
+    const trailLayer = document.createElement('canvas');
+    const exposureLayer = document.createElement('canvas');
     let gsky = null, glTried = false;   // the WebGL2 sky, once granted
     const CAT = window.PolarisSky || null;   // the real star catalogue
     const stars = [];
     const exposureStars = [];  // bright subset used by the short long-exposure beat
     const falls = [];
     const rings = [];            // absorption ripples in the orbital plane
-    let charge = 0;              // bloom accumulated as matter is absorbed
     let washTick = 0;
     let boot = 0;                // pre-roll steps still to consume
-    let ignited = false;
     let quality = 1;             // sheds stars under thermal or frame-time pressure
     let pressureQuality = 1, frameQuality = 1;
     let frameMean = 1 / 60, slowFor = 0, fastFor = 0;
@@ -313,9 +314,12 @@
         // build() sizes only `fore`; the sky owns its own backing store and
         // must be refit here or a resize leaves it stale and smeared
         sctx = fitCanvas(sky).ctx;
+        fitFallbackLayer(trailLayer);
+        fitFallbackLayer(exposureLayer);
         // prime the sky so the first frames decay from black, not transparency
-        sctx.fillStyle = `rgb(${ABYSS})`;
-        sctx.fillRect(0, 0, W, H);
+        tctx.fillStyle = `rgb(${ABYSS})`;
+        tctx.fillRect(0, 0, W, H);
+        ectx.clearRect(0, 0, W, H);
         /* Pre-roll one trail-length of rotation so the long exposure exists
            from the very first paint — the sky was turning before you arrived.
            The walk runs from the past (larger phase) down into now, and a
@@ -329,6 +333,29 @@
           while (boot > 0) { skyPhase -= SPIN / 60; drawSky(skyPhase); boot--; }
         }
       }
+    }
+
+    /* The visible fallback canvas is only a compositor. Ambient trails own
+       one persistent offscreen surface; the compressed turn owns another
+       that is cleared on every frame. Keeping their backing stores identical
+       to the display avoids a second resample at high device densities. */
+    function fitFallbackLayer(layer) {
+      if (layer.width !== sky.width) layer.width = sky.width;
+      if (layer.height !== sky.height) layer.height = sky.height;
+      const ctx = layer.getContext('2d');
+      ctx.setTransform(sky.width / W, 0, 0, sky.height / H, 0, 0);
+      if (layer === trailLayer) tctx = ctx;
+      else ectx = ctx;
+    }
+
+    function compositeSky() {
+      if (!sctx || !tctx || !ectx) return;
+      sctx.save();
+      sctx.setTransform(1, 0, 0, 1, 0, 0);
+      sctx.clearRect(0, 0, sky.width, sky.height);
+      sctx.drawImage(trailLayer, 0, 0);
+      sctx.drawImage(exposureLayer, 0, 0);
+      sctx.restore();
     }
 
     /* The sky claims its renderer lazily, on first visibility — WebGL2
@@ -374,8 +401,8 @@
     function drawSky(spin) {
       if (++washTick >= WASH_EVERY) {
         washTick = 0;
-        sctx.fillStyle = `rgba(${ABYSS}, ${WASH})`;
-        sctx.fillRect(0, 0, W, H);
+        tctx.fillStyle = `rgba(${ABYSS}, ${WASH})`;
+        tctx.fillRect(0, 0, W, H);
       }
 
       for (const st of stars) {
@@ -383,28 +410,30 @@
         const x = cx + Math.cos(th) * st.r;
         const y = cy + Math.sin(th) * st.r;
         if (x < -2 || x > W + 2 || y < -2 || y > H + 2) continue;
-        sctx.fillStyle = st.col;
-        sctx.fillRect(x, y, st.s, st.s);
+        tctx.fillStyle = st.col;
+        tctx.fillRect(x, y, st.s, st.s);
       }
     }
 
-    /* Canvas2D cannot ask a shader for a second analytic arc, so its
-       brightest stars draw the same growing exposure directly. The quiet
-       ambient accumulation continues underneath and takes over as this
-       layer fades. */
+    /* Canvas2D cannot ask a shader for a second analytic arc, so its brightest
+       stars draw the same growing exposure on a transient surface. It is
+       rebuilt at the current gain every frame, which makes release an actual
+       fade instead of baking progressively dimmer circles into the trails. */
     function drawCompressedExposure(spin, arc, gain) {
-      if (!sctx || arc <= 0 || gain <= 0) return;
-      sctx.save();
-      sctx.lineCap = 'round';
+      if (!ectx) return;
+      ectx.clearRect(0, 0, W, H);
+      if (arc <= 0 || gain <= 0) return;
+      ectx.save();
+      ectx.lineCap = 'round';
       for (const st of exposureStars) {
         const th = st.a + spin;
-        sctx.beginPath();
-        sctx.arc(cx, cy, st.r, th, th + arc);
-        sctx.strokeStyle = `rgba(${STAR}, ${(gain * (0.08 + st.b * 0.34)).toFixed(3)})`;
-        sctx.lineWidth = Math.max(0.8, st.s * 0.62);
-        sctx.stroke();
+        ectx.beginPath();
+        ectx.arc(cx, cy, st.r, th, th + arc);
+        ectx.strokeStyle = `rgba(${STAR}, ${(gain * (0.08 + st.b * 0.34)).toFixed(3)})`;
+        ectx.lineWidth = Math.max(0.8, st.s * 0.62);
+        ectx.stroke();
       }
-      sctx.restore();
+      ectx.restore();
     }
 
     function spawnFall() {
@@ -416,7 +445,7 @@
       });
     }
 
-    function drawFore(t, dt, ox, oy, holdMark) {
+    function drawFore(t, dt, ox, oy) {
       fctx.clearRect(0, 0, W, H);
       /* the orbital plane breathes with the pointer; the mark does not —
          the page's one idea, testable by the visitor's own hand */
@@ -501,7 +530,6 @@
         p.rad -= p.vr * R * dt;
         if (p.rad <= R * 1.1) {
           falls.splice(i, 1);
-          charge = Math.min(1, charge + 0.3);
           // the same ring language as the burns landing on the chart below
           rings.push({ t0: t });
           continue;
@@ -538,39 +566,26 @@
       /* ── the fixed point — anchored to the true centre, always ── */
       fctx.save();
       fctx.translate(cx, cy);
-      charge = Math.max(0, charge - dt * 0.7);
-      if (holdMark) charge = 0;
-
-      /* the ignition beat: the mark waits as an ember while the headline
-         sets, and lights as "that doesn't move." lands — the words stop
-         describing the scene and are demonstrated by it */
-      let lit = 1;
-      if (!reduced && !holdMark) {
-        lit = clamp((t - 1.15) / 0.5, 0, 1);
-        lit = 1 - (1 - lit) ** 3;
-        if (!ignited && lit === 1) { ignited = true; charge = Math.min(1, charge + 0.45); }
-      }
-      const glow = (0.9 + charge * 0.35) * (0.1 + 0.9 * lit);
 
       /* held tight — a wide halo floods the innermost arcs, the only
          evidence the rotation has a centre; the mark must not erase
-         the geometry that makes its fixed position legible */
+         the geometry that makes its fixed position legible. Its luminance,
+         like its geometry, is invariant while the surrounding sky moves. */
       const halo = fctx.createRadialGradient(0, 0, R * 0.2, 0, 0, R * 3);
-      halo.addColorStop(0, `rgba(${STAR}, ${0.09 * glow})`);
-      halo.addColorStop(0.3, `rgba(${STAR}, ${0.028 * glow})`);
+      halo.addColorStop(0, `rgba(${STAR}, 0.081)`);
+      halo.addColorStop(0.3, `rgba(${STAR}, 0.0252)`);
       halo.addColorStop(1, `rgba(${STAR}, 0)`);
       fctx.beginPath();
       fctx.arc(0, 0, R * 3, 0, TAU);
       fctx.fillStyle = halo;
       fctx.fill();
 
-      // the mark stays solid; absorption drives the bloom around it, not its body
-      fctx.fillStyle = `rgba(250, 246, 238, ${(0.12 + 0.85 * lit).toFixed(3)})`;
-      fctx.shadowColor = `rgba(${STAR}, ${0.4 * glow})`;
-      fctx.shadowBlur = R * 0.5 * lit;
+      fctx.fillStyle = 'rgba(250, 246, 238, 0.97)';
+      fctx.shadowColor = `rgba(${STAR}, 0.36)`;
+      fctx.shadowBlur = R * 0.5;
       fctx.fill(mark);
       // second pass tightens the bloom the way the brand's shiny mark reads
-      fctx.shadowBlur = R * 0.18 * lit;
+      fctx.shadowBlur = R * 0.18;
       fctx.fill(mark);
       fctx.shadowBlur = 0;
       fctx.restore();
@@ -679,7 +694,6 @@
       const turnGain = turnAge < 0 || reduced ? 0
         : releaseAge <= 0 ? 1
           : clamp(1 - releaseAge / TURN_RELEASE, 0, 1);
-      const holdMark = turnGain > 0;
       if (gsky) {
         // trail length eases toward the current speed, so a fling stretches
         // the arcs and they relax after — the churn payoff, in the shader
@@ -688,12 +702,13 @@
       } else if (sctx) {
         drawSky(skyPhase);
         drawCompressedExposure(skyPhase, turnArc, turnGain);
+        compositeSky();
       }
       if (turnEl && !turnShown && turnAge >= TURN_GROW) {
         turnShown = true;
         turnEl.classList.add('is-in');
       }
-      drawFore(t, dt, mx * 0.4, my * 0.4, holdMark);
+      drawFore(t, dt, mx * 0.4, my * 0.4);
       if (!reduced) sampleFrameTime(dt);
     }
 

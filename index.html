@@ -91,7 +91,7 @@
 </header>
 
 <aside class="status" role="note">
-  <p>Polaris is live on the Sepolia public testnet. Testnet assets have no monetary value, no production redemption, and no mainnet claim.</p>
+  <p>Polaris is live on the Sepolia public testnet. Testnet assets have no monetary value, no production redemption, and no mainnet claim. A Sepolia faucet is available in the app dashboard.</p>
   <a class="status__link" href="https://app.testnet.polarisfinance.io" rel="noopener">Try Polaris on Sepolia</a>
 </aside>
 
@@ -162,14 +162,14 @@
       </h2>
     </header>
     <ol class="vectors">
-      <li class="vector" data-reveal data-reveal-delay="1">
-        <p class="vector__problem">More ETH is entering staking while Ethereum's issuance curve is designed to bend down. Issuance cannot be the only engine for ETH-denominated yield.</p>
+      <li class="vector vector--peth" data-reveal data-reveal-delay="1">
+        <p class="vector__problem"><img class="vector__cue" src="assets/tokens/peth.webp" alt="" width="40" height="40" decoding="async">Roughly a third of all ETH in existence is locked in staking—a concentration Vitalik has flagged as one of Ethereum's biggest risks. As issuance bends down, ETH needs a yield engine beyond staking.</p>
         <h3 class="vector__answer">Polaris makes pETH a scalable ETH yield engine outside staking.</h3>
         <p class="vector__detail">pETH keeps its collateral and floor denominated in ETH. Bonding-curve activity and one-way pETH→POLAR conversions collect fees; the Fee Router burns collected pETH at the floor, turning Polaris usage—not Ethereum's growth by itself—into additional ETH-denominated backing.</p>
-        <a class="vector__link" href="/blog/bull-case/">Read the bull case for pETH</a>
+        <a class="vector__link" href="/blog/path-to-the-north-star/">Why Ethereum needs yield beyond staking</a>
       </li>
-      <li class="vector" data-reveal data-reveal-delay="2">
-        <p class="vector__problem">USDC and USDT dominate stablecoin liquidity. Their centralized issuers can influence fork choice and export activity to issuer-controlled chains.</p>
+      <li class="vector vector--usdp" data-reveal data-reveal-delay="2">
+        <p class="vector__problem"><img class="vector__cue" src="assets/tokens/usdp.webp" alt="" width="40" height="40" loading="lazy" decoding="async">USDC and USDT dominate stablecoin liquidity. Their centralized issuers can influence fork choice and export activity to issuer-controlled chains.</p>
         <h3 class="vector__answer">Polaris lets trustless stablecoins scale from raw ETH.</h3>
         <p class="vector__detail">Immutable settlement code captures ETH as pETH, then lets users issue counterparty-free pAssets from overcollateralized pETH-backed positions. USDp and GOLDp share the same onchain reserve without relying on a centralized issuer.</p>
         <a class="vector__link" href="/blog/why-polaris/">Why trustless pAssets matter</a>
@@ -391,9 +391,16 @@
       </h2>
     </header>
 
-    <p class="section__cap" data-reveal>
-      Stewards cannot add collateral, modify the bonding curve, or change liquidation mechanisms. They retain interest-rate splits, POLAR conversion parameters, faulty-oracle replacement, flow-recipient whitelisting or removal, and flow-weight adjustments within predefined protocol boundaries. <a class="link" href="https://docs.polaris.finance/risks" rel="noopener">Review the protocol risks.</a>
-    </p>
+    <div class="stewardship" data-reveal>
+      <div class="stewardship__side">
+        <h3>The core cannot</h3>
+        <p>Stewards cannot add collateral, modify the bonding curve, or change liquidation mechanisms.</p>
+      </div>
+      <div class="stewardship__side">
+        <h3>Stewards can</h3>
+        <p>They retain interest-rate splits, POLAR conversion parameters, faulty-oracle replacement, flow-recipient whitelisting or removal, and flow-weight adjustments—within predefined protocol boundaries.</p>
+      </div>
+    </div>
 
     <!-- each clause opens the docs section that enforces it — a claim you
          can click is a spec, a claim you can't is copy -->
@@ -418,7 +425,11 @@
     <svg class="closing__mark" viewBox="0 0 28 28" data-reveal aria-hidden="true"><use href="#emblem"/></svg>
     <h2 class="closing__title" data-reveal data-reveal-delay="1">Use the protocol. Inspect the rules.</h2>
     <div class="closing__actions" data-reveal data-reveal-delay="2">
-      <a class="btn btn--solid btn--lg" href="https://docs.polaris.finance" rel="noopener">
+      <a class="btn btn--solid btn--lg" href="https://app.testnet.polarisfinance.io" rel="noopener">
+        Open the testnet app
+        <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn--ghost btn--lg" href="https://docs.polaris.finance" rel="noopener">
         Inspect the protocol
         <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>

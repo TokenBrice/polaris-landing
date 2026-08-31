@@ -1,5 +1,15 @@
 # Design System
 
+## Scope
+
+This file governs the **web surface**: `index.html`, `styles.css`, `blog.css`,
+`app.js`, `hero-gl.js` and the generated blog. It is fluid, motion-bearing and
+responsive, and it is not the system used for standalone branded imagery.
+
+Slides, social graphics, diagrams, infographics and OG cards are governed by
+the Polaris Visual Kit in `brand/` — a different palette and display face by
+design. See `AGENTS.md` for the split and `brand/AGENTS.md` for those rules.
+
 ## Overview
 
 Polaris is a celestial mechanism brand: a fixed point that makes a moving financial system legible. The publication uses a two-material system called **Night Field → Evidence Paper**. Discovery, thesis, and identity live on the dark field; sustained reading and proof live on a solid starlight surface.

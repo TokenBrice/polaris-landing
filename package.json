@@ -2,7 +2,10 @@
   "name": "polaris-landing",
   "private": true,
   "type": "module",
-  "scripts": { "blog": "node scripts/build-blog.mjs" },
+  "scripts": {
+    "blog": "node scripts/build-blog.mjs",
+    "brand": "node scripts/build-brand-tokens.mjs"
+  },
   "devDependencies": {
     "marked": "^16.0.0",
     "yaml": "^2.9.0"

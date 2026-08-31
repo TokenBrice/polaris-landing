@@ -21,6 +21,8 @@ blog/           generated pages + feed.xml — do not edit by hand
 sitemap.xml     generated alongside the blog
 robots.txt      crawl policy + sitemap pointer
 scripts/build-blog.mjs  the generator
+scripts/build-brand-tokens.mjs  brand token projection
+brand/          Polaris Visual Kit, pinned submodule — never deployed
 assets/
   symbol.svg    brand mark (source of truth for the favicon and canvas paths)
   full-logo.svg wordmark
@@ -28,6 +30,7 @@ assets/
   tokens/*.webp per-asset marks, resized from the 1000px brand PNGs
   blog/*.png    post cover images (frontmatter `image`)
   infographics/*.webp  in-article diagrams
+  brand/tokens.css  generated from brand/ — authoring aid, not shipped
 ```
 
 ## Blog
@@ -81,7 +84,8 @@ Then open <http://localhost:4321>.
 ## Deploy
 
 Upload the directory as-is to any static host (Cloudflare Pages, Netlify,
-S3+CDN, nginx). Two things to set before going live:
+S3+CDN, nginx), **excluding `brand/`** — see "Brand assets". Three things to
+set before going live:
 
 1. `<link rel="canonical">` and `og:image` in `index.html` point at
    `https://polaris.finance/` — adjust both if the site ships on another
@@ -89,10 +93,38 @@ S3+CDN, nginx). Two things to set before going live:
    any hero change (1200×630, nav and cue hidden).
 2. Serve `assets/` with a long `Cache-Control`; `index.html` should be
    short-lived or revalidated.
+3. Exclude `brand/` from the upload. It is a checkout of the private visual
+   kit and ships Season Mix as a *TRIAL* cut, so publishing it would expose
+   font files the licence may not permit us to distribute. Nothing in the
+   deployed site references it.
 
 Fonts are self-hosted: Hedvig Letters Serif and Inter ship as subset woff2
 files in `assets/fonts/` and are preloaded from `index.html`. No third-party
 font origin is contacted at runtime.
+
+## Brand assets
+
+The site's own visual system lives in `DESIGN.md`. Standalone branded imagery
+— slides, social graphics, diagrams, infographics, OG cards — is governed
+instead by the Polaris Visual Kit, pinned as a submodule at `brand/`:
+
+```sh
+git submodule update --init brand      # after cloning (private repo; needs access)
+git submodule update --remote brand    # take a newer kit version
+npm run brand                          # regenerate assets/brand/tokens.css
+npm run brand -- --check               # fail if the generated file is stale
+```
+
+`npm run brand` projects `brand/polaris-brand-tokens.json` into
+`assets/brand/tokens.css` as `--pol-*` custom properties plus one class per
+canonical type role, so a slide or diagram never carries a hand-typed hex or
+font size. The output is committed and content-addressed against the source
+JSON: bumping the submodule to a version with different token values makes
+`--check` fail until it is regenerated and reviewed.
+
+The kit's palette and display face are intentionally not the website's. See
+`AGENTS.md` for the boundary — the landing page is not to be repaletted to kit
+tokens without a designer decision and a Season Mix production licence.
 
 ## Design notes
 

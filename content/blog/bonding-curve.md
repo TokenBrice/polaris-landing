@@ -113,7 +113,7 @@ The main difference in terms of exposure is the price risk with pETH which will 
 
 **stETH is a prime asset, don’t get us wrong; but it cannot guarantee liquidity**. By default, withdrawing stETH takes 6 days. To hedge this, Lido has developed strong liquidity pools for stETH on various DEXes and chains; yet as massive as they can be, they are not guaranteed: for whatever reason, be it a panic or something else, **liquidity can evaporate if liquidity providers decide to not supply anymore**.
 
-On the other hand, **pETH needs no** **external parties to act as liquidity providers: it is backed by ETH, and redeemable eventually in massive size for it**, as the ETH supply deposited in the bonding curve grows. The floor price provides another layer of guarantee: “in the worst possible outcome, I know that at least, I’d get X ETH per pETH”. We have a term for the coverage offered by the floor price, the “Floor ratio”, expressed in %, and expliciting the share of the current market price that is covered by the floor price (Floor ratio \<100%).
+On the other hand, **pETH needs no** **external parties to act as liquidity providers: the mechanism is designed to back it with ETH and eventually support redemption for that ETH in massive size**, as the ETH supply deposited in the bonding curve grows. The floor price provides another layer of guarantee: “in the worst possible outcome, I know that at least, I’d get X ETH per pETH”. We have a term for the coverage offered by the floor price, the “Floor ratio”, expressed in %, and expliciting the share of the current market price that is covered by the floor price (Floor ratio \<100%).
 
 ![Market price above a rising floor, illustrating a 55% floor ratio and 45% maximum drawdown.](/infographics/floor-ratio-explainer.png "The floor ratio measures how much of pETH's market price is protected by the floor.")
 
@@ -139,9 +139,9 @@ The bonding curve is more than a mechanism: it's the foundation that makes Polar
 
 From a single primitive, we get:
 
-1. **pETH**: collateral with an ever-rising floor price and guaranteed liquidity  
+1. **pETH**: collateral with an ever-rising floor price and protocol-native bonding-curve liquidity  
 2. **ETH Loans**: non-liquidatable leverage for ETH-native users  
-3. **Protocol value capture**: every interaction pushes the floor higher  
+3. **Protocol value capture**: bonding curve swap fees, Reserve Loan fees and pETH→POLAR conversions collect pETH; the Fee Router burns that pETH at the floor, raising it  
 4. **DeFi composability**: a collateral asset that money markets can trust
 
 stETH proved that liquid staking could become a DeFi primitive (well, wstETH). pETH takes the next step: a collateral that doesn't depend on external liquidity providers, doesn't require 6-day withdrawal windows and offers a mathematically enforced price floor.

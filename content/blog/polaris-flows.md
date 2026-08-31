@@ -108,7 +108,7 @@ Before we get to the game theory, a side-by-side. The structural differences bet
 | **Reward recipient** | Whoever farms the gauge fastest | Contracts whose users produced the fees |
 | **Alignment** | Rewards lobbying, visibility and vested interests | Rewards capture and usage |
 | **Governance load** | Epoch votes, weight wars, constant bribe markets | One onboarding vote per participant |
-| **Sustainability** | Dries up when emissions or token price lower | Scales with protocol activity forever |
+| **Sustainability** | Dries up when emissions or token price lower | Designed to scale with protocol activity for as long as revenue continues |
 
 The gauge model isn't entirely broken. It's what built Curve, Balancer and Aerodrome, and those are legitimate achievements. But it requires a constant emission of the token which wasn't a fit for Polaris. POLAR emisssions exists, but only through the Conversion mechanism which strengthen the whole ecoystem.
 
@@ -185,7 +185,7 @@ Every new POLAR ⇒ pETH collected by the conversion ⇒ Fee Router floor burn �
 
 The alignment tightens. The spotlight comes fully back to conversions, which is where it should have been all along. And the flywheel closes: deposits bring pETH, pETH backs CDPs, CDPs pay interest, interest feeds Flows, Flows make integrators want to capture more pETH and USDp, that capture brings more deposits. Growth in any part of the system now directly feeds yield to every other part, without a single POLAR being emitted along the way.
 
-## The Eternal Immutable Engine, Carefully Stewarded
+## An Immutable Engine, Designed to Endure
 
 Flows are elegant, yet intricate. They solve ecosystem incentivization, one of the hardest problems in DeFi, while placing minimal weight on stewards' shoulders. In normal circumstances, stewards have nothing to do. The Flows just flow. Stewards step in only to onboard a new participant, adjust a weight following a successful negotiation or swing the hammer on a rogue one.
 
@@ -193,6 +193,6 @@ The whole team fell in love with this design because it embodies Polaris's philo
 
 Structure over trust, once again. Incentive allocation, something DeFi has historically handled through relationships, governance votes and reputation, is reduced to an auditable formula running on immutable contracts. The distribution is denominated in the assets users actually care about. The stewardship load is bounded to the few moments where human judgment is load-bearing. And the only way to mint POLAR is still to strengthen the core collateral.
 
-The Flows are Polaris's Eternal Engine: they will provide, and the stewards are its keepers.
+The Flows are designed as Polaris's enduring engine: protocol revenue powers their distributions, and the stewards are its keepers.
 
 *This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.*
