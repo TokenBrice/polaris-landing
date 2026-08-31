@@ -28,13 +28,14 @@ sky. The kit was not authored for it, and the two share **no** tokens:
 | Light surface | `BG • Yacht` `#F9FCFE` | `--star` `#f2ebdb`, slab `#ece5d5` |
 | Display face | Season Mix-TRIAL | Hedvig Letters Serif |
 | Weights | Regular + Bold only | 300–500 (see "Weight register" below) |
-| Accents | Shine, Blue, 7 Utility colors | 6 protocol asset colors |
+| Accents | Shine, Blue, 7 Utility colors | 7 protocol asset colors |
 
 Therefore, when working on the site:
 
 - **Do not** repalette it to kit tokens, swap Hedvig Letters Serif for Season
   Mix, drop `font-weight: 300`, or remove the protocol accent colors
-  (`--peth`, `--usdp`, `--goldp`, `--polar`, `--fpeth`, `--vpeth`). Those
+  (`--peth`, `--usdp`, `--goldp`, `--polar`, `--fpeth`, `--vpeth`,
+  `--chfp`). Those
   accents carry meaning in the charts and in `hero-gl.js`.
 - That change is a full rebrand, is out of scope, and is additionally blocked
   on a Season Mix production licence.
