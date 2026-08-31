@@ -3,6 +3,7 @@ node_modules/
 
 # tool + agent session residue
 .playwright-mcp/
+.playwright-cli/
 .impeccable/
 output/
 

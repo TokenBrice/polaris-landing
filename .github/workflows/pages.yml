@@ -46,8 +46,14 @@ jobs:
             $base = $ENV{BASE_PATH};
             next unless length $base;
             s{(?<=["\x27=(\s])/(assets|blog)/}{$base/$1/}g;
+            s{(?<=["\x27=(\s])/(styles\.css|blog\.css)(?=["\x27])}{$base/$1}g;
             s{(?<=["\x27])/(?=["\x27])}{$base/}g;
           ' {} +
+
+          if grep -REn '(href|src)="/(assets|blog|styles\.css|blog\.css)' _site --include='*.html'; then
+            echo 'Found an unprefixed root-relative site URL in the Pages artifact.' >&2
+            exit 1
+          fi
 
       - name: Upload the Pages artifact
         uses: actions/upload-pages-artifact@v5
