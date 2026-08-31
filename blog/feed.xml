@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Polaris field notes</title>
+  <link>https://polaris.finance/blog/</link>
+  <description>Mechanism design, protocol research, and the evidence behind Polaris.</description>
+  <language>en</language>
+  <lastBuildDate>Mon, 27 Apr 2026 00:00:00 GMT</lastBuildDate>
+  <atom:link href="https://polaris.finance/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>The Path to the North Star</title>
+    <link>https://polaris.finance/blog/path-to-the-north-star/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/path-to-the-north-star/</guid>
+    <pubDate>Mon, 27 Apr 2026 00:00:00 GMT</pubDate>
+    <category>Team &amp; mission</category>
+    <description>Putting the De back into DeFi: a personal account of the path that led us here, and the one ahead.</description>
+  </item>
+  <item>
+    <title>Sustaining the Ecosystem: pETH &amp; pUSD Flows</title>
+    <link>https://polaris.finance/blog/polaris-flows/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/polaris-flows/</guid>
+    <pubDate>Mon, 13 Apr 2026 00:00:00 GMT</pubDate>
+    <category>Ecosystem incentives</category>
+    <description>How Polaris replaces emission-style incentives with an autonomous, hard-asset distribution system to sustain the pETH and pAssets ecosystems.</description>
+  </item>
+  <item>
+    <title>The Bull Case for Polaris</title>
+    <link>https://polaris.finance/blog/bull-case/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/bull-case/</guid>
+    <pubDate>Fri, 20 Mar 2026 00:00:00 GMT</pubDate>
+    <category>Polaris thesis</category>
+    <description>Polaris spent two years building fully onchain, counterparty-free infrastructure while others wrapped TradFi yield. Here's what that leads to.</description>
+  </item>
+  <item>
+    <title>Burn pETH, Mint POLAR: The Conversion Mechanism</title>
+    <link>https://polaris.finance/blog/burn-pETH-mint-POLAR/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/burn-pETH-mint-POLAR/</guid>
+    <pubDate>Tue, 10 Mar 2026 00:00:00 GMT</pubDate>
+    <category>POLAR mechanics</category>
+    <description>How a single primitive connects Polaris' three engines, and why every conversion strengthens the protocol.</description>
+  </item>
+  <item>
+    <title>Stewardship, not Governance</title>
+    <link>https://polaris.finance/blog/stewardship-not-governance/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/stewardship-not-governance/</guid>
+    <pubDate>Tue, 03 Mar 2026 00:00:00 GMT</pubDate>
+    <category>Protocol stewardship</category>
+    <description>Governance fails because of structure, not people. Here's how stewardship fixes the structure. Stewardship introduces a philosophy where structure safeguards continuity and ethical responsibility.</description>
+  </item>
+  <item>
+    <title>pGOLD: Finishing What DigixDAO Started</title>
+    <link>https://polaris.finance/blog/pGOLD-finishing-what-digixdao-started/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/pGOLD-finishing-what-digixdao-started/</guid>
+    <pubDate>Tue, 24 Feb 2026 00:00:00 GMT</pubDate>
+    <category>pAssets</category>
+    <description>How pGOLD breaks the XAUT/PAXG duopoly without touching a single gold bar.</description>
+  </item>
+  <item>
+    <title>pUSD: No Counterparty, No Ceiling</title>
+    <link>https://polaris.finance/blog/pusd-no-counterparty/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/pusd-no-counterparty/</guid>
+    <pubDate>Wed, 18 Feb 2026 00:00:00 GMT</pubDate>
+    <category>pUSD</category>
+    <description>How pUSD delivers counterparty-free yield that scales with protocol adoption, and the ecosystem taking shape around it.</description>
+  </item>
+  <item>
+    <title>The Bonding Curve: Polaris' Secret Weapon</title>
+    <link>https://polaris.finance/blog/bonding-curve/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/bonding-curve/</guid>
+    <pubDate>Mon, 09 Feb 2026 00:00:00 GMT</pubDate>
+    <category>pETH mechanics</category>
+    <description>How a single mechanism enables pETH's rising floor, guaranteed liquidity and protocol-wide value capture.</description>
+  </item>
+  <item>
+    <title>CDPs Mint Dollars. Polaris Mints Anything</title>
+    <link>https://polaris.finance/blog/polaris-mints-anything/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/polaris-mints-anything/</guid>
+    <pubDate>Mon, 02 Feb 2026 00:00:00 GMT</pubDate>
+    <category>StablecoinOS</category>
+    <description>From Maker to Liquity, CDP models shaped DeFi lending. Polaris takes the blueprint further with pETH, self-adjusting rates and a factory for stablecoins pegged to anything.</description>
+  </item>
+  <item>
+    <title>Why Polaris?</title>
+    <link>https://polaris.finance/blog/why-polaris/</link>
+    <guid isPermaLink="true">https://polaris.finance/blog/why-polaris/</guid>
+    <pubDate>Wed, 21 Jan 2026 00:00:00 GMT</pubDate>
+    <category>Stablecoins</category>
+    <description>Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.</description>
+  </item>
+</channel>
+</rss>

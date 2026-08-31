@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# tool + agent session residue
+.playwright-mcp/
+.impeccable/
+output/
+
+# build scratch
+.blog-build-*
+.blog-backup-*
+
+# review captures
+*.log
+/blog-index.png
+/home.png
+/post.png
+/post-table.png
+/page-*.yml
+
+# os
+.DS_Store

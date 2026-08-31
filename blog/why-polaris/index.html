@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Polaris? — Polaris</title>
+<meta name="description" content="Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.">
+<meta property="og:title" content="Why Polaris? — Polaris">
+<meta property="og:description" content="Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://polaris.finance/blog/why-polaris/">
+<meta property="og:site_name" content="Polaris">
+<meta property="og:image" content="https://polaris.finance/assets/og.png">
+<meta property="og:image:alt" content="Polaris landing art with the fixed north star, protocol emblem and four core protocol properties.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Polaris landing art with the fixed north star, protocol emblem and four core protocol properties.">
+<meta name="theme-color" content="#08090c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://polaris.finance/blog/why-polaris/">
+<link rel="alternate" type="application/rss+xml" title="Polaris blog" href="/blog/feed.xml">
+<link rel="icon" href="/assets/symbol.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hedvig-letters-serif-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/blog.css">
+<meta property="article:published_time" content="2026-01-21">
+<meta property="article:section" content="Stablecoins">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why Polaris?","description":"Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.","datePublished":"2026-01-21","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@type":"Organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/why-polaris/"},"articleSection":"Stablecoins","wordCount":1215,"timeRequired":"PT6M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/og.png","width":1200,"height":630},"url":"https://polaris.finance/blog/why-polaris/"}</script>
+</head>
+<body class="blog">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="emblem" viewBox="0 0 28 28" fill="currentColor">
+    <path d="M1.47723 14.5265C5.20639 14.5265 7.07101 14.5264 8.54182 15.1356C10.5029 15.948 12.061 17.5061 12.8733 19.4672C13.4825 20.938 13.4825 22.8026 13.4825 26.5317V27.0399C13.4825 27.478 13.4825 27.697 13.4092 27.8067C13.3115 27.9529 13.1352 28.0259 12.9627 27.9916C12.8333 27.9659 12.6784 27.811 12.3687 27.5013L0.507713 15.6403C0.197997 15.3306 0.0431393 15.1757 0.0173975 15.0463C-0.0169249 14.8738 0.0560741 14.6975 0.202355 14.5998C0.312066 14.5265 0.531068 14.5265 0.969074 14.5265H1.47723Z"/>
+    <path d="M15.6403 27.4923C15.3306 27.802 15.1757 27.9569 15.0463 27.9826C14.8738 28.0169 14.6975 27.9439 14.5998 27.7976C14.5265 27.6879 14.5265 27.4689 14.5265 27.0309V26.5318C14.5265 22.8027 14.5264 20.938 15.1356 19.4672C15.9479 17.5061 17.506 15.948 19.4671 15.1356C20.9379 14.5264 22.8025 14.5265 26.5317 14.5265H27.0309C27.4689 14.5265 27.6879 14.5265 27.7976 14.5998C27.9439 14.6975 28.0169 14.8738 27.9826 15.0463C27.9569 15.1757 27.802 15.3306 27.4923 15.6403L15.6403 27.4923Z"/>
+    <path d="M27.5013 12.3687C27.811 12.6784 27.9659 12.8333 27.9916 12.9627C28.0259 13.1352 27.9529 13.3115 27.8067 13.4092C27.697 13.4825 27.478 13.4825 27.0399 13.4825H26.5317C22.8025 13.4825 20.9379 13.4825 19.4671 12.8733C17.506 12.061 15.9479 10.5029 15.1356 8.54182C14.5264 7.07101 14.5265 5.2064 14.5265 1.47723V0.969074C14.5265 0.531068 14.5265 0.312066 14.5998 0.202355C14.6975 0.0560741 14.8738 -0.0169249 15.0463 0.0173975C15.1757 0.0431393 15.3306 0.197998 15.6403 0.507714L27.5013 12.3687Z"/>
+    <path d="M13.4825 1.47723C13.4825 5.20639 13.4825 7.07101 12.8733 8.54182C12.061 10.5029 10.5029 12.061 8.54182 12.8733C7.07101 13.4825 5.2064 13.4825 1.47723 13.4825H0.960053C0.522048 13.4825 0.303045 13.4825 0.193335 13.4092C0.0470538 13.3115 -0.0259451 13.1352 0.00837721 12.9627C0.034119 12.8333 0.188977 12.6784 0.498694 12.3687L12.3687 0.498694C12.6784 0.188977 12.8333 0.034119 12.9627 0.00837721C13.1352 -0.0259451 13.3115 0.0470538 13.4092 0.193335C13.4825 0.303045 13.4825 0.522048 13.4825 0.960053V1.47723Z"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav nav--blog">
+  <nav class="nav__inner" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Polaris, home">
+      <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><use href="#emblem"/></svg>
+      <span class="brand__word">Polaris</span>
+    </a>
+    <a class="nav__link is-here" href="/blog/" aria-current="location">Blog</a>
+    <a class="nav__x" href="https://x.com/polarisfinance_" rel="noopener" aria-label="Polaris on X">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+    </a>
+    <a class="btn btn--ghost nav__cta" href="https://docs.polaris.finance" rel="noopener">
+      Read the docs
+      <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </nav>
+  <span class="nav__progress" aria-hidden="true"></span>
+</header>
+<main id="main" tabindex="-1">
+<article class="post">
+  <header class="post-hero">
+    <div class="post-hero__inner">
+      <nav class="post-hero__crumbs" aria-label="Breadcrumb"><a href="/blog/">Field notes</a><span aria-hidden="true">/</span><span>Stablecoins</span></nav>
+      <div class="post-hero__layout">
+        <div class="post-hero__copy">
+          <p class="post-hero__topic">Stablecoins</p>
+          <h1 class="post-hero__title">Why Polaris?</h1>
+          <p class="post-hero__deck">Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.</p>
+          <div class="post-meta">
+  <span>Polaris Team</span>
+  <time datetime="2026-01-21">Published 21 January 2026</time>
+  <span>6 min read</span>
+</div>
+        </div>
+        <a class="post-hero__media" href="/assets/og.png"><img class="post-hero__cover" src="/assets/og.png" srcset="/assets/og-640.webp 640w, /assets/og-1200.webp 1200w" sizes="(min-width: 64rem) 42vw, 100vw" alt="Polaris landing art with the fixed north star, protocol emblem and four core protocol properties." width="1200" height="630" loading="eager" fetchpriority="high" decoding="async"></a>
+      </div>
+    </div>
+  </header>
+  <section class="post-reading">
+    <div class="post-reading__inner">
+      <nav class="post-toc post-toc--desktop" aria-label="On this page">
+  <p class="post-toc__title">On this page</p>
+  <ol class="post-toc__list">
+    <li class="post-toc__item post-toc__item--h2"><a href="#usdc-privatized-crypto-dollar">USDC: Privatized Crypto Dollar</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#usds-compromised-decentralization">USDS: Compromised Decentralization</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#usde-a-wild-bet">USDe: A Wild Bet</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#lusdbold-niche-decentralized-yield-bearing-stables">LUSD/BOLD: Niche Decentralized &amp; Yield-Bearing Stables</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#pusd-yields-that-scale-with-defi">pUSD: Yields That Scale with DeFi</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#why-this-matters">Why This Matters</a></li>
+  </ol>
+</nav>
+<details class="post-toc post-toc--mobile">
+  <summary class="post-toc__title">On this page</summary>
+  <ol class="post-toc__list">
+    <li class="post-toc__item post-toc__item--h2"><a href="#usdc-privatized-crypto-dollar">USDC: Privatized Crypto Dollar</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#usds-compromised-decentralization">USDS: Compromised Decentralization</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#usde-a-wild-bet">USDe: A Wild Bet</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#lusdbold-niche-decentralized-yield-bearing-stables">LUSD/BOLD: Niche Decentralized &amp; Yield-Bearing Stables</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#pusd-yields-that-scale-with-defi">pUSD: Yields That Scale with DeFi</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#why-this-matters">Why This Matters</a></li>
+  </ol>
+</details>
+      <div class="post-body">
+<p>“Stablecoins are either scalable, yield-bearing or trustless.” The situation is now commonly accepted and often presented as a trilemma between decentralization, scalability and yield capacity. So far, empirical observation confirms the assessment: the few available trustless stablecoins do not scale leading to the vast majority of the stablecoins in circulation (~98%) being <strong>centralized and/or censorable</strong>.</p>
+<p>To reach mass scale, the next step is to take the best of what DeFi can offer and deliver it in a package that TradFi can trust. The goal is a trustless, counterparty-free stablecoin drawing on diversified yield sources that scale with volume and can autonomously respond to market conditions through interest rate management automation.</p>
+<p>While their unprecedented growth receives attention, their shortcomings are less discussed. Across projects, despite their varied natures, similar flaws emerge as time tests the models: counterparty risk, capture of growth potential, yield risk/reward mismatch and antisynergistic token models. This article analyzes where major stablecoins fall short and clarifies how pUSD avoids these pitfalls.</p>
+<h2 id="usdc-privatized-crypto-dollar">USDC: Privatized Crypto Dollar<a class="heading-anchor" href="#usdc-privatized-crypto-dollar" aria-label="Link to USDC: Privatized Crypto Dollar">#</a></h2>
+<p>USDC is still the go-to DeFi stablecoin, used in all the major protocols. DEXs, lending protocols, perp protocols, prediction markets and more all run on USDC, effectively creating diversified sources of yield for their liquidity providers. Yet USDC holders get no exposure to the yield realized with the underlying collateral, the t-bills, fully captured by Circle, as usual, and also observed with USDT/Tether.</p>
+<p>USDC’s ownership remains centralized, as a <strong>proxy exposure to its growth can only be realized by the ownership of a stock (CRCL)</strong>, and <strong>the counterparty risks are real</strong>, as they already manifested with the SVB fallout in March 2023, which led to a USDC depeg sustained for a weekend.</p>
+<p>Like other centralized stablecoins such as USDT, Circle implements both <strong>freezing and blacklist</strong> features and gates their redemption mechanism behind KYC. Both issuers also remain the only ones exposed to the sizable yield generated by the collateral.</p>
+<h2 id="usds-compromised-decentralization">USDS: Compromised Decentralization<a class="heading-anchor" href="#usds-compromised-decentralization" aria-label="Link to USDS: Compromised Decentralization">#</a></h2>
+<p>Maker’s original DAI proved that decentralized infrastructure can scale a stablecoin to billions. However, collateral and trust assumptions shifted with RWAs and sUSDe as collateral.</p>
+<p>The lack of agility of the design, still using governance-defined interest rates forced the team to introduce the USDC Peg Stability Module to strengthen the DAI peg, <strong>further increasing the counterparty risk</strong>. The migration to USDS introduced a built-in freeze function, effectively ending the remaining pretense of trustlessness this stablecoin could claim.</p>
+<p>The project was burdened throughout its life by its heavy reliance on governance, which proved bloated, unclear and under-delivering. In December, Aave removed USDS as collateral and increased reserve factors, citing <a href="https://governance.aave.com/t/arfc-remove-usds-as-collateral-and-increase-rf-across-all-aave-instances/23426" rel="noopener">low revenues and “issuance model asymmetric risks”</a>.</p>
+<h2 id="usde-a-wild-bet">USDe: A Wild Bet<a class="heading-anchor" href="#usde-a-wild-bet" aria-label="Link to USDe: A Wild Bet">#</a></h2>
+<p>Ethena implemented a novel design allowing the average DeFi participant to access a new source of yield, leading to USDe quickly scaling. Similarly to Maker, <strong>as the design aged, the number of counterparties involved increased and collateral diversified</strong>: from the initial ETH staking/hedging strategy, involving both staking providers and CEXs now to exposure to various assets including SOL, HYPE, BNB and XRP via delta neutral trades, as well as T-bills.</p>
+<p>Ethena has a bit of a self-fulfilling curse: as growth accelerates, open interest is absorbed by core and safe assets, driving the addition of more long tails and riskier assets to sustain yield. As the model scaled, it experienced yield compression on its main source, forcing it to rely on limited, riskier alternatives. </p>
+<p>Live for two years, USDe has demonstrated the agility of its design with a ~50% supply downsize in the month following October 10. Still, the design is <strong>a trusted setup requiring the team’s involvement</strong>, which maintains a target balance of 5% of the total USDe supply in USDT to be able to honor redemptions.</p>
+<h2 id="lusdbold-niche-decentralized-yield-bearing-stables">LUSD/BOLD: Niche Decentralized &amp; Yield-Bearing Stables<a class="heading-anchor" href="#lusdbold-niche-decentralized-yield-bearing-stables" aria-label="Link to LUSD/BOLD: Niche Decentralized &amp; Yield-Bearing Stables">#</a></h2>
+<p>Liquity rose where Maker failed, delivering a pure ETH-backed stablecoin emitted by an <strong>opinionated infrastructure maximizing for resilience and trustlessness</strong>. Powered by immutable code and devoid of any admin keys or functions, Liquity delivered unprecedented guarantees to stablecoin users, free of dependence on counterparties.</p>
+<p>Yet both v1 and v2 designs have limited yield sources and suffer from capital inefficiencies. LUSD &amp; BOLD are great stablecoins to hold, but <strong>not the most attractive to borrow/mint</strong>. The growth is limited to a <strong>trustless-focused niche</strong>, as more centralized but also lucrative alternatives are favored by regular users.</p>
+<h2 id="pusd-yields-that-scale-with-defi">pUSD: Yields That Scale with DeFi<a class="heading-anchor" href="#pusd-yields-that-scale-with-defi" aria-label="Link to pUSD: Yields That Scale with DeFi">#</a></h2>
+<p>The examples above show why the market believes stablecoins must choose between scalability, yield or trustlessness. This is primarily because high offchain rates in recent years have allowed centralized stablecoins to tap into offchain yield sources and bring them onchain. </p>
+<p>Yet, this was the easy path, not the innovative one. Wrapping TradFi, adding extra steps and calling it innovation is not the future of DeFi. For DeFi to reach its full potential and attract TradFi investors and users, the only counterparty they should trust is immutable code and Ethereum. That is what makes a stablecoin decentralized.</p>
+<p>Designing a scalable, yield-bearing and trustless stablecoin isn’t an easy feat. It <strong>requires the full automation of the interest rate management</strong>, and a sensible economic model to ensure the stablecoin remains at peg in all market situations. Finally, to stand the test of time, a stablecoin must be able to <strong>draw on diversified yield sources</strong>, to avoid scenarios where one becomes too prominent and turn into a risk vector (ex: USDe for USDS).</p>
+<p>pUSD uses pure ETH collateral and an infrastructure powered by immutable contracts to issue capital-efficient, trustless stablecoins. While remaining counterparty-free, it delivers yields that grow with scale, turning onchain trading volume into a stablecoin yield source thanks to its bonding curve.</p>
+<p>The protocol is designed for <strong>maximal scalability without compromises</strong>. It uses several yield sources to maximize pUSD minting, including interest, bonding curve swap fees, conversion gains and PolarEX swap fees, all of which grow with activity.</p>
+<h2 id="why-this-matters">Why This Matters<a class="heading-anchor" href="#why-this-matters" aria-label="Link to Why This Matters">#</a></h2>
+<p>Beyond scalability and censorship-related concerns, the massive dominance of centralized stablecoin models has profound consequences for the whole DeFi ecosystem. With their current weight, both Circle and Tether pose a potential threat to the future of Ethereum as they would play an outsized part in a fork choice discussion. There are also growing concerns about a TVL exodus, with the launch of stable-focused L1 alternatives supported by these teams (such as Plasma). </p>
+<p>The capture of the stablecoin landscape by centralized actors poses a long-term sustainability risk that Polaris is designed to resolve. Large asset issuers are prone to become kingmakers on the chain they sit on, as we’ve seen with Lido/stETH in the past; and Polaris acts like a double-edged sword in this fight: <strong>it captures raw ETH, and uses it to output trustless stablecoins that scale</strong>.</p>
+<p>DeFi has known only uncensorable but low-scale stablecoins, or censorable and scalable stablecoins. It’s time for it to meet an uncensorable, scalable stablecoin. Bringing onchain what we already have will not get DeFi to its full potential. It has to <strong>build something entirely new with all the great properties DeFi enables</strong>: trustlessness, absence of counterparty, censorship resistance and the nuclear grade security ETH can deliver. Making this accessible to TradFi is the future of DeFi, and this is how we scale to trillions.</p>
+      </div>
+    </div>
+  </section>
+  <footer class="post-end">
+  <section class="post-end__related" aria-labelledby="related-why-polaris">
+    <p class="section-label">Continue exploring</p>
+    <h2 id="related-why-polaris">Related reading</h2>
+    <div class="related-posts">
+      <a class="related-post" href="/blog/path-to-the-north-star/"><span>Team &amp; mission · 12 min</span><strong>The Path to the North Star</strong></a>
+      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; pUSD Flows</strong></a>
+      <a class="related-post" href="/blog/bull-case/"><span>Polaris thesis · 10 min</span><strong>The Bull Case for Polaris</strong></a>
+    </div>
+  </section>
+  <nav class="post-end__pagination" aria-label="Article pagination">
+    <span></span>
+    <a class="post-end__next" href="/blog/polaris-mints-anything/"><span>Next</span><strong>CDPs Mint Dollars. Polaris Mints Anything</strong></a>
+  </nav>
+  <aside class="post-end__connect" aria-label="Follow Polaris">
+    <p>Follow the research and read the mechanisms in full.</p>
+    <div>
+      <a href="/blog/feed.xml">RSS</a>
+      <a href="https://x.com/polarisfinance_" rel="noopener">X</a>
+      <a href="https://t.me/polaris_ann" rel="noopener">Telegram</a>
+      <a href="https://docs.polaris.finance" rel="noopener">Documentation</a>
+    </div>
+  </aside>
+</footer>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__base">
+    <span>Polaris</span>
+    <nav class="footer__social" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/Polaris-Finance" rel="noopener">GitHub</a>
+      <a href="https://x.com/polarisfinance_" rel="noopener">X</a>
+      <a href="https://t.me/polaris_ann" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

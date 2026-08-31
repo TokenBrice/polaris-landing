@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes from the North Star — Polaris</title>
+<meta name="description" content="Mechanism design, protocol research, and the evidence behind Polaris.">
+<meta property="og:title" content="Field notes from the North Star — Polaris">
+<meta property="og:description" content="Mechanism design, protocol research, and the evidence behind Polaris.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://polaris.finance/blog/">
+<meta property="og:site_name" content="Polaris">
+<meta property="og:image" content="https://polaris.finance/assets/og.png">
+<meta property="og:image:alt" content="Polaris, stablecoin infrastructure guided by a rising north star">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Polaris, stablecoin infrastructure guided by a rising north star">
+<meta name="theme-color" content="#08090c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://polaris.finance/blog/">
+<link rel="alternate" type="application/rss+xml" title="Polaris blog" href="/blog/feed.xml">
+<link rel="icon" href="/assets/symbol.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hedvig-letters-serif-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/blog.css">
+</head>
+<body class="blog">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="emblem" viewBox="0 0 28 28" fill="currentColor">
+    <path d="M1.47723 14.5265C5.20639 14.5265 7.07101 14.5264 8.54182 15.1356C10.5029 15.948 12.061 17.5061 12.8733 19.4672C13.4825 20.938 13.4825 22.8026 13.4825 26.5317V27.0399C13.4825 27.478 13.4825 27.697 13.4092 27.8067C13.3115 27.9529 13.1352 28.0259 12.9627 27.9916C12.8333 27.9659 12.6784 27.811 12.3687 27.5013L0.507713 15.6403C0.197997 15.3306 0.0431393 15.1757 0.0173975 15.0463C-0.0169249 14.8738 0.0560741 14.6975 0.202355 14.5998C0.312066 14.5265 0.531068 14.5265 0.969074 14.5265H1.47723Z"/>
+    <path d="M15.6403 27.4923C15.3306 27.802 15.1757 27.9569 15.0463 27.9826C14.8738 28.0169 14.6975 27.9439 14.5998 27.7976C14.5265 27.6879 14.5265 27.4689 14.5265 27.0309V26.5318C14.5265 22.8027 14.5264 20.938 15.1356 19.4672C15.9479 17.5061 17.506 15.948 19.4671 15.1356C20.9379 14.5264 22.8025 14.5265 26.5317 14.5265H27.0309C27.4689 14.5265 27.6879 14.5265 27.7976 14.5998C27.9439 14.6975 28.0169 14.8738 27.9826 15.0463C27.9569 15.1757 27.802 15.3306 27.4923 15.6403L15.6403 27.4923Z"/>
+    <path d="M27.5013 12.3687C27.811 12.6784 27.9659 12.8333 27.9916 12.9627C28.0259 13.1352 27.9529 13.3115 27.8067 13.4092C27.697 13.4825 27.478 13.4825 27.0399 13.4825H26.5317C22.8025 13.4825 20.9379 13.4825 19.4671 12.8733C17.506 12.061 15.9479 10.5029 15.1356 8.54182C14.5264 7.07101 14.5265 5.2064 14.5265 1.47723V0.969074C14.5265 0.531068 14.5265 0.312066 14.5998 0.202355C14.6975 0.0560741 14.8738 -0.0169249 15.0463 0.0173975C15.1757 0.0431393 15.3306 0.197998 15.6403 0.507714L27.5013 12.3687Z"/>
+    <path d="M13.4825 1.47723C13.4825 5.20639 13.4825 7.07101 12.8733 8.54182C12.061 10.5029 10.5029 12.061 8.54182 12.8733C7.07101 13.4825 5.2064 13.4825 1.47723 13.4825H0.960053C0.522048 13.4825 0.303045 13.4825 0.193335 13.4092C0.0470538 13.3115 -0.0259451 13.1352 0.00837721 12.9627C0.034119 12.8333 0.188977 12.6784 0.498694 12.3687L12.3687 0.498694C12.6784 0.188977 12.8333 0.034119 12.9627 0.00837721C13.1352 -0.0259451 13.3115 0.0470538 13.4092 0.193335C13.4825 0.303045 13.4825 0.522048 13.4825 0.960053V1.47723Z"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav nav--blog">
+  <nav class="nav__inner" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Polaris, home">
+      <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><use href="#emblem"/></svg>
+      <span class="brand__word">Polaris</span>
+    </a>
+    <a class="nav__link is-here" href="/blog/" aria-current="page">Blog</a>
+    <a class="nav__x" href="https://x.com/polarisfinance_" rel="noopener" aria-label="Polaris on X">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+    </a>
+    <a class="btn btn--ghost nav__cta" href="https://docs.polaris.finance" rel="noopener">
+      Read the docs
+      <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="publication">
+  <header class="publication__masthead">
+    <div class="publication__intro">
+      <h1>Field notes from the North Star</h1>
+      <p>Mechanism design, protocol research, and the evidence behind Polaris.</p>
+    </div>
+    <a class="publication__rss" href="/blog/feed.xml" aria-label="Subscribe to the Polaris blog via RSS">RSS <span aria-hidden="true">↗</span></a>
+  </header>
+  <article class="featured-post">
+    <a class="featured-post__media" href="/blog/path-to-the-north-star/"><img class="featured-post__image" src="/assets/blog/path-to-the-north-star-cover.png" srcset="/assets/blog/path-to-the-north-star-cover-640.webp 640w, /assets/blog/path-to-the-north-star-cover-1200.webp 1200w" sizes="(min-width: 64rem) 58vw, 100vw" alt="A ship crosses a dark sea toward a bright north star beneath the title The Path to the North Star." width="1200" height="630" loading="eager" fetchpriority="high" decoding="async"></a>
+    <div class="featured-post__content">
+      <div class="featured-post__meta"><span>Team &amp; mission</span><time datetime="2026-04-27">27 April 2026</time><span>12 min read</span></div>
+      <h2><a href="/blog/path-to-the-north-star/">The Path to the North Star</a></h2>
+      <p>Putting the De back into DeFi: a personal account of the path that led us here, and the one ahead.</p>
+      <a class="featured-post__link" href="/blog/path-to-the-north-star/">Read the field note <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+  <nav class="primer" aria-labelledby="primer-title">
+    <div>
+      <p class="section-label">Orientation</p>
+      <h2 class="primer__title" id="primer-title">New to Polaris?</h2>
+    </div>
+    <ol class="primer__list">
+      <li class="primer__item"><a href="/blog/why-polaris/"><span>01</span><strong>Why Polaris?</strong><small>6 min read</small></a></li>
+      <li class="primer__item"><a href="/blog/bonding-curve/"><span>02</span><strong>The Bonding Curve: Polaris' Secret Weapon</strong><small>10 min read</small></a></li>
+      <li class="primer__item"><a href="/blog/polaris-mints-anything/"><span>03</span><strong>CDPs Mint Dollars. Polaris Mints Anything</strong><small>9 min read</small></a></li>
+    </ol>
+  </nav>
+  <section class="archive" aria-labelledby="archive-heading">
+    <div class="archive__heading"><p class="section-label">Archive</p><h2 id="archive-heading">Latest writing</h2></div>
+    <ol class="archive__list">
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/polaris-flows/"><img class="archive__image" src="/assets/blog/polaris-flows-cover.png" srcset="/assets/blog/polaris-flows-cover-640.webp 640w, /assets/blog/polaris-flows-cover-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="Protocol revenue splitting into pETH and pUSD Flows for Polaris CDPs, vaults and markets." width="1200" height="630" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>Ecosystem incentives</span><time datetime="2026-04-13">13 April 2026</time><span>14 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/polaris-flows/">Sustaining the Ecosystem: pETH &amp; pUSD Flows</a></h3>
+          <p class="archive__deck">How Polaris replaces emission-style incentives with an autonomous, hard-asset distribution system to sustain the pETH and pAssets ecosystems.</p>
+        </div>
+      </li>
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/bull-case/"><img class="archive__image" src="/assets/infographics/polaris-flywheel.webp" srcset="/assets/infographics/polaris-flywheel-640.webp 640w, /assets/infographics/polaris-flywheel-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="The Polaris flywheel linking ETH deposits, pETH, pAssets, fees, vePOLAR yield and conversions." width="2800" height="1800" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>Polaris thesis</span><time datetime="2026-03-20">20 March 2026</time><span>10 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/bull-case/">The Bull Case for Polaris</a></h3>
+          <p class="archive__deck">Polaris spent two years building fully onchain, counterparty-free infrastructure while others wrapped TradFi yield. Here's what that leads to.</p>
+        </div>
+      </li>
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/burn-pETH-mint-POLAR/"><img class="archive__image" src="/assets/blog/burn-peth-mint-polar-cover.png" srcset="/assets/blog/burn-peth-mint-polar-cover-640.webp 640w, /assets/blog/burn-peth-mint-polar-cover-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="pETH converting through a burning gateway into POLAR against a starry background." width="1200" height="630" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>POLAR mechanics</span><time datetime="2026-03-10">10 March 2026</time><span>11 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/burn-pETH-mint-POLAR/">Burn pETH, Mint POLAR: The Conversion Mechanism</a></h3>
+          <p class="archive__deck">How a single primitive connects Polaris' three engines, and why every conversion strengthens the protocol.</p>
+        </div>
+      </li>
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/stewardship-not-governance/"><img class="archive__image" src="/assets/blog/stewardship-not-governance-cover.png" srcset="/assets/blog/stewardship-not-governance-cover-640.webp 640w, /assets/blog/stewardship-not-governance-cover-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="The Polaris star frames an immutable core and bounded stewardship layers under the words Structure Over Trust." width="1200" height="630" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>Protocol stewardship</span><time datetime="2026-03-03">3 March 2026</time><span>10 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/stewardship-not-governance/">Stewardship, not Governance</a></h3>
+          <p class="archive__deck">Governance fails because of structure, not people. Here's how stewardship fixes the structure. Stewardship introduces a philosophy where structure safeguards continuity and ethical responsibility.</p>
+        </div>
+      </li>
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/pGOLD-finishing-what-digixdao-started/"><img class="archive__image" src="/assets/blog/pgold-finishing-what-digixdao-started-cover.png" srcset="/assets/blog/pgold-finishing-what-digixdao-started-cover-640.webp 640w, /assets/blog/pgold-finishing-what-digixdao-started-cover-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="Physical gold and centralized gold tokens lead through a broken duopoly to the pGOLD token." width="1200" height="630" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>pAssets</span><time datetime="2026-02-24">24 February 2026</time><span>7 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/pGOLD-finishing-what-digixdao-started/">pGOLD: Finishing What DigixDAO Started</a></h3>
+          <p class="archive__deck">How pGOLD breaks the XAUT/PAXG duopoly without touching a single gold bar.</p>
+        </div>
+      </li>
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/pusd-no-counterparty/"><img class="archive__image" src="/assets/blog/pusd-no-counterparty-cover.png" srcset="/assets/blog/pusd-no-counterparty-cover-640.webp 640w, /assets/blog/pusd-no-counterparty-cover-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="A dollar symbol centered in the Polaris star above the words No Counterparty, No Ceiling." width="1200" height="630" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>pUSD</span><time datetime="2026-02-18">18 February 2026</time><span>7 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/pusd-no-counterparty/">pUSD: No Counterparty, No Ceiling</a></h3>
+          <p class="archive__deck">How pUSD delivers counterparty-free yield that scales with protocol adoption, and the ecosystem taking shape around it.</p>
+        </div>
+      </li>
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/bonding-curve/"><img class="archive__image" src="/assets/blog/bonding-curve-cover.png" srcset="/assets/blog/bonding-curve-cover-640.webp 640w, /assets/blog/bonding-curve-cover-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="pETH on its rising bonding curve, with ETH loans, CDPs and DeFi integrations branching above it." width="1200" height="630" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>pETH mechanics</span><time datetime="2026-02-09">9 February 2026</time><span>10 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/bonding-curve/">The Bonding Curve: Polaris' Secret Weapon</a></h3>
+          <p class="archive__deck">How a single mechanism enables pETH's rising floor, guaranteed liquidity and protocol-wide value capture.</p>
+        </div>
+      </li>
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/polaris-mints-anything/"><img class="archive__image" src="/assets/blog/polaris-mints-anything-cover.png" srcset="/assets/blog/polaris-mints-anything-cover-640.webp 640w, /assets/blog/polaris-mints-anything-cover-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="A constellation of pAssets orbiting Polaris, including pUSD, pGOLD, pCHF and pETH." width="1200" height="630" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>StablecoinOS</span><time datetime="2026-02-02">2 February 2026</time><span>9 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/polaris-mints-anything/">CDPs Mint Dollars. Polaris Mints Anything</a></h3>
+          <p class="archive__deck">From Maker to Liquity, CDP models shaped DeFi lending. Polaris takes the blueprint further with pETH, self-adjusting rates and a factory for stablecoins pegged to anything.</p>
+        </div>
+      </li>
+      <li class="archive__item">
+        <a class="archive__media" href="/blog/why-polaris/"><img class="archive__image" src="/assets/og.png" srcset="/assets/og-640.webp 640w, /assets/og-1200.webp 1200w" sizes="(min-width: 48rem) 20rem, 100vw" alt="Polaris landing art with the fixed north star, protocol emblem and four core protocol properties." width="1200" height="630" loading="lazy" decoding="async"></a>
+        <div class="archive__content">
+          <div class="archive__meta"><span>Stablecoins</span><time datetime="2026-01-21">21 January 2026</time><span>6 min read</span></div>
+          <h3 class="archive__title"><a href="/blog/why-polaris/">Why Polaris?</a></h3>
+          <p class="archive__deck">Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__base">
+    <span>Polaris</span>
+    <nav class="footer__social" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/Polaris-Finance" rel="noopener">GitHub</a>
+      <a href="https://x.com/polarisfinance_" rel="noopener">X</a>
+      <a href="https://t.me/polaris_ann" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
