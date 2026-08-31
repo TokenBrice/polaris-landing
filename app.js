@@ -850,7 +850,7 @@
     if (!canvas || !frame) return;
     const chartDesc = document.getElementById('chartDesc');
     canvas.setAttribute('aria-label',
-      'Mechanism schematic, not historical, simulated, or forecast data. The market price moves above the pETH floor, contacts it, and rebounds while the floor only steps upward. Each step follows a Fee Router burn funded by Bonding curve swap fees, pETH→POLAR conversion, or Reserve Loan fees.');
+      'Mechanism schematic, not historical, simulated, or forecast data. The market price moves above the pETH floor, contacts it, and rebounds while the floor only steps upward. Each step follows a Fee Router burn funded by Bonding curve swap fees, pETH→POLAR conversion, or Reserve Loan fees. pETH opens the series; USDp, GOLDp, and CHFp — the pAssets the risen reserve collateralizes — close it.');
     canvas.setAttribute('aria-describedby', 'chartDesc');
     const baseChartDesc = chartDesc ? chartDesc.textContent.trim() : '';
     if (chartDesc) {
@@ -905,6 +905,15 @@
       return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
     };
 
+    /* The series' cast: pETH opens the chart and the pAssets its risen
+       reserve collateralizes close it. Same orb treatment as the burns. */
+    const CAST = ['usdp', 'goldp', 'chfp'];
+    const CAST_NAME = { peth: 'pETH', usdp: 'USDp', goldp: 'GOLDp', chfp: 'CHFp' };
+    EV_COLOR.peth = EV_COLOR.swap;
+    EV_COLOR.usdp = (rootCss.getPropertyValue('--usdp') || '#dbc99a').trim();
+    EV_COLOR.goldp = (rootCss.getPropertyValue('--goldp') || '#d4a94e').trim();
+    EV_COLOR.chfp = (rootCss.getPropertyValue('--chfp') || '#d5453c').trim();
+
     /* Each burn wears the orb of the token behind it — the same artwork the
        constellation uses — seated on the line in its token-coloured glow. */
     const EV_IMG = {};
@@ -912,6 +921,10 @@
       ['swap', 'assets/tokens/peth.webp'],
       ['conv', 'assets/tokens/polar.webp'],
       ['loan', 'assets/tokens/fpeth.webp'],
+      ['peth', 'assets/tokens/peth.webp'],
+      ['usdp', 'assets/tokens/usdp.webp'],
+      ['goldp', 'assets/tokens/goldp.webp'],
+      ['chfp', 'assets/tokens/chfp.webp'],
     ]) {
       const img = new Image();
       img.src = src;
@@ -954,14 +967,15 @@
       // close together and the orbs would touch
       const r = 10.5 * (W < 640 ? 0.62 : 1);
       sprites = {};
-      for (const type of ['swap', 'conv', 'loan']) {
-        const size = r * 2 + 44;   // room for the baked glow
+      for (const type of ['swap', 'conv', 'loan', 'peth', 'usdp', 'goldp', 'chfp']) {
+        const rr = type === 'peth' ? r * 1.35 : r;   // the featured opener runs larger
+        const size = rr * 2 + 44;   // room for the baked glow
         const c = document.createElement('canvas');
         c.width = c.height = Math.ceil(size * dpr);
         const g = c.getContext('2d');
         g.setTransform(dpr, 0, 0, dpr, 0, 0);
-        orbInto(g, type, size / 2, size / 2, r);
-        sprites[type] = { c, size, r };
+        orbInto(g, type, size / 2, size / 2, rr);
+        sprites[type] = { c, size, r: rr };
       }
     }
 
@@ -1177,6 +1191,45 @@
       ctx.shadowBlur = 14;
       ctx.fill();
       ctx.shadowBlur = 0;
+
+      /* pETH opens the series, seated on the market line's first point */
+      {
+        const sp = sprites.peth;
+        const sx = Math.max(sp.r + 6, X(0));
+        const sy = Y(marketY[0]);
+        ctx.drawImage(sp.c, sx - sp.size / 2, sy - sp.size / 2, sp.size, sp.size);
+        caption(CAST_NAME.peth, sx, sy - sp.r - 12, 0.8);
+      }
+
+      /* …and the pAssets the risen reserve collateralizes close it, fading
+         in along the right edge as the scrub head arrives */
+      const castQ = reduced ? 1 : clamp((progress - 0.93) / 0.06, 0, 1);
+      if (castQ > 0) {
+        const r0 = sprites.usdp.r;
+        const gap = r0 * 2.6;
+        const cx = W - r0 - 8;
+        const mid = (Y(marketY[N - 1]) + Y(floorY[N - 1])) / 2;
+        const cy0 = clamp(mid, PAD.t + gap + r0, H - PAD.b - gap - r0);
+        ctx.save();
+        ctx.globalAlpha = castQ;
+        CAST.forEach((t, i) => {
+          const sp = sprites[t];
+          const y = cy0 + (i - 1) * gap;
+          const sz = sp.size * (1 + 0.3 * (1 - castQ) * (1 - castQ));
+          ctx.drawImage(sp.c, cx - sz / 2, y - sz / 2, sz, sz);
+          microType();
+          ctx.textAlign = 'right';
+          ctx.strokeStyle = 'rgba(8, 9, 12, 0.85)';
+          ctx.lineWidth = 4;
+          ctx.lineJoin = 'round';
+          ctx.strokeText(CAST_NAME[t], cx - sp.r - 10, y + 3);
+          ctx.fillStyle = `rgba(${STAR}, 0.8)`;
+          ctx.fillText(CAST_NAME[t], cx - sp.r - 10, y + 3);
+          ctx.textAlign = 'left';
+          microTypeEnd();
+        });
+        ctx.restore();
+      }
 
       /* legend sync: a mechanism lights once its first burn lands; hover,
          then pin, then the latest burn carries the accent */

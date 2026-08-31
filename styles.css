@@ -62,6 +62,7 @@
   --polar:  #f0d050;
   --fpeth:  #2dc4c0;
   --vpeth:  #e26830;
+  --chfp:   #d5453c;
 
   /* Type */
   --serif: "Hedvig Letters Serif", "Hedvig Fallback", Georgia, "Times New Roman", serif;
@@ -215,8 +216,8 @@ svg { display: block; }
   max-width: 46ch; color: var(--ink-2);
   font-size: var(--t-lead); font-weight: 300; line-height: 1.6;
 }
-/* the caption carries its continuation inline, so it earns a longer measure */
-.chart__cap { max-width: 62ch; }
+/* the caption carries its continuation inline, so it runs the chart's full width */
+.chart__cap { max-width: none; }
 /* wide enough for its one sentence on one line; balanced when it must wrap */
 .section--reserve .section__cap {
   margin-inline: auto; text-align: center;
@@ -553,10 +554,6 @@ svg { display: block; }
   overflow: hidden;
 }
 .chart__frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
-.chart__meta {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 0.75rem 2rem;
-}
 .chart__key {
   display: flex; gap: 1.25rem;
   font-size: var(--t-micro); letter-spacing: 0.06em;
@@ -569,11 +566,6 @@ svg { display: block; }
 .key--floor  { color: var(--star); }
 .key--floor i { height: 2px; }
 
-.chart__note {
-  font-size: 0.8125rem; letter-spacing: 0.05em;
-  line-height: 1.5; text-transform: uppercase; color: var(--ink-3);
-  text-align: right;
-}
 .chart__fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
 .chart__fallback-grid path {
   fill: none; stroke: rgba(var(--star-rgb), 0.08); stroke-width: 1;
@@ -922,10 +914,10 @@ svg { display: block; }
   transition: background 0.5s var(--ease);
 }
 .laws li:nth-child(1), .laws li:nth-child(2) { border-top: 1px solid var(--line); }
-/* each clause names the docs section that specifies it */
+/* each clause links to the docs section that specifies it */
 .laws li > a {
   display: grid; grid-template-columns: 2.5rem minmax(0, 1fr);
-  align-items: baseline; column-gap: 0.75rem; row-gap: 0.375rem;
+  align-items: baseline; column-gap: 0.75rem;
   padding: clamp(0.875rem, 1.8vh, 1.25rem) 0;
 }
 /* the numeral carries the fixed point itself: a serif roman in the margin,
@@ -959,17 +951,6 @@ svg { display: block; }
   line-height: 1.3; letter-spacing: 0;
   color: var(--ink); max-width: 30ch;
 }
-/* the "Enforced by" column, honestly titled: this names the specification,
-   not a bytecode proof. Deployment evidence needs protocol-engineer review. */
-.laws__spec {
-  grid-column: 2;
-  font-size: var(--t-micro); font-weight: 500;
-  letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--ink-4);
-  transition: color 0.4s var(--ease);
-}
-.laws__spec::before { content: "specified in — "; opacity: 0.72; }
-.laws li:hover .laws__spec { color: var(--ink-2); }
 
 /* ── the Olympus defuse ──
    "The floor only rises" is also the backing-price pitch of a generation of
@@ -1124,8 +1105,6 @@ svg { display: block; }
      ~280px at 640w up to ~350px at 320w — capped by the small viewport. */
   .chart__frame { aspect-ratio: auto; height: clamp(280px, 424px - 22.6vw, 72svh); }
   .chart__events-label { flex-basis: 100%; min-height: auto; }
-  .chart__meta { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
-  .chart__note { max-width: 42ch; text-align: left; letter-spacing: 0.05em; }
 }
 
 @media (max-width: 480px) {
@@ -1290,7 +1269,6 @@ svg { display: block; }
   .defuse__side h3,
   .defuse__side p,
   .defuse__line,
-  .laws__spec,
   .footer__credit { color: CanvasText; }
 
   .flow__lines path { stroke: CanvasText; }

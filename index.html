@@ -207,7 +207,7 @@
   </div>
 
   <figure class="chart" id="chart">
-    <p id="chartDesc" class="sr-only">The pETH market price can move above and down toward its floor. Bonding curve swap fees, Reserve Loan fees, and one-way pETH→POLAR conversions collect pETH-denominated fees. The Fee Router burns collected pETH at the floor, which raises the ETH-denominated floor and releases ETH before newly minted pETH is bought.</p>
+    <p id="chartDesc" class="sr-only">The pETH market price can move above and down toward its floor. Bonding curve swap fees, Reserve Loan fees, and one-way pETH→POLAR conversions collect pETH-denominated fees. The Fee Router burns collected pETH at the floor, which raises the ETH-denominated floor and releases ETH before newly minted pETH is bought. The series opens on pETH and closes on USDp, GOLDp, and CHFp — the pAssets the risen reserve collateralizes.</p>
     <!-- the mechanisms that ratchet the floor, keyed to the canvas markers
          by token orb: pETH = bonding curve swap fees, POLAR = pETH→POLAR
          conversions, fpETH = Reserve Loan
@@ -233,16 +233,13 @@
         </button>
       </li>
     </ul>
-    <div class="chart__meta">
-      <ul class="chart__key" aria-hidden="true">
-        <li class="key key--market"><i></i>Market</li>
-        <li class="key key--floor"><i></i>Floor</li>
-      </ul>
-      <p class="chart__note">Illustrative mechanism. Values are invented — not history, not a simulation, not a forecast.</p>
-    </div>
+    <ul class="chart__key" aria-hidden="true">
+      <li class="key key--market"><i></i>Market</li>
+      <li class="key key--floor"><i></i>Floor</li>
+    </ul>
     <div class="chart__frame">
       <canvas id="floorCanvas" role="img"
-              aria-label="Mechanism schematic. The pETH market price wanders, sometimes touching the floor, while the ETH-denominated floor only steps upward. Bonding curve swap fees, Reserve Loan fees, and pETH→POLAR conversions collect pETH-denominated fees; the Fee Router burns collected pETH at the floor, and nothing in Polaris can lower it."></canvas>
+              aria-label="Mechanism schematic. The pETH market price wanders, sometimes touching the floor, while the ETH-denominated floor only steps upward. Bonding curve swap fees, Reserve Loan fees, and pETH→POLAR conversions collect pETH-denominated fees; the Fee Router burns collected pETH at the floor, and nothing in Polaris can lower it. pETH opens the series; USDp, GOLDp, and CHFp close it."></canvas>
       <noscript>
         <svg class="chart__fallback" viewBox="0 0 800 320" role="img" aria-labelledby="chartFallbackTitle chartFallbackDesc" preserveAspectRatio="none">
           <title id="chartFallbackTitle">The pETH market and rising floor</title>
@@ -429,22 +426,21 @@
           <span class="line">Immutable settlement.</span>
           <span class="line line--em">Bounded policy.</span>
         </h2>
-        <p class="shead__deck" data-reveal>Every clause below names the specification that enforces it.</p>
       </header>
 
-      <!-- each clause names the docs section that specifies it. Deployment
+      <!-- each clause links to the docs section that specifies it. Deployment
            addresses, bytecode hashes and per-clause verification commands are
            deliberately absent: they require protocol-engineer-reviewed,
            version-specific call-path evidence, and `cast code` alone cannot
            establish the absence of an admin path. Do not add them here until
            that evidence exists and is signed off. -->
       <ol class="laws" id="laws">
-        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">i</span><p>The core protocol has no admin privileges.</p><span class="laws__spec">Security properties</span></a></li>
-        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">ii</span><p>The core protocol is immutable.</p><span class="laws__spec">Security properties</span></a></li>
-        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iii</span><p>Assets cannot be frozen.</p><span class="laws__spec">Security properties</span></a></li>
-        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iv</span><p>All collateral remains onchain.</p><span class="laws__spec">Security properties</span></a></li>
-        <li data-reveal><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">v</span><p>pAssets are issued directly by protocol rules.</p><span class="laws__spec">pAsset minting</span></a></li>
-        <li data-reveal><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">vi</span><p>Every pAsset is fully collateralized at minting.</p><span class="laws__spec">pAsset minting</span></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">i</span><p>The core protocol has no admin privileges.</p></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">ii</span><p>The core protocol is immutable.</p></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iii</span><p>Assets cannot be frozen.</p></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iv</span><p>All collateral remains onchain.</p></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">v</span><p>pAssets are issued directly by protocol rules.</p></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">vi</span><p>Every pAsset is fully collateralized at minting.</p></a></li>
       </ol>
     </div>
   </div>
