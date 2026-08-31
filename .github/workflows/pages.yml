@@ -1,0 +1,59 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare the static site
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          mkdir _site
+          cp index.html styles.css blog.css app.js hero-gl.js stars-data.js robots.txt sitemap.xml _site/
+          cp -R blog _site/
+          rsync -a --exclude '/brand/' assets/ _site/assets/
+          touch _site/.nojekyll
+
+          export BASE_PATH
+          find _site -type f -name '*.html' -exec perl -0pi -e '
+            $base = $ENV{BASE_PATH};
+            next unless length $base;
+            s{(?<=["\x27=(\s])/(assets|blog)/}{$base/$1/}g;
+            s{(?<=["\x27])/(?=["\x27])}{$base/}g;
+          ' {} +
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -91,7 +91,7 @@
 </header>
 
 <aside class="status" role="note">
-  <p>Polaris is live on the Sepolia public testnet. Testnet assets have no monetary value, no production redemption, and no mainnet claim. A Sepolia faucet is available in the app dashboard.</p>
+  <p>Polaris is live on the Sepolia public testnet. Testnet assets have no monetary value and no mainnet claim.</p>
   <a class="status__link" href="https://app.testnet.polarisfinance.io" rel="noopener">Try Polaris on Sepolia</a>
 </aside>
 
@@ -104,9 +104,6 @@
     <canvas class="hero__canvas" id="heroSky"></canvas>
     <canvas class="hero__canvas" id="heroFore"></canvas>
     <div class="hero__vignette"></div>
-    <!-- the patience reward: appears once the sky has truly turned full
-         circle under the visitor's eyes (~2.8 min of the hero on screen) -->
-    <p class="hero__turn">One full turn. It hasn&rsquo;t moved.</p>
   </div>
 
   <div class="hero__content">
@@ -157,22 +154,33 @@
     <header class="shead">
       <p class="eyebrow" data-reveal>Why Polaris</p>
       <h2 class="shead__title" data-reveal="lines" data-reveal-delay="1">
-        <span class="line">Ethereum has two problems</span>
-        <span class="line line--em">its settlement layer cannot ignore.</span>
+        <span class="line">Two problems Ethereum</span>
+        <span class="line line--em">cannot ignore.</span>
       </h2>
     </header>
     <ol class="vectors">
       <li class="vector vector--peth" data-reveal data-reveal-delay="1">
-        <p class="vector__problem"><img class="vector__cue" src="assets/tokens/peth.webp" alt="" width="40" height="40" decoding="async">Roughly a third of all ETH in existence is locked in staking—a concentration Vitalik has flagged as one of Ethereum's biggest risks. As issuance bends down, ETH needs a yield engine beyond staking.</p>
+        <p class="vector__problem"><img class="vector__cue" src="assets/tokens/peth.webp" alt="" width="44" height="44" decoding="async"><span>Roughly a third of all ETH is locked in staking, and issuance is designed to bend down.</span></p>
         <h3 class="vector__answer">Polaris makes pETH a scalable ETH yield engine outside staking.</h3>
-        <p class="vector__detail">pETH keeps its collateral and floor denominated in ETH. Bonding-curve activity and one-way pETH→POLAR conversions collect fees; the Fee Router burns collected pETH at the floor, turning Polaris usage—not Ethereum's growth by itself—into additional ETH-denominated backing.</p>
-        <a class="vector__link" href="/blog/path-to-the-north-star/">Why Ethereum needs yield beyond staking</a>
+        <!-- the ratchet, drawn across the column: each burn is a permanent
+             step, proven by the mechanism schematic one section down -->
+        <svg class="vector__glyph" viewBox="0 0 360 40" aria-hidden="true">
+          <path d="M2 37H62V29H122V21H182V13H242V6H358" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+          <circle cx="62" cy="29" r="2.75"/><circle cx="122" cy="21" r="2.75"/><circle cx="182" cy="13" r="2.75"/><circle cx="242" cy="6" r="2.75"/>
+        </svg>
+        <p class="vector__detail">The Fee Router burns protocol fees at the floor, so Polaris usage itself raises pETH's ETH-denominated backing. <a href="/blog/path-to-the-north-star/">Why Ethereum needs yield beyond staking</a>.</p>
       </li>
       <li class="vector vector--usdp" data-reveal data-reveal-delay="2">
-        <p class="vector__problem"><img class="vector__cue" src="assets/tokens/usdp.webp" alt="" width="40" height="40" loading="lazy" decoding="async">USDC and USDT dominate stablecoin liquidity. Their centralized issuers can influence fork choice and export activity to issuer-controlled chains.</p>
+        <p class="vector__problem"><img class="vector__cue" src="assets/tokens/usdp.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>USDC and USDT dominate stablecoin liquidity, and both are liabilities of centralized issuers.</span></p>
         <h3 class="vector__answer">Polaris lets trustless stablecoins scale from raw ETH.</h3>
-        <p class="vector__detail">Immutable settlement code captures ETH as pETH, then lets users issue counterparty-free pAssets from overcollateralized pETH-backed positions. USDp and GOLDp share the same onchain reserve without relying on a centralized issuer.</p>
-        <a class="vector__link" href="/blog/why-polaris/">Why trustless pAssets matter</a>
+        <!-- one reserve fanning into many assets, drawn across the column:
+             the constellation in miniature, drawn in full two sections down -->
+        <svg class="vector__glyph" viewBox="0 0 360 40" aria-hidden="true">
+          <circle cx="8" cy="20" r="4.5"/>
+          <path d="M13 20C140 20 200 4 350 4M13 20H350M13 20C140 20 200 36 350 36" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="353" cy="4" r="2.75"/><circle cx="353" cy="20" r="2.75"/><circle cx="353" cy="36" r="2.75"/>
+        </svg>
+        <p class="vector__detail">Immutable code captures ETH as pETH, and overcollateralized pETH positions issue USDp and GOLDp, counterparty-free. <a href="/blog/why-polaris/">Why trustless pAssets matter</a>.</p>
       </li>
     </ol>
   </div>
@@ -244,9 +252,8 @@
         </svg>
       </noscript>
     </div>
-    <figcaption class="chart__cap has-continuation" data-reveal>
-      <span>The floor is denominated in ETH — and nothing in Polaris can lower it.</span>
-      <a class="continuation-link" href="/blog/bonding-curve/">See how the bonding curve works.</a>
+    <figcaption class="chart__cap" data-reveal>
+      The floor is denominated in ETH, and nothing in Polaris can lower it. <a href="/blog/bonding-curve/">See how the bonding curve works</a>.
     </figcaption>
   </figure>
 
@@ -265,6 +272,7 @@
           <p class="slab__note">
             The Fee Router burns collected pETH fees at the floor. pAsset
             minter interest flows to Stability Pools, Earn Vaults and vePOLAR.
+            <a href="/blog/polaris-flows/">Trace every value flow</a>.
           </p>
         </div>
 
@@ -293,9 +301,6 @@
         </div>
       </div>
     </div>
-  </div>
-  <div class="wrap slab-followup" data-reveal>
-    <a class="continuation-link" href="/blog/polaris-flows/">Trace every Polaris value flow.</a>
   </div>
 </section>
 
@@ -391,14 +396,16 @@
       </h2>
     </header>
 
+    <!-- the boundary itself, stated as a ledger: what stewardship can never
+         reach, and the bounded levers it keeps -->
     <div class="stewardship" data-reveal>
       <div class="stewardship__side">
-        <h3>The core cannot</h3>
-        <p>Stewards cannot add collateral, modify the bonding curve, or change liquidation mechanisms.</p>
+        <h3>Stewards cannot</h3>
+        <p>Add collateral, modify the bonding curve, or change liquidation mechanisms.</p>
       </div>
       <div class="stewardship__side">
         <h3>Stewards can</h3>
-        <p>They retain interest-rate splits, POLAR conversion parameters, faulty-oracle replacement, flow-recipient whitelisting or removal, and flow-weight adjustments—within predefined protocol boundaries.</p>
+        <p>Tune interest-rate splits, POLAR conversion parameters, faulty-oracle replacement, and flow recipients and weights, always <a href="https://docs.polaris.finance/architecture/stewardship" rel="noopener">within predefined protocol boundaries</a>.</p>
       </div>
     </div>
 
@@ -411,7 +418,6 @@
       <li data-reveal data-reveal-delay="3"><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iv</span><p>All collateral remains onchain.</p></a></li>
       <li data-reveal data-reveal-delay="4"><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">v</span><p>pAssets are issued directly by protocol rules.</p></a></li>
       <li data-reveal data-reveal-delay="5"><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">vi</span><p>Every pAsset is fully collateralized at minting.</p></a></li>
-      <li data-reveal data-reveal-delay="6"><a href="https://docs.polaris.finance/architecture/stewardship" rel="noopener"><span class="laws__n">vii</span><p>Policy changes stay within predefined protocol boundaries.</p></a></li>
     </ol>
   </div>
 </section>

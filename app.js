@@ -607,8 +607,6 @@
     let spinBoost = 0, turnShown = false;
     let turnEpoch = performance.now();
     let mx = 0, my = 0, txp = 0, typ = 0;
-    const turnEl = document.querySelector('.hero__turn');
-    if (turnEl) turnEl.textContent = 'Compressed time · one full turn. It hasn\u2019t moved.';
     reducedMq.addEventListener('change', () => {
       /* A reduced-from-load visit has no running exposure to resume. If motion
          is enabled later, give that newly animated visit the complete beat
@@ -704,10 +702,7 @@
         drawCompressedExposure(skyPhase, turnArc, turnGain);
         compositeSky();
       }
-      if (turnEl && !turnShown && turnAge >= TURN_GROW) {
-        turnShown = true;
-        turnEl.classList.add('is-in');
-      }
+      if (!turnShown && turnAge >= TURN_GROW) turnShown = true;
       drawFore(t, dt, mx * 0.4, my * 0.4);
       if (!reduced) sampleFrameTime(dt);
     }
@@ -1334,9 +1329,13 @@
         const b = el.getBoundingClientRect();
         return { x: b.left - box.left, y: b.top - box.top, w: b.width, h: b.height };
       };
-      const core = local(root.querySelector('.constel__orb'));
-      const cx = core.x + core.w / 2;
-      const cy = core.y + core.h / 2;
+      /* Rays originate at the orb's centre but exit the whole core anchor
+         (orb + name + descriptor), so the downward thread clears the label
+         instead of striking through it. */
+      const orb = local(root.querySelector('.constel__orb'));
+      const core = local(root.querySelector('.constel__core > a'));
+      const cx = orb.x + orb.w / 2;
+      const cy = orb.y + orb.h / 2;
 
       for (const [key, line] of lines) {
         const nodeEl = root.querySelector(`[data-node="${key}"]`);

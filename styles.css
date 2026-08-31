@@ -212,6 +212,8 @@ svg { display: block; }
   max-width: 46ch; color: var(--ink-2);
   font-size: var(--t-lead); line-height: 1.6;
 }
+/* the caption carries its continuation inline, so it earns a longer measure */
+.chart__cap { max-width: 62ch; }
 /* wide enough for its one sentence on one line; balanced when it must wrap */
 .section--reserve .section__cap {
   margin-inline: auto; text-align: center;
@@ -451,19 +453,6 @@ svg { display: block; }
 }
 .fact__spark { width: 46px; height: 13px; color: rgba(var(--star-rgb), 0.6); flex: none; align-self: center; }
 
-/* the patience reward — shown by app.js after one true turn of the sky */
-.hero__turn {
-  position: absolute; left: 50%;
-  top: calc(72% + clamp(76px, 11vh, 104px));
-  translate: -50% 0;
-  margin: 0;
-  font-size: var(--t-micro); letter-spacing: 0.18em; text-transform: uppercase;
-  white-space: nowrap;
-  color: rgba(var(--star-rgb), 0);
-  transition: color 2s var(--ease-soft);
-}
-.hero__turn.is-in { color: rgba(var(--star-rgb), 0.55); }
-
 /* a silent cue that the page continues — an emblem shard drifting down,
    gone as soon as the visitor has moved */
 .hero__cue {
@@ -524,42 +513,49 @@ svg { display: block; }
 .vector--peth { --vector-accent: var(--peth); }
 .vector--usdp { --vector-accent: var(--usdp); }
 .vector__problem {
-  max-width: 48ch;
+  display: grid; grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 1rem; align-items: start;
+  max-width: 46ch;
   color: var(--ink-2);
   font-size: 1.0625rem; font-weight: 500; line-height: 1.55;
   text-wrap: pretty;
 }
 .vector__cue {
-  float: inline-start;
-  width: 2.5rem; height: 2.5rem;
-  margin: 0.1875rem 0.875rem 0.25rem 0;
-  filter: drop-shadow(0 0 0.75rem var(--vector-accent));
+  width: 2.75rem; height: 2.75rem;
+  margin-top: 0.1875rem;
+  filter: drop-shadow(0 0 0.875rem var(--vector-accent));
 }
 .vector__answer {
   max-width: 19ch;
+  margin-top: 0.5rem;
   font-family: var(--serif); font-weight: 400;
   font-size: clamp(1.75rem, 2.7vw, 2.75rem);
   line-height: 1.03; letter-spacing: -0.025em;
   color: var(--star-bright);
   text-wrap: balance;
 }
+/* the mechanism in miniature — each vector previews the section that proves it.
+   Accents are lifted toward starlight: raw protocol hues sink into the field */
+.vector__glyph {
+  width: 100%; max-width: 30rem; height: auto;
+  margin-block: 0.5rem 0.25rem;
+  color: color-mix(in oklab, var(--vector-accent) 55%, var(--star));
+}
 .vector__detail {
-  max-width: 58ch;
+  max-width: 52ch;
   color: var(--ink-3);
   font-size: 0.9375rem; line-height: 1.65;
   text-wrap: pretty;
 }
-.vector__link {
-  display: inline-flex; align-items: center;
-  min-height: 44px; margin-top: auto;
-  font-size: 0.9375rem; font-weight: 500;
+.vector__detail a {
   color: var(--star);
+  font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
+  text-underline-offset: 0.3em;
   transition: color 0.35s var(--ease);
 }
-.vector__link:hover { color: var(--star-bright); }
+.vector__detail a:hover { color: var(--star-bright); }
 
 /* ─────────────── 01 · the ratchet ─────────────── */
 .chart {
@@ -832,6 +828,14 @@ svg { display: block; }
   color: rgba(8, 9, 12, 0.72);
 }
 .slab__note b { font-weight: 500; color: #08090c; }
+.slab__note a {
+  color: #08090c;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 0.35s var(--ease);
+}
+.slab__note a:hover { color: rgba(8, 9, 12, 0.6); }
 
 /* the note, drawn in the page's own grammar: one source, two hairline
    threads diverging toward equal destinations. The taller native SVG ratio
@@ -873,38 +877,47 @@ svg { display: block; }
 .flowd__dest:hover { background: rgba(8, 9, 12, 0.045); }
 .flowd__dest:focus-visible { background: rgba(8, 9, 12, 0.045); }
 
-.slab-followup { margin-top: clamp(1.5rem, 3vh, 2.25rem); }
-
 /* the page's one light-on-dark inversion — keep selection legible in it */
 .slab ::selection { background: rgba(8, 9, 12, 0.16); color: #08090c; }
 
 /* ─────────────── 04 · invariants ─────────────── */
+/* the boundary as a ledger header: two hairline columns sharing the laws
+   grid below, so the whole section reads as one ruled table of rules */
 .stewardship {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
+  column-gap: clamp(2rem, 6vw, 6rem); row-gap: 1.5rem;
   margin-top: clamp(2rem, 4vh, 3rem);
-  background: var(--line-2);
 }
 .stewardship__side {
-  display: grid; grid-template-columns: minmax(7.5rem, 0.6fr) minmax(0, 1.4fr);
-  gap: 1rem;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
-  background: var(--surface);
+  display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 1.125rem 0 1.625rem 1.5rem;
+  border-top: 1px solid var(--line-2);
 }
 .stewardship h3 {
   font-size: 1.0625rem; font-weight: 500; line-height: 1.4;
   color: var(--star-bright);
 }
 .stewardship p {
+  max-width: 44ch;
   color: var(--ink-2);
   font-size: 0.9375rem; line-height: 1.6;
   text-wrap: pretty;
 }
+.stewardship a,
+.chart__cap a {
+  color: var(--star);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 0.35s var(--ease);
+}
+.stewardship a:hover,
+.chart__cap a:hover { color: var(--star-bright); }
 .laws {
   position: relative;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(2rem, 6vw, 6rem);
-  margin-top: clamp(2rem, 4vh, 3rem);
+  margin-top: clamp(1.25rem, 2.5vh, 2rem);
 }
 .laws li {
   position: relative; border-top: 1px solid var(--line);
@@ -1003,7 +1016,8 @@ svg { display: block; }
   }
   .slab__body { grid-template-columns: 1fr; }
   .vectors { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 2.5rem; }
-  .stewardship__side { grid-template-columns: 1fr; gap: 0.5rem; }
+  .stewardship { grid-template-columns: 1fr; row-gap: 0; }
+  .stewardship__side { padding-bottom: 1.25rem; }
   .laws { grid-template-columns: 1fr; }
 
   /* Constellation collapses to a compact pETH-to-pAssets map. The canvas
@@ -1041,7 +1055,6 @@ svg { display: block; }
   .chart__events-label { flex-basis: 100%; min-height: auto; }
   .chart__meta { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
   .chart__note { max-width: 42ch; text-align: left; letter-spacing: 0.1em; }
-  .stewardship { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
@@ -1178,7 +1191,10 @@ svg { display: block; }
 
   :focus-visible { outline-color: Highlight; }
   .status__link,
-  .vector__link { color: LinkText; text-decoration: underline; }
+  .vector__detail a,
+  .stewardship a,
+  .chart__cap a,
+  .slab__note a { color: LinkText; text-decoration: underline; }
 
   .chart__events .ev button {
     border: 1px solid transparent;
