@@ -582,7 +582,7 @@ function renderArchive() {
   const body = `<section class="publication">
   <header class="publication__masthead">
     <div class="publication__intro">
-      <h1>Field notes from the North Star</h1>
+      <h1>Field notes</h1>
       <p>Mechanism design, protocol research, and the evidence behind Polaris.</p>
     </div>
     <a class="publication__rss" href="/blog/feed.xml" aria-label="Subscribe to the Polaris blog via RSS">RSS <span aria-hidden="true">↗</span></a>
