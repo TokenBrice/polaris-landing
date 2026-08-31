@@ -27,7 +27,7 @@ sky. The kit was not authored for it, and the two share **no** tokens:
 | Dark surface | `BG • Dark Night` `#00061A` | `--abyss` `#08090c` |
 | Light surface | `BG • Yacht` `#F9FCFE` | `--star` `#f2ebdb`, slab `#ece5d5` |
 | Display face | Season Mix-TRIAL | Hedvig Letters Serif |
-| Weights | Regular + Bold only | 300–500 |
+| Weights | Regular + Bold only | 300–500 (see "Weight register" below) |
 | Accents | Shine, Blue, 7 Utility colors | 6 protocol asset colors |
 
 Therefore, when working on the site:
@@ -40,6 +40,23 @@ Therefore, when working on the site:
   on a Season Mix production licence.
 - If a task looks like it requires it, stop and flag the conflict rather than
   half-applying either system.
+
+### Weight register
+
+`AGENTS.md` and `DESIGN.md` used to disagree here: this table said the web
+surface runs 300–500, while `DESIGN.md` said "Reading/UI: Inter, weights
+400–500". Resolved 2026-08-31 by splitting the register rather than letting
+either document win outright:
+
+- **Reading-measure prose runs 400.** `body` is `font-weight: 400`. At
+  `--t-body` over `--ink-2` on `--abyss`, 300 rendered visibly fragile.
+- **Lead-scale type keeps 300.** `.hero__lead`, `.section__cap` and
+  `.chart__cap` stay at 300, because at `--t-lead` (1.05–1.375rem) the light
+  weight is a deliberate light-on-dark gesture, not a legibility cost.
+
+So the 300 register is still live and still protected — the `@font-face`
+range must remain `300 500`, and dropping 300 wholesale is still the rebrand
+this section forbids. Changing either value requires updating both documents.
 
 ## Working with the brand submodule
 

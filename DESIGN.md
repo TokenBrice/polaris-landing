@@ -52,13 +52,16 @@ Never use color as the only label. Pair accents with visible text and preserve c
 ## Typography
 
 - Display: `Hedvig Letters Serif`, normal roman. Use for publication title, article H1, H2, and consequential titles.
-- Reading/UI: `Inter`, weights 400–500. Use for prose, metadata, navigation, captions, tables, and controls.
+- Reading/UI: `Inter`. Reading-measure prose and controls use 400–500. Lead-scale
+  type (`.hero__lead`, `.section__cap`, `.chart__cap`) retains weight 300 as a
+  deliberate light-on-dark gesture; see "Weight register" in `AGENTS.md`, which
+  this reconciles. Use for prose, metadata, navigation, captions, tables, and controls.
 - Do not synthesize italic as a display gesture. Emphasis in prose may use a real italic asset when available; otherwise prefer roman emphasis through wording and weight.
 - Article H1: `clamp(3rem, 6vw, 4.75rem)`, line-height around `1.02–1.08`, letter-spacing no tighter than `-0.03em`.
 - Deck: `1.25–1.375rem`, weight 400, line-height around `1.5–1.6`.
 - Body: `1.125rem` desktop and `1.0625rem` compact, weight 400, line-height around `1.7`, measure `62–68ch`.
 - H2: `clamp(2.125rem, 4vw, 2.625rem)`; H3 `1.5625–1.875rem`; H4 `1.1875–1.3125rem`.
-- Metadata: `0.8125–0.875rem`; do not shrink important context into 11px microtype.
+- Metadata: `0.8125–0.875rem` (`--t-micro` is `0.8125rem`); do not shrink important context into 11px microtype.
 - Balance H1–H3 and use pretty wrapping for long prose.
 
 ## Layout
