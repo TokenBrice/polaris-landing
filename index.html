@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polaris — Ethereum reserve and pAsset protocol</title>
-<meta name="description" content="Polaris is an Ethereum reserve and pAsset protocol built around pETH — a yield-bearing reserve asset whose ETH-denominated floor only rises.">
+<meta name="description" content="Polaris is an Ethereum reserve and pAsset protocol. Protocol use burns fees at pETH's floor, so the ETH residual behind every pETH ratchets upward. The market premium above it can go to zero.">
 <meta property="og:title" content="Polaris — Ethereum reserve and pAsset protocol">
-<meta property="og:description" content="pETH is a yield-bearing reserve asset whose ETH-denominated floor only rises. It collateralizes decentralized stablecoins and synthetic assets.">
+<meta property="og:description" content="Protocol use — not issuance — raises the ETH residual behind pETH. The premium above the floor is market-set and can go to zero. Polaris does not rebase.">
 <meta property="og:url" content="https://polaris.finance/">
 <meta property="og:site_name" content="Polaris">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta name="twitter:site" content="@polarisfinance_">
 <meta name="twitter:creator" content="@polarisfinance_">
 <meta name="twitter:title" content="Polaris — Ethereum reserve and pAsset protocol">
-<meta name="twitter:description" content="pETH is a yield-bearing reserve asset whose ETH-denominated floor only rises. It collateralizes decentralized stablecoins and synthetic assets.">
+<meta name="twitter:description" content="Protocol use — not issuance — raises the ETH residual behind pETH. The premium above the floor is market-set and can go to zero. Polaris does not rebase.">
 <meta name="twitter:image" content="https://polaris.finance/assets/og.png">
 <meta name="twitter:image:alt" content="A long-exposure night sky of star trails wheeling around the Polaris mark, which alone holds still.">
 <meta name="theme-color" content="#08090c">
@@ -30,7 +30,7 @@
 {"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":"https://polaris.finance/#organization","name":"Polaris","url":"https://polaris.finance/","logo":"https://polaris.finance/assets/apple-touch-icon.png",
    "sameAs":["https://x.com/polarisfinance_","https://github.com/Polaris-Finance","https://t.me/polaris_ann"]},
-  {"@type":"Thing","@id":"https://polaris.finance/#peth","name":"pETH","description":"The native yield-bearing reserve asset of Polaris, with an ETH-denominated floor price that only rises."},
+  {"@type":"Thing","@id":"https://polaris.finance/#peth","name":"pETH","description":"The native reserve asset of Polaris. Protocol fees are burned at its ETH-denominated floor, so the ETH residual behind every pETH ratchets upward; the market premium above that floor is market-set and can fall to zero."},
   {"@type":"WebSite","@id":"https://polaris.finance/#website","name":"Polaris","url":"https://polaris.finance/","publisher":{"@id":"https://polaris.finance/#organization"},"about":{"@id":"https://polaris.finance/#peth"}},
   {"@type":"WebPage","@id":"https://polaris.finance/#webpage","url":"https://polaris.finance/","name":"Polaris — Ethereum reserve and pAsset protocol","description":"Polaris uses pETH as shared collateral for trustless pAssets.","isPartOf":{"@id":"https://polaris.finance/#website"},"publisher":{"@id":"https://polaris.finance/#organization"},"about":{"@id":"https://polaris.finance/#peth"}}
 ]}
@@ -41,7 +41,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hedvig-letters-serif-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<noscript><style>body [data-reveal],body .shead__title[data-reveal="lines"]{opacity:1!important;translate:none!important;clip-path:none!important;animation:none!important}body [data-reveal="lines"] .line{opacity:1!important;translate:none!important}body [data-reveal="fill"]>*{clip-path:none!important}body [data-reveal="fill"] .strata li{opacity:1!important;translate:none!important}body .chart__frame canvas{display:none}</style></noscript>
+<noscript><style>body [data-reveal],body .shead__title[data-reveal="lines"]{opacity:1!important;translate:none!important;clip-path:none!important;animation:none!important}body [data-reveal="lines"] .line{opacity:1!important;translate:none!important}body .chart__frame canvas{display:none}</style></noscript>
 <script src="stars-data.js" defer></script>
 <script src="hero-gl.js" defer></script>
 <script src="app.js" defer></script>
@@ -91,7 +91,7 @@
 </header>
 
 <aside class="status" role="note">
-  <p>Polaris is live on the Sepolia public testnet. Testnet assets have no monetary value and no mainnet claim.</p>
+  <p><b>Sepolia testnet.</b> Testnet assets have no monetary value and no mainnet claim.</p>
   <a class="status__link" href="https://app.testnet.polarisfinance.io" rel="noopener">Try Polaris on Sepolia</a>
 </aside>
 
@@ -107,16 +107,16 @@
   </div>
 
   <div class="hero__content">
-    <h1 class="hero__title" data-reveal="lines" data-reveal-delay="1">
+    <h1 class="hero__title" data-reveal="lines">
       <span class="line">The one point</span>
       <span class="line">that doesn’t move.</span>
     </h1>
 
-    <p class="hero__lead" data-reveal data-reveal-delay="2">
+    <p class="hero__lead" data-reveal data-reveal-delay="1">
       Ethereum needs productive ETH demand beyond issuance-funded staking. Polaris makes pETH a yield-bearing reserve asset whose ETH-denominated floor only rises as Polaris is used.
     </p>
 
-    <div class="hero__actions" data-reveal data-reveal-delay="3">
+    <div class="hero__actions" data-reveal data-reveal-delay="2">
       <a class="btn btn--solid btn--lg" href="https://app.testnet.polarisfinance.io" rel="noopener">
         Open the testnet app
         <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -125,20 +125,11 @@
     </div>
   </div>
 
-  <!-- proof, not claims -->
-  <dl class="hero__facts" data-reveal data-reveal-delay="4">
-    <div class="fact">
-      <dt>Floor price</dt>
-      <dd>Only rises
-        <svg class="fact__spark" viewBox="0 0 56 16" aria-hidden="true">
-          <path d="M0 14h8v-2h8v-3h8v-2h8V5h8V3h8V1h8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-        </svg>
-      </dd>
-    </div>
-    <div class="fact"><dt>Collateral</dt><dd>Fully onchain</dd></div>
-    <div class="fact"><dt>Core protocol</dt><dd>No admin privileges</dd></div>
-    <div class="fact"><dt>Settlement core</dt><dd>Immutable</dd></div>
-  </dl>
+  <!-- The constellation IS the hero: the reserve at the fixed centre and every
+       pAsset wheeling around it, seen edge-on. It replaced a row of text chips
+       that restated §04 and a sky caption that belonged in the footer. The floor
+       and premium pair those chips carried now lives in §02's defuse ledger,
+       beside the Olympus comparison it exists to answer. -->
 
   <!-- silent cue that the page continues; gone once the visitor moves -->
   <svg class="hero__cue" viewBox="0 0 12 12" aria-hidden="true">
@@ -192,11 +183,27 @@
   <div class="wrap">
     <header class="shead">
       <p class="eyebrow" data-reveal>Floor price</p>
-      <h2 class="shead__title" data-reveal="lines" data-reveal-delay="1">
+      <h2 class="shead__title" data-reveal="lines">
         <span class="line">The market breathes.</span>
         <span class="line line--em">The floor ratchets.</span>
       </h2>
+      <p class="shead__deck" data-reveal>Premium is market. Floor is residual.</p>
     </header>
+
+    <!-- "the floor only rises" is also the backing-price pitch of a generation
+         of rebase protocols. Inheriting that association for free is a choice;
+         this is the page refusing it, in the same ledger form as §04. -->
+    <div class="defuse" data-reveal>
+      <div class="defuse__side">
+        <h3>What people hear</h3>
+        <p>A treasury backing price. Governance can revise it. The floor is a promise.</p>
+      </div>
+      <div class="defuse__side defuse__side--is">
+        <h3>What the contracts do</h3>
+        <p>An immutable two-way bonding curve. The floor is the ETH residual after burns at that curve. Stewards cannot reach the curve, the collateral set, or liquidations.</p>
+      </div>
+    </div>
+    <p class="defuse__line" data-reveal>Polaris does not rebase. The premium can go to zero. The floor is residual ETH.</p>
   </div>
 
   <figure class="chart" id="chart">
@@ -231,7 +238,7 @@
         <li class="key key--market"><i></i>Market</li>
         <li class="key key--floor"><i></i>Floor</li>
       </ul>
-      <p class="chart__note">Mechanism schematic — not historical, simulated, or forecast data.</p>
+      <p class="chart__note">Illustrative mechanism. Values are invented — not history, not a simulation, not a forecast.</p>
     </div>
     <div class="chart__frame">
       <canvas id="floorCanvas" role="img"
@@ -253,50 +260,72 @@
       </noscript>
     </div>
     <figcaption class="chart__cap" data-reveal>
-      The floor is denominated in ETH, and nothing in Polaris can lower it. <a href="/blog/bonding-curve/">See how the bonding curve works</a>.
+      The floor is ETH per pETH on the curve. Stewards cannot edit the curve, the collateral set, or liquidations. The premium above it can go to zero. <a href="/blog/bonding-curve/">See how the bonding curve works</a>.
     </figcaption>
   </figure>
 
-  <!-- The same burns, in cross-section. The chart above shows the floor
-       ratcheting; this is what the floor is made of — and what cannot be
-       taken back out of it. The page's only solid, and its only stillness.
-       Its reveal is deliberately NOT coupled to the chart's scrub: a one-shot
-       fired at scrub-completion is skipped by fling scrolls, hash jumps and
-       bfcache restores, and never fires at all under reduced motion. -->
-  <div class="slab-wrap" id="flows" data-reveal="fill">
-    <div class="slab">
-      <ul class="strata" aria-hidden="true"></ul>
-      <div class="slab__body">
-        <div class="slab__text">
-          <h2 class="slab__title">Revenue follows<br>specified routes.</h2>
-          <p class="slab__note">
-            The Fee Router burns collected pETH fees at the floor. pAsset
-            minter interest flows to Stability Pools, Earn Vaults and vePOLAR.
+  <div class="routes-wrap" id="flows">
+    <div class="routes">
+      <div class="routes__body" data-reveal>
+        <div class="routes__text">
+          <h2 class="routes__title">Revenue has<br>nowhere else to go.</h2>
+          <p class="routes__note">
+            Two routes, and no junction between them. Fees collected in pETH are
+            burned at the floor; pAsset minter interest funds yield.
             <a href="/blog/polaris-flows/">Trace every value flow</a>.
           </p>
         </div>
 
-        <!-- the same sentence, drawn: one source, two threads, no stop between.
-             The destinations are the docs pages that specify them. -->
-        <div class="flowd">
-          <div class="flowd__src">
-            <span class="flowd__tag">Protocol revenue</span>
-            <span class="flowd__list">Bonding curve swap fees · Reserve Loan fees · pETH→POLAR conversions · pAsset minter interest</span>
+        <!-- Two enforced lanes, drawn as the flows they are, in the same
+             grammar as §01's capture fan. Three fee streams MERGE into the Fee
+             Router and terminate at the floor bar; minter interest SPLITS
+             toward yield. The split is dashed because its weights are the one
+             thing stewards may tune; the merge is solid because policy cannot
+             reroute it. A single junction would imply stewards may route pETH
+             fees toward yield; they cannot — hence the barrier between lanes. -->
+        <div class="lanes">
+          <div class="lane lane--floor">
+            <div class="flow">
+              <ul class="flow__srcs">
+                <li><img src="assets/tokens/peth.webp" alt="" width="16" height="16" loading="lazy" decoding="async">Bonding curve swap fees</li>
+                <li><img src="assets/tokens/fpeth.webp" alt="" width="16" height="16" loading="lazy" decoding="async">Reserve Loan fees</li>
+                <li><img src="assets/tokens/polar.webp" alt="" width="16" height="16" loading="lazy" decoding="async">pETH→POLAR conversions</li>
+              </ul>
+              <!-- 1:1 with the source column (rows of 1.5rem, two 0.75rem gaps
+                   = 6rem = 96 units); the heavy vertical stroke is the floor
+                   the merged fees burn into -->
+              <svg class="flow__lines" viewBox="0 0 120 96" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 12C46 12 62 48 112 48"/>
+                <path d="M0 48H112"/>
+                <path d="M0 84C46 84 62 48 112 48"/>
+                <path class="flow__bar" d="M114 30V66"/>
+              </svg>
+              <p class="flow__via" aria-hidden="true">↓</p>
+              <a class="flow__hub" href="https://docs.polaris.finance/design/fee-router" rel="noopener">
+                <b>The Fee Router burns them at the floor</b>
+                <span>Every unit raises the ETH residual behind pETH.</span>
+              </a>
+            </div>
           </div>
-          <p class="flowd__mid">Bounded stewardship</p>
-          <svg class="flowd__threads" viewBox="0 0 100 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <path d="M50 0 C50 18 25 16 25 34"/>
-            <path d="M50 0 C50 18 75 16 75 34"/>
-          </svg>
-          <div class="flowd__out">
-            <a class="flowd__dest flowd__dest--floor" href="https://docs.polaris.finance/design/fee-router" rel="noopener">
-              <b>The floor</b>
-              <span>Collected pETH, burned by the Fee Router at the floor.</span>
-            </a>
-            <a class="flowd__dest" href="https://docs.polaris.finance/architecture/earn-vaults" rel="noopener">
-              <b>The yield</b>
-              <span>pAsset minter interest, to Stability Pools, Earn Vaults &amp; vePOLAR.</span>
-            </a>
+
+          <p class="lanes__gap">No junction</p>
+
+          <div class="lane lane--yield">
+            <div class="flow">
+              <p class="flow__src">pAsset minter interest</p>
+              <svg class="flow__lines flow__lines--tunable" viewBox="0 0 120 96" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M8 48C50 48 64 12 120 12"/>
+                <path d="M8 48H120"/>
+                <path d="M8 48C50 48 64 84 120 84"/>
+              </svg>
+              <p class="flow__via" aria-hidden="true">↓</p>
+              <ul class="flow__dests">
+                <li>Stability Pools</li>
+                <li>Liquidity Pools</li>
+                <li><img src="assets/tokens/polar.webp" alt="" width="16" height="16" loading="lazy" decoding="async">vePOLAR</li>
+              </ul>
+            </div>
+            <p class="flow__note">Stewards tune the split weights <a href="https://docs.polaris.finance/architecture/earn-vaults" rel="noopener">inside this lane</a>, within predefined bounds.</p>
           </div>
         </div>
       </div>
@@ -310,10 +339,11 @@
   <div class="wrap">
     <header class="shead shead--center">
       <p class="eyebrow" data-reveal>One reserve</p>
-      <h2 class="shead__title" data-reveal="lines" data-reveal-delay="1">
+      <h2 class="shead__title" data-reveal="lines">
         <span class="line">One pETH reserve backs</span>
         <span class="line line--em">every pAsset market.</span>
       </h2>
+      <p class="shead__deck shead__deck--center" data-reveal>The next pAsset is not ours to choose.</p>
     </header>
 
     <div class="constel" id="constel">
@@ -359,13 +389,13 @@
         <li class="node" style="--x:17.1%;--y:69%" data-node="vpeth" data-reveal data-reveal-delay="4">
           <a href="https://docs.polaris.finance/core-assets/vpeth" rel="noopener">
             <img class="node__orb" src="assets/tokens/vpeth.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
-            <b>vpETH</b><em>Market-premium component</em><span class="node__meta">volatile value above the floor</span>
+            <b>vpETH</b><em>Market-premium component</em><span class="node__meta">can go to zero</span>
           </a>
         </li>
         <li class="node" style="--x:17.1%;--y:31%" data-node="fpeth" data-reveal data-reveal-delay="5">
           <a href="https://docs.polaris.finance/core-assets/fpeth" rel="noopener">
             <img class="node__orb" src="assets/tokens/fpeth.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
-            <b>fpETH</b><em>Floor component</em><span class="node__meta">steadily rising</span>
+            <b>fpETH</b><em>Floor component</em><span class="node__meta">the ETH residual claim</span>
           </a>
         </li>
         <li class="node node--open" style="--x:50%;--y:88%" data-node="open" data-reveal data-reveal-delay="6">
@@ -385,40 +415,38 @@
 </section>
 
 
-<!-- ═══════════════════════════ 04 · INVARIANTS ═══════════════════════════ -->
+<!-- ═══════════════════════════ 04 · INVARIANTS ═══════════════════════════
+     The page's one material inversion lands here, not on the revenue block.
+     DESIGN.md reserves the starlight surface for proof, and this is the
+     protocol's constitution: night field for discovery and mechanism, paper
+     for the rules, night again to close. -->
 <section class="section section--laws" id="invariants">
-  <div class="wrap">
-    <header class="shead">
-      <p class="eyebrow" data-reveal>Invariants</p>
-      <h2 class="shead__title" data-reveal="lines" data-reveal-delay="1">
-        <span class="line">Immutable settlement.</span>
-        <span class="line line--em">Bounded policy.</span>
-      </h2>
-    </header>
+  <div class="slab">
+    <div class="wrap">
+      <header class="shead">
+        <p class="eyebrow" data-reveal>Invariants</p>
+        <h2 class="shead__title" data-reveal="lines">
+          <span class="line">Immutable settlement.</span>
+          <span class="line line--em">Bounded policy.</span>
+        </h2>
+        <p class="shead__deck" data-reveal>Every clause below names the specification that enforces it.</p>
+      </header>
 
-    <!-- the boundary itself, stated as a ledger: what stewardship can never
-         reach, and the bounded levers it keeps -->
-    <div class="stewardship" data-reveal>
-      <div class="stewardship__side">
-        <h3>Stewards cannot</h3>
-        <p>Add collateral, modify the bonding curve, or change liquidation mechanisms.</p>
-      </div>
-      <div class="stewardship__side">
-        <h3>Stewards can</h3>
-        <p>Tune interest-rate splits, POLAR conversion parameters, faulty-oracle replacement, and flow recipients and weights, always <a href="https://docs.polaris.finance/architecture/stewardship" rel="noopener">within predefined protocol boundaries</a>.</p>
-      </div>
+      <!-- each clause names the docs section that specifies it. Deployment
+           addresses, bytecode hashes and per-clause verification commands are
+           deliberately absent: they require protocol-engineer-reviewed,
+           version-specific call-path evidence, and `cast code` alone cannot
+           establish the absence of an admin path. Do not add them here until
+           that evidence exists and is signed off. -->
+      <ol class="laws" id="laws">
+        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">i</span><p>The core protocol has no admin privileges.</p><span class="laws__spec">Security properties</span></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">ii</span><p>The core protocol is immutable.</p><span class="laws__spec">Security properties</span></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iii</span><p>Assets cannot be frozen.</p><span class="laws__spec">Security properties</span></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iv</span><p>All collateral remains onchain.</p><span class="laws__spec">Security properties</span></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">v</span><p>pAssets are issued directly by protocol rules.</p><span class="laws__spec">pAsset minting</span></a></li>
+        <li data-reveal><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">vi</span><p>Every pAsset is fully collateralized at minting.</p><span class="laws__spec">pAsset minting</span></a></li>
+      </ol>
     </div>
-
-    <!-- each clause opens the docs section that enforces it — a claim you
-         can click is a spec, a claim you can't is copy -->
-    <ol class="laws">
-      <li data-reveal data-reveal-delay="0"><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">i</span><p>The core protocol has no admin privileges.</p></a></li>
-      <li data-reveal data-reveal-delay="1"><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">ii</span><p>The core protocol is immutable.</p></a></li>
-      <li data-reveal data-reveal-delay="2"><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iii</span><p>Assets cannot be frozen.</p></a></li>
-      <li data-reveal data-reveal-delay="3"><a href="https://docs.polaris.finance/risks/security-properties" rel="noopener"><span class="laws__n">iv</span><p>All collateral remains onchain.</p></a></li>
-      <li data-reveal data-reveal-delay="4"><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">v</span><p>pAssets are issued directly by protocol rules.</p></a></li>
-      <li data-reveal data-reveal-delay="5"><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">vi</span><p>Every pAsset is fully collateralized at minting.</p></a></li>
-    </ol>
   </div>
 </section>
 
@@ -457,6 +485,11 @@
       <a href="https://t.me/polaris_ann" rel="noopener">Telegram</a>
     </nav>
   </div>
+  <!-- HYG is CC BY-SA 4.0 and the licence requires this credit on the page,
+       not only in the source. It is also evidence: the sky is real data. -->
+  <p class="wrap footer__credit">
+    Star data: <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG database</a> (Astronomy Nexus), <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>.
+  </p>
 </footer>
 
 </body>

@@ -171,7 +171,7 @@
     if (!sky || !fore) return;
 
     const actions = document.querySelector('.hero__actions');
-    let sctx, tctx, ectx, fctx, W, H, cx, cy, R, maxR, mark, guard, spread;
+    let sctx, tctx, ectx, fctx, W, H, cx, cy, R, maxR, mark, corridor, spread;
     const trailLayer = document.createElement('canvas');
     const exposureLayer = document.createElement('canvas');
     let gsky = null, glTried = false;   // the WebGL2 sky, once granted
@@ -200,21 +200,23 @@
     const BOOT_STEPS = 660;      // pre-roll: one full trail-length of history
     const ABYSS = '8, 9, 12';
 
-    /* The assets orbiting the fixed point, each drawn with its own mark.
-       pETH rides the innermost orbit and runs largest — it is the reserve
-       everything else is struck from. Images are optional: if one fails to
-       load, that body falls back to a coloured point. */
+    /* The constellation IS the hero. Every body carries its own mark, and the
+       whole reserve wheels around a centre that never moves — the page's single
+       idea, made literal. pETH rides the innermost orbit and runs largest: it is
+       the reserve everything else is struck from. Images are optional; a body
+       whose mark fails to load falls back to a coloured point. */
     const ORBITS = [
-      { k: 1.12, tilt: -0.22, spd: 0.060, col: '197, 64, 181', src: 'peth', scale: 1.3 },
-      { k: 1.40, tilt: 0.19, spd: -0.044, col: '219, 201, 154', src: 'usdp' },
-      { k: 1.76, tilt: -0.15, spd: 0.032, col: '212, 169, 78', src: 'goldp' },
-      { k: 2.12, tilt: 0.12, spd: -0.024, col: '240, 208, 80', src: 'polar' },
-      { k: 2.48, tilt: -0.10, spd: 0.018, col: '45, 196, 192', src: 'fpeth' },
-      { k: 2.84, tilt: 0.07, spd: -0.014, col: '226, 104, 48', src: 'vpeth' },
+      { k: 1.12, tilt: -0.22, spd: 0.060, col: '197, 64, 181', src: 'peth',  scale: 1.3 },
+      { k: 1.40, tilt: 0.19, spd: -0.044, col: '219, 201, 154', src: 'usdp'  },
+      { k: 1.76, tilt: -0.15, spd: 0.032, col: '212, 169, 78',  src: 'goldp' },
+      { k: 2.12, tilt: 0.12, spd: -0.024, col: '240, 208, 80',  src: 'polar' },
+      { k: 2.48, tilt: -0.10, spd: 0.018, col: '45, 196, 192',  src: 'fpeth' },
+      { k: 2.84, tilt: 0.07, spd: -0.014, col: '226, 104, 48',  src: 'vpeth' },
     ];
     ORBITS.forEach((o, i) => { o.phase = (i / ORBITS.length) * TAU + 0.5; });
     function refresh() { if (reduced) draw(0); else kick(); }
     for (const o of ORBITS) {
+      if (!o.src) continue;
       const img = new Image();
       img.decoding = 'async';
       img.addEventListener('load', () => { o.img = img; refresh(); });
@@ -230,21 +232,34 @@
       fctx = b.ctx; W = b.w; H = b.h;
 
       cx = W / 2;
-      // the pole sits below the headline, like a body under a horizon
-      cy = H * (W < 760 ? 0.70 : 0.72);
-      // narrow screens get a larger share of the width, or the mark shrinks
-      // to a speck in the thin band left between the CTA and the facts row
+
+      /* Measure the corridor BEFORE placing the pole. Bodies occupy the live
+         band between the CTA row and the foot of the hero, and both edges come
+         from the rendered document — guessing the lower edge is what let the
+         POLAR orb land on the text. */
+      const foreTop = fore.getBoundingClientRect().top;
+      const upper = actions
+        ? actions.getBoundingClientRect().bottom - foreTop + 28
+        : H * 0.56;
+      const lower = H * 0.92;
+      corridor = { top: upper, bottom: Math.max(upper + 1, lower) };
+
+      /* The pole sits at the CENTRE of that band, not at a fixed fraction of the
+         canvas. The plane is seen edge-on, so it needs room on both sides of the
+         pole; anchoring the pole to 0.69H left only ~88px above it against a
+         ~178px mark exclusion, which collapsed every orbit onto one radius and
+         faded the whole constellation except the two bodies nearest the
+         horizontal extremes. The band's midpoint maximises symmetric room. */
+      cy = (corridor.top + corridor.bottom) / 2;
+
+      /* The constellation is the hero subject now, not a garnish under a row of
+         chips, so the mark takes the room the facts row used to occupy. Narrow
+         screens still get a larger share of the width, or the mark shrinks to a
+         speck in the band left below the CTA. */
       const narrow = W < 760;
-      R = Math.min(W * (narrow ? 0.125 : 0.064), H * 0.086, 82);
+      R = Math.min(W * (narrow ? 0.145 : 0.082), H * 0.115, 108);
       spread = narrow ? 1.6 : 2.05;   // keeps the outer orbits near the edges
       mark = emblemPath(R);
-
-      /* Bodies fade out before they can rise into the type. Measured off the
-         real CTA row so it holds at any viewport rather than by tuned guesswork. */
-      guard = actions
-        ? actions.getBoundingClientRect().bottom - sky.getBoundingClientRect().top
-          + 28 + R * 0.45   // clear the largest body's own radius too
-        : H * 0.56;
 
       // far corner sets the disc the sky has to fill to stay full while turning
       maxR = Math.max(
@@ -455,22 +470,35 @@
       /* ── the orbital plane: assets circling the reserve, seen edge-on ──
          Positions are solved first so the bodies can be painted in depth
          order: far side, then the mark, then near side. Without the split
-         everything hides behind the mark and the plane reads flat.        */
+         everything hides behind the mark and the plane reads flat.
+
+         `rx` carries the ladder — successive tracks step outward, so the bodies
+         stay horizontally separated and the outermost ones reach the edges.
+         `ry` is deliberately SHALLOW and sized to the corridor: this is an
+         edge-on plane, not a set of concentric circles. Making ry large enough
+         to clear the mark vertically is what turned the plane into near-circles
+         and pushed every body outside the fade band. Occlusion at the top and
+         bottom of each track is handled where it belongs — depth ordering puts
+         far bodies behind the mark, and `glare` melts near ones into its light. */
+      const N_ORB = ORBITS.length;
+      const vRoom = Math.max(
+        24,
+        Math.min(cy + oy - corridor.top, corridor.bottom - (cy + oy))
+      );
       const bodies = ORBITS.map((o, i) => {
-        /* The ellipse's minor axis is its closest approach to Polaris. Base
-           that approach on the rendered mark and the body's largest on-screen
-           footprint, not a flattened fixed ratio: even the square corner of
-           the largest pETH token retains a clear, mark-sized exclusion gap at
-           every phase and viewport. Successive tracks then step outward from
-           that protected radius. */
         const bodyExtent = R * 0.72 * (o.scale || 1) * Math.SQRT1_2;
-        /* The plane itself has a small pointer offset. Adding its live extent
-           preserves the same clearance after that translation in every
-           direction, rather than letting interaction erode the exclusion. */
-        const exclusion = R + bodyExtent + R * (0.34 + i * 0.12)
-          + Math.hypot(ox, oy);
-        const rx = Math.max(R * o.k * spread, exclusion);
-        const ry = exclusion;
+        const depth = N_ORB > 1 ? i / (N_ORB - 1) : 0;
+        // shallowest track nearest the reserve, opening out toward the rim
+        const ry = Math.max(10, (vRoom - bodyExtent - 4) * (0.34 + 0.66 * depth));
+        /* The plane carries a live pointer offset, so its extent is folded into
+           the horizontal clearance: without it, interaction erodes the exclusion
+           the mark is supposed to keep. `ry` is deliberately shallow, so this is
+           the axis on which clearance can actually be guaranteed — the vertical
+           approach is handled by `glare`, which now covers both sides. */
+        const rx = Math.max(
+          R * o.k * spread,
+          R + bodyExtent + R * 0.28 + Math.hypot(ox, oy)
+        );
         const th = t * o.spd * TAU + o.phase;
         const c = Math.cos(o.tilt), s = Math.sin(o.tilt);
         const ex = Math.cos(th) * rx, ey = Math.sin(th) * ry;
@@ -487,33 +515,58 @@
         fctx.rotate(b.o.tilt);
         fctx.beginPath();
         fctx.ellipse(0, 0, b.rx, b.ry, 0, 0, TAU);
-        fctx.strokeStyle = `rgba(${STAR}, 0.045)`;
+        fctx.strokeStyle = `rgba(${STAR}, 0.07)`;
         fctx.lineWidth = 1;
         fctx.stroke();
         fctx.restore();
       }
 
       const body = (b) => {
-        const haze = clamp((cy + b.y - guard) / 80 + 1, 0, 1);
+        const imageSize = b.o.img
+          ? R * (b.front ? 0.72 : 0.5) * (b.o.scale || 1)
+          : 0;
+        const pointRadius = b.front ? 2.6 : 1.9;
+        const extent = (imageSize ? imageSize / 2 : pointRadius) + 1;
+        const bodyY = cy + oy + b.y;
+        /* The ramp is proportional to the band, not a fixed 80px: in a short
+           corridor a fixed ramp consumes the whole thing and fades every body. */
+        const ramp = clamp((corridor.bottom - corridor.top) * 0.16, 14, 80);
+        const upperHaze = clamp((bodyY - extent - corridor.top) / ramp, 0, 1);
+        const lowerHaze = clamp((corridor.bottom - bodyY - extent) / ramp, 0, 1);
+        const haze = Math.min(upperHaze, lowerHaze);
         if (haze <= 0) return;
-        /* near-side passes melt into the mark's glare instead of stacking
-           on it — nothing may sit on the fixed point */
-        const glare = b.front
-          ? clamp((Math.hypot(b.x, b.y) - R * 1.1) / (R * 0.8), 0, 1)
-          : 1;
+        /* Nothing may sit on the fixed point. With a shallow `ry` a body at a
+           near-vertical phase passes close to the pole on EITHER side, so the
+           suppression applies to both: near-side passes melt into the mark's
+           glare, far-side ones are eclipsed by it. Scaled by the body's own
+           footprint so a large mark starts fading sooner than a point.
+
+           Distance is measured to the MARK, which never moves, not in the
+           plane's local frame. Bodies are painted at (cx+ox+b.x, cy+oy+b.y)
+           while the mark stays at (cx, cy), so omitting the offset let pointer
+           parallax push a body inside the exclusion radius while it stayed lit —
+           and `rx` padding cannot catch that at a phase where the horizontal
+           component is zero. */
+        const clearance = R + (b.o.img ? R * 0.36 * (b.o.scale || 1) : 3);
+        const glare = clamp(
+          (Math.hypot(b.x + ox, b.y + oy) - clearance) / (R * 0.7),
+          0,
+          1
+        );
         if (glare <= 0) return;
         fctx.save();
         fctx.translate(b.x, b.y);
         if (b.o.img) {
-          // marks carry their own glow, so no shadow on top; held back in
-          // opacity so they read as distant bodies, not chips on a page
-          const s = R * (b.front ? 0.72 : 0.5) * (b.o.scale || 1);
-          fctx.globalAlpha = (b.front ? 0.85 : 0.2) * haze * glare;
-          fctx.drawImage(b.o.img, -s / 2, -s / 2, s, s);
+          /* Marks carry their own glow, so no shadow on top. The far side stays
+             dimmer than the near side to keep the depth read, but not so dim
+             that the system empties out for half of every cycle — the
+             constellation is the hero subject and has to hold continuously. */
+          fctx.globalAlpha = (b.front ? 0.88 : 0.44) * haze * glare;
+          fctx.drawImage(b.o.img, -imageSize / 2, -imageSize / 2, imageSize, imageSize);
         } else {
           fctx.beginPath();
-          fctx.arc(0, 0, b.front ? 2.6 : 1.9, 0, TAU);
-          fctx.fillStyle = `rgba(${b.o.col}, ${(b.front ? 0.92 : 0.3) * haze * glare})`;
+          fctx.arc(0, 0, pointRadius, 0, TAU);
+          fctx.fillStyle = `rgba(${b.o.col}, ${(b.front ? 0.92 : 0.5) * haze * glare})`;
           fctx.fill();
         }
         fctx.restore();
@@ -681,7 +734,9 @@
       spinBoost = Math.max(0, spinBoost * (1 - dt * 2.4));
       mx += (txp - mx) * Math.min(1, dt * 5);
       my += (typ - my) * Math.min(1, dt * 5);
-      if (!reduced) sky.style.transform = `translate(${mx.toFixed(2)}px, ${my.toFixed(2)}px) scale(1.03)`;
+      if (!reduced) {
+        sky.style.transform = `translate(${mx.toFixed(2)}px, ${my.toFixed(2)}px) scale(1.03)`;
+      }
 
       /* The sky itself keeps resting at sidereal pace. Only a small bright
          subset grows a complete analytic exposure; after the completed turn
@@ -731,11 +786,8 @@
   }
 
   /* ═══════════════════════ THE FLOOR SERIES ═══════════════════════
-     Built once and shared. The chart draws it as a ratchet over time; the
-     slab below the chart renders the SAME burns as sediment, in the same
-     order and with band thickness proportional to each step. The two are
-     the same evidence seen twice — which is only true if they read from
-     one array, so they do. Deterministic: identical on every load.     */
+     Built once. The chart draws it as a ratchet over time.
+     Deterministic: identical on every load.                          */
   const FLOOR = (() => {
     const N = 340;
     const BASE = 0.06;
@@ -832,6 +884,7 @@
     const pops = [];    // { kind: 'burn'|'check', i, type?, t0 }
     let hot = -1;       // burn under the pointer, if any
     let pinned = '';    // mechanism pinned from the legend buttons
+    let legendHot = ''; // mechanism under a legend pointer or keyboard focus
     let evSig = '';     // last legend state, to avoid DOM churn per frame
 
     /* Each mechanism keeps the hue of the asset it involves — the same vars
@@ -999,7 +1052,8 @@
          glance. Both strokes follow the constructed series itself: a broad
          approach establishes the descent, then the heavier outgoing stroke
          makes the rebound unmistakable without inventing another trajectory. */
-      for (const k of checks) {
+      for (let ki = 0; ki < checks.length; ki++) {
+        const k = checks[ki];
         if (k.i > end) break;
         const x = X(k.i), y = Y(floorY[k.i]);
         const approachStart = Math.max(0, k.i - 16);
@@ -1030,20 +1084,26 @@
           ctx.restore();
         }
 
-        const bw = 24, bh = 22;
-        ctx.beginPath();
-        ctx.moveTo(x - bw / 2, y - bh);
-        ctx.lineTo(x - bw / 2, y);
-        ctx.lineTo(x + bw / 2, y);
-        ctx.lineTo(x + bw / 2, y - bh);
-        ctx.strokeStyle = `rgba(${STAR}, 0.96)`;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-
+        /* The contact itself is a settled point on the floor — the emphasized
+           approach and rebound strokes above carry the rest. The bracket that
+           used to frame it read as a stray vertical shape, not a marker. */
         ctx.beginPath();
         ctx.arc(x, y - 3, 3.2, 0, TAU);
         ctx.fillStyle = 'rgba(250, 246, 238, 1)';
         ctx.fill();
+
+        /* A crossing lands briefly in the running scrub. The completed
+           reduced-motion frame keeps the same account without animation. */
+        const captionY = y - 33 - (ki % 2) * 16;
+        if (reduced) {
+          caption('floor checked — held', x, captionY, 0.8);
+        } else {
+          const landing = pops.find((p) => p.kind === 'check' && p.i === k.i);
+          if (landing) {
+            const q = clamp((now - landing.t0) / 620, 0, 1);
+            if (q < 1) caption('floor checked — held', x, captionY, 0.8 * (1 - q));
+          }
+        }
       }
 
       /* burn markers: the token orb at the base of the nudge it caused,
@@ -1089,10 +1149,14 @@
         ctx.fill();
       }
 
-      /* landing rings, expanding and fading */
+      /* Landing rings, expanding and fading. Gated to the scrub head: a ring
+         lives ~620ms, so rewinding past its burn within that window would
+         otherwise leave a causal flourish sitting ahead of the head after the
+         marker that caused it has gone — the one way this chart could still
+         contradict its own bidirectional history. */
       for (const p of pops) {
         const q = clamp((now - p.t0) / 620, 0, 1);
-        if (q >= 1) continue;
+        if (q >= 1 || p.i > end) continue;
         const x = X(p.i);
         const y = p.kind === 'burn' ? Y(floorY[p.i - 1]) : Y(floorY[p.i]);
         ctx.beginPath();
@@ -1119,7 +1183,7 @@
       const litTypes = new Set();
       for (const b of burns) { if (b.i > end) break; litTypes.add(b.type); }
       const hotB = hot >= 0 && burns[hot].i <= end ? burns[hot] : null;
-      const active = hotB ? hotB.type : (pinned || (lastB ? lastB.type : ''));
+      const active = hotB ? hotB.type : (legendHot || pinned || (lastB ? lastB.type : ''));
       const sig = [...litTypes].join() + '|' + active + '|' + pinned;
       if (sig !== evSig) {
         evSig = sig;
@@ -1242,6 +1306,28 @@
         evSig = '';
         draw();
       });
+      btn.addEventListener('pointerenter', () => {
+        legendHot = t;
+        evSig = '';
+        draw();
+      });
+      btn.addEventListener('pointerleave', () => {
+        if (legendHot !== t) return;
+        legendHot = '';
+        evSig = '';
+        draw();
+      });
+      btn.addEventListener('focus', () => {
+        legendHot = t;
+        evSig = '';
+        draw();
+      });
+      btn.addEventListener('blur', () => {
+        if (legendHot !== t) return;
+        legendHot = '';
+        evSig = '';
+        draw();
+      });
     }
 
     resize();
@@ -1256,37 +1342,6 @@
       requestAnimationFrame(() => { onScroll(); ticking = false; });
     }, { passive: true });
     onScroll();
-  }
-
-  /* ═══════════════════════ THE SLAB'S STRATA ═══════════════════════
-     The floor the chart just climbed, seen in cross-section. One band per
-     burn, oldest at the bottom, each band's thickness proportional to that
-     burn's step — so the sediment is literally the same evidence, not a
-     decorative stripe pattern. Nothing here is invented: every value comes
-     from the series the chart draws.                                    */
-  function initStrata() {
-    const list = document.querySelector('.strata');
-    if (!list) return;
-
-    const { BASE, burns } = FLOOR;
-    const total = BASE + burns.reduce((sum, b) => sum + b.step, 0);
-
-    // newest burn on top, the pre-burn floor as the deepest layer
-    const layers = burns.map((b) => b.step).reverse().concat([BASE]);
-
-    list.replaceChildren(...layers.map((h, i) => {
-      const li = document.createElement('li');
-      // near-pure cream up top, darkness compounding toward the base —
-      // a power curve reads as compaction where a linear ramp reads as banding
-      const d = i / (layers.length - 1);
-      const t = 0.004 + Math.pow(d, 2.1) * 0.1;
-      li.style.setProperty('--h', (h / total).toFixed(4));
-      li.style.setProperty('--t', t.toFixed(3));
-      li.style.setProperty('--bt', (0.015 + Math.pow(d, 1.6) * 0.09).toFixed(3));
-      // deposit order: deepest layer settles first
-      li.style.setProperty('--dd', String(layers.length - 1 - i));
-      return li;
-    }));
   }
 
   /* ═══════════════════════ 02 · CONSTELLATION ═══════════════════════ */
@@ -1370,12 +1425,37 @@
     });
     /* Purely decorative: lighting a node's thread reveals no information
        that isn't already on screen, so there's nothing to expose to AT. */
-    for (const node of root.querySelectorAll('[data-node]')) {
-      const line = lines.get(node.dataset.node);
-      if (!line) continue;
-      node.addEventListener('pointerenter', () => line.classList.add('is-lit'));
-      node.addEventListener('pointerleave', () => line.classList.remove('is-lit'));
+    const nodes = [...root.querySelectorAll('[data-node]')];
+    let pointerNode = null;
+    let focusNode = null;
+    function emphasize(node) {
+      root.classList.toggle('is-focused', Boolean(node));
+      for (const candidate of nodes) {
+        const active = candidate === node;
+        candidate.classList.toggle('is-active', active);
+        lines.get(candidate.dataset.node)?.classList.toggle('is-lit', active);
+      }
     }
+    for (const node of nodes) {
+      node.addEventListener('pointerenter', () => {
+        pointerNode = node;
+        emphasize(node);
+      });
+      node.addEventListener('pointerleave', () => {
+        if (pointerNode === node) pointerNode = null;
+        emphasize(focusNode?.contains(document.activeElement) ? focusNode : null);
+      });
+      node.addEventListener('focusin', () => {
+        focusNode = node;
+        emphasize(node);
+      });
+      node.addEventListener('focusout', (event) => {
+        if (node.contains(event.relatedTarget)) return;
+        if (focusNode === node) focusNode = null;
+        emphasize(pointerNode?.matches(':hover') ? pointerNode : null);
+      });
+    }
+
   }
 
   /* ═══════════════════════ CLOSING MARK ═══════════════════════
@@ -1572,7 +1652,7 @@
   /* Each scene stands alone: one throwing must never blank the page —
      initReveals is what undoes [data-reveal]{opacity:0}. */
   for (const init of [initNav, initReveals, initField, initHero,
-                      initFloor, initStrata, initConstellation, initClosing]) {
+                      initFloor, initConstellation, initClosing]) {
     try { init(); } catch (err) { console.error('[polaris]', err); }
   }
 })();

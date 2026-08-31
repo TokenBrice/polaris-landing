@@ -73,7 +73,7 @@
   --t-h2:      clamp(2rem, 3.4vw, 3.5rem);
   --t-lead:    clamp(1.05rem, 1.35vw, 1.375rem);
   --t-body:    clamp(0.95rem, 1.05vw, 1.0625rem);
-  --t-micro:   0.6875rem;
+  --t-micro:   0.8125rem;
 
   /* Rhythm */
   --gutter:  clamp(1.25rem, 5vw, 4.5rem);
@@ -92,7 +92,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--t-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   letter-spacing: -0.006em;
   -webkit-font-smoothing: antialiased;
@@ -204,13 +204,16 @@ svg { display: block; }
 /* Split lines belong to the hero's literal two-part opening. Section titles
    read as one balanced statement instead of repeating the same stage pause. */
 .hero__title .line { display: block; }
-.hero__title .line--em { color: var(--star-bright); }
 .shead__title .line,
 .shead__title .line--em { display: inline; color: inherit; }
 
+/* Lead-scale type keeps the 300 register: at 1.05–1.375rem the light weight
+   is a deliberate light-on-dark gesture, not a legibility cost. Reading-measure
+   prose runs at 400. Resolves the AGENTS.md/DESIGN.md weight conflict — see the
+   note in both documents before changing either value. */
 .section__cap, .chart__cap {
   max-width: 46ch; color: var(--ink-2);
-  font-size: var(--t-lead); line-height: 1.6;
+  font-size: var(--t-lead); font-weight: 300; line-height: 1.6;
 }
 /* the caption carries its continuation inline, so it earns a longer measure */
 .chart__cap { max-width: 62ch; }
@@ -271,17 +274,6 @@ svg { display: block; }
   opacity: 1; translate: none; transition: none;
 }
 .shead__title[data-reveal="lines"].is-in { opacity: 1; translate: none; }
-
-/* Mass arriving: clipped bottom-up so the slab accumulates into place
-   without distorting the type inside it. One event, then it never moves.
-   The clip sits on the CHILD — a self-clipping element reports a zero-area
-   intersection rect and would never trigger its own observer. */
-[data-reveal="fill"] { opacity: 1; translate: none; }
-[data-reveal="fill"] > * {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.25s var(--ease);
-}
-[data-reveal="fill"].is-in > * { clip-path: inset(0 0 0 0); }
 
 /* ═══════════════════════════ NAV ═══════════════════════════ */
 .nav {
@@ -365,6 +357,7 @@ svg { display: block; }
   text-align: center;
 }
 .status p { max-width: 78ch; }
+.status b { font-weight: 500; color: var(--star-bright); }
 .status__link {
   display: inline-flex; align-items: center;
   min-height: 44px;
@@ -418,7 +411,7 @@ svg { display: block; }
   margin-top: clamp(0.75rem, 1.8vh, 1.25rem);
 }
 .hero__lead {
-  font-size: var(--t-lead); color: var(--ink-2);
+  font-size: var(--t-lead); font-weight: 300; color: var(--ink-2);
   line-height: 1.5; letter-spacing: -0.011em;
   max-width: 62ch; text-wrap: balance;
   margin-top: clamp(0.875rem, 1.8vh, 1.25rem);
@@ -428,31 +421,6 @@ svg { display: block; }
   gap: 0.5rem 1.75rem; justify-content: center;
   margin-top: clamp(1.25rem, 2.4vh, 1.75rem);
 }
-
-/* Proof, pinned low — invariants instead of vanity metrics */
-.hero__facts {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  column-gap: 2rem; margin-top: clamp(1.75rem, 3.5vh, 2.75rem);
-  max-width: var(--measure); width: 100%;
-  margin-inline: auto; padding-inline: var(--gutter);
-}
-.fact {
-  padding: 0.875rem 0 0;
-  border-top: 1px solid var(--line);
-}
-.fact dt {
-  font-size: var(--t-micro); letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.5rem;
-}
-.fact dd {
-  margin: 0; display: flex; align-items: baseline; gap: 0.625rem;
-  font-family: var(--serif);
-  font-size: clamp(1.0625rem, 1.35vw, 1.375rem);
-  letter-spacing: 0;
-  color: var(--star-bright);
-}
-.fact__spark { width: 46px; height: 13px; color: rgba(var(--star-rgb), 0.6); flex: none; align-self: center; }
-
 /* a silent cue that the page continues — an emblem shard drifting down,
    gone as soon as the visitor has moved */
 .hero__cue {
@@ -482,9 +450,7 @@ svg { display: block; }
 .section--reserve::before {
   --glow: radial-gradient(52% 42% at 50% 48%, rgba(197, 64, 181, 0.09), transparent 70%);
 }
-.section--laws::before {
-  --glow: linear-gradient(180deg, transparent, rgba(var(--star-rgb), 0.022) 50%, transparent);
-}
+/* §04 carries the cream surface now, so it needs no night-field glow */
 .section--vectors::before {
   --glow: radial-gradient(66% 62% at 50% 38%, rgba(var(--star-rgb), 0.055), transparent 74%);
 }
@@ -496,6 +462,15 @@ svg { display: block; }
   color: rgba(var(--star-rgb), 0.92);
   text-wrap: balance;
 }
+/* one deck line under a section title: states the claim the title only gestures at */
+.shead__deck {
+  max-width: 40ch; margin-top: -0.25rem;
+  font-family: var(--serif); font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.25; letter-spacing: -0.015em;
+  color: rgba(var(--star-rgb), 0.66);
+  text-wrap: balance;
+}
+.shead__deck--center { margin-inline: auto; text-align: center; }
 
 /* The two Ethereum vectors are the page's argument, not a feature grid.
    Premise leads, the answer carries the largest type, and mechanism detail
@@ -526,10 +501,10 @@ svg { display: block; }
   filter: drop-shadow(0 0 0.875rem var(--vector-accent));
 }
 .vector__answer {
-  max-width: 19ch;
+  max-width: 34ch;
   margin-top: 0.5rem;
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+  font-size: clamp(1.625rem, 2.3vw, 2.125rem);
   line-height: 1.03; letter-spacing: -0.025em;
   color: var(--star-bright);
   text-wrap: balance;
@@ -584,7 +559,7 @@ svg { display: block; }
 }
 .chart__key {
   display: flex; gap: 1.25rem;
-  font-size: var(--t-micro); letter-spacing: 0.14em;
+  font-size: var(--t-micro); letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--ink-3);
 }
 .key { display: flex; align-items: center; gap: 0.5rem; }
@@ -595,7 +570,7 @@ svg { display: block; }
 .key--floor i { height: 2px; }
 
 .chart__note {
-  font-size: 0.8125rem; letter-spacing: 0.12em;
+  font-size: 0.8125rem; letter-spacing: 0.05em;
   line-height: 1.5; text-transform: uppercase; color: var(--ink-3);
   text-align: right;
 }
@@ -618,7 +593,7 @@ svg { display: block; }
 .chart__events {
   position: static;
   display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap;
-  font-size: var(--t-micro); letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: var(--t-micro); letter-spacing: 0.05em; text-transform: uppercase;
 }
 .chart__events-label {
   display: flex; align-items: center;
@@ -694,7 +669,7 @@ svg { display: block; }
 }
 .constel__core em {
   font-style: normal; font-size: var(--t-micro);
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
 }
 
 .node {
@@ -751,7 +726,7 @@ svg { display: block; }
 }
 /* always visible: hover-only text is unreachable by keyboard and touch */
 .node__meta {
-  font-size: var(--t-micro); letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: var(--t-micro); letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--ink-4); margin-top: 0.375rem;
 }
 
@@ -763,147 +738,168 @@ svg { display: block; }
 .node--open { --c: rgba(var(--star-rgb), 0.45); }
 .node--open b { color: var(--ink-2); }
 
-/* the "Flows" nav link is gone, but #flows links in docs and chat are not */
-#flows { scroll-margin-top: 5rem; }
+/* every fixed-nav-clearing anchor, not just the one docs happened to link */
+#top, #why, #floor, #flows, #reserve, #invariants { scroll-margin-top: 6rem; }
 
-/* ─────────────── the slab ───────────────
-   The page's only solid, and its only stillness. Every other section is
-   emitted light on a void; this is ink on paper. It arrives once, from the
-   bottom, and then never moves again — after four scenes of motion,
-   stillness is the loudest thing left.                                   */
-.slab {
-  --strata-height: clamp(5.5rem, 12svh, 7.5rem);
+/* ─────────────── the routes ───────────────
+   The two lanes the revenue actually follows. This block used to carry the
+   page's cream inversion; the inversion moved to §04, where the hardest
+   claims live and where DESIGN.md's starlight-for-proof rule actually
+   applies. What is left here is mechanism, so it stays on the night field. */
+.routes-wrap {
   position: relative;
-  margin-top: clamp(4rem, 10vh, 7rem);
-  min-height: clamp(560px, 72svh, 820px);
-  padding-bottom: var(--strata-height);
-  display: flex; align-items: flex-end;
-  overflow: hidden;
-  /* a shade under --star: full-strength cream at this size is glare */
-  background: #ece5d5;
-  color: #08090c;
+  margin-top: clamp(3.5rem, 8vh, 5.5rem);
 }
-
-/* sediment: the chart's burns as layers. The upper bands stay near-pure
-   cream and darkness compounds toward the base, the way compacted deposit
-   reads; each band settles in burn order, oldest first. */
-.strata {
-  position: absolute; inset: auto 0 0;
-  height: var(--strata-height);
-  display: flex; flex-direction: column;
+.routes {
+  position: relative;
+  border-top: 1px solid var(--line-2);
 }
-.strata li {
-  flex: var(--h) 0 0%;
-  background: rgba(8, 9, 12, var(--t));
-  /* seams compact with depth too — faint partings up top, strong below */
-  border-top: 1px solid rgba(8, 9, 12, var(--bt, 0.04));
-}
-.strata li:first-child { border-top: 0; }
-[data-reveal="fill"] .strata li {
-  opacity: 0; translate: 0 16px;
-  transition: opacity 0.8s var(--ease), translate 0.9s var(--ease);
-  transition-delay: calc(var(--dd, 0) * 70ms + 350ms);
-}
-[data-reveal="fill"].is-in .strata li { opacity: 1; translate: none; }
 
 /* shares the page grid, so the headline lines up with the eyebrow above it */
-.slab__body {
+.routes__body {
   position: relative; z-index: 1;
   width: 100%; max-width: var(--measure); margin-inline: auto;
-  padding: clamp(3rem, 8vh, 5.5rem) var(--gutter);
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 6vw, 5rem); align-items: end;
+  padding: clamp(2.5rem, 6vh, 4rem) var(--gutter) clamp(2rem, 5vh, 3.5rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 5rem); align-items: start;
 }
-.slab__title {
+.routes__title {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
   line-height: 1.02; letter-spacing: -0.025em;
-  color: #08090c;
+  color: var(--star-bright);
 }
-.slab__note {
-  margin-top: clamp(1.5rem, 3.5vh, 2.25rem);
-  max-width: 44ch;
+.routes__note {
+  margin-top: clamp(1.25rem, 3vh, 1.75rem);
+  max-width: 42ch;
   font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
   line-height: 1.6;
-  color: rgba(8, 9, 12, 0.72);
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
-.slab__note b { font-weight: 500; color: #08090c; }
-.slab__note a {
-  color: #08090c;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+.routes__note a {
+  color: var(--star);
+  text-decoration: underline; text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
   transition: color 0.35s var(--ease);
 }
-.slab__note a:hover { color: rgba(8, 9, 12, 0.6); }
+.routes__note a:hover { color: var(--star-bright); }
 
-/* the note, drawn in the page's own grammar: one source, two hairline
-   threads diverging toward equal destinations. The taller native SVG ratio
-   keeps that split legible instead of flattening it into a wide brace. */
-.flowd { --fl-ink: rgba(8, 9, 12, 0.55); font-size: 0.8125rem; text-align: center; }
-.flowd__src { display: flex; flex-direction: column; gap: 0.375rem; }
-.flowd__tag, .flowd__dest b {
+/* Two enforced lanes, drawn as the flows they are, in §01's fan grammar:
+   fee streams merge and terminate at the floor bar; minter interest splits
+   toward yield. Solid strokes are unreachable by policy; the dashed split is
+   the one thing stewards may tune. The lane accents are the same asset hues
+   the chart and constellation use. */
+.lanes { display: flex; flex-direction: column; gap: clamp(1rem, 2.5vh, 1.5rem); }
+.lane--floor { --lane-c: var(--peth); }
+.lane--yield { --lane-c: var(--fpeth); }
+.flow {
+  display: grid;
+  grid-template-columns: auto minmax(2.5rem, 1fr) minmax(0, 15rem);
+  align-items: center;
+  gap: clamp(0.625rem, 1.5vw, 1.125rem);
+}
+.flow__srcs { display: flex; flex-direction: column; gap: 0.75rem; }
+.flow__srcs li, .flow__src {
+  display: flex; align-items: center; gap: 0.5rem;
+  height: 1.5rem;
   font-size: var(--t-micro); font-weight: 500;
-  letter-spacing: 0.16em; text-transform: uppercase; color: #08090c;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); white-space: nowrap;
 }
-.flowd__list, .flowd__dest span {
-  font-size: 0.8125rem; line-height: 1.5; color: rgba(8, 9, 12, 0.66);
+.flow__srcs img { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+/* 1:1 with the source/destination columns: rows of 1.5rem + 0.75rem gaps */
+.flow__lines { width: 100%; height: 6rem; overflow: visible; }
+.flow__lines path {
+  fill: none; stroke: color-mix(in oklab, var(--lane-c) 50%, transparent);
+  stroke-width: 1; vector-effect: non-scaling-stroke;
 }
-.flowd__mid {
-  margin-top: 1rem;
-  font-size: var(--t-micro); font-weight: 500;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  color: rgba(8, 9, 12, 0.6);
+/* the floor: the merged fees terminate against it, and nothing comes back */
+.flow__lines .flow__bar {
+  stroke: color-mix(in oklab, var(--lane-c) 70%, var(--star));
+  stroke-width: 2.5;
 }
-.flowd__threads {
-  width: min(100%, 30rem); height: auto; aspect-ratio: 100 / 34;
-  margin: 0.375rem auto 0; overflow: visible;
-}
-.flowd__threads path { stroke: var(--fl-ink); fill: none; vector-effect: non-scaling-stroke; }
-.flowd__out {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
-  width: min(100%, 30rem); margin-inline: auto;
-}
-.flowd__dest {
-  position: relative;
+/* dashed = tunable: the split weights are the one lever policy holds here */
+.flow__lines--tunable path { stroke-dasharray: 3 4; stroke-linecap: round; }
+.flow__via { display: none; }
+.flow__hub {
   display: flex; flex-direction: column; gap: 0.375rem;
-  padding: 0.875rem 0.5rem 0.25rem;
   transition: background 0.35s var(--ease);
 }
-.flowd__dest::before {
-  content: ""; position: absolute; top: 0; left: 12%; right: 12%;
-  height: 1px; background: var(--fl-ink);
-}
-.flowd__dest:hover { background: rgba(8, 9, 12, 0.045); }
-.flowd__dest:focus-visible { background: rgba(8, 9, 12, 0.045); }
-
-/* the page's one light-on-dark inversion — keep selection legible in it */
-.slab ::selection { background: rgba(8, 9, 12, 0.16); color: #08090c; }
-
-/* ─────────────── 04 · invariants ─────────────── */
-/* the boundary as a ledger header: two hairline columns sharing the laws
-   grid below, so the whole section reads as one ruled table of rules */
-.stewardship {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(2rem, 6vw, 6rem); row-gap: 1.5rem;
-  margin-top: clamp(2rem, 4vh, 3rem);
-}
-.stewardship__side {
-  display: flex; flex-direction: column; gap: 0.5rem;
-  padding: 1.125rem 0 1.625rem 1.5rem;
-  border-top: 1px solid var(--line-2);
-}
-.stewardship h3 {
-  font-size: 1.0625rem; font-weight: 500; line-height: 1.4;
+.flow__hub b {
+  font-size: 1.0625rem; font-weight: 500; line-height: 1.35;
   color: var(--star-bright);
 }
-.stewardship p {
-  max-width: 44ch;
-  color: var(--ink-2);
-  font-size: 0.9375rem; line-height: 1.6;
-  text-wrap: pretty;
+.flow__hub span {
+  font-size: 0.9375rem; line-height: 1.55;
+  color: var(--ink-3); text-wrap: pretty;
 }
-.stewardship a,
+.flow__hub:hover b, .flow__hub:focus-visible b { color: var(--star); }
+.flow__dests { display: flex; flex-direction: column; gap: 0.75rem; }
+.flow__dests li {
+  display: flex; align-items: center; gap: 0.5rem;
+  height: 1.5rem;
+  font-size: 0.9375rem; font-weight: 500;
+  color: var(--ink); white-space: nowrap;
+}
+.flow__dests img { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+/* the barrier: a broken hairline between the lanes, named for what it is */
+.lanes__gap {
+  display: flex; align-items: center; gap: 0.875rem;
+  font-size: var(--t-micro); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-4);
+}
+.lanes__gap::before, .lanes__gap::after {
+  content: ""; flex: 1; height: 0;
+  border-top: 1px dashed rgba(var(--star-rgb), 0.18);
+}
+.flow__note {
+  margin-top: 0.625rem;
+  font-size: 0.9375rem; line-height: 1.55;
+  color: var(--ink-3); text-wrap: pretty;
+}
+.flow__note a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--lane-c) 55%, transparent);
+  text-underline-offset: 0.25em;
+  transition: color 0.35s var(--ease);
+}
+.flow__note a:hover { color: var(--star); }
+
+/* ─────────────── 04 · invariants — the Evidence Paper ───────────────
+   The page's one material inversion. Every other section is emitted light on
+   a void; this is ink on paper, and it lands on the constitution rather than
+   on revenue routing, because DESIGN.md reserves the starlight surface for
+   proof. After three scenes of motion, stillness is the loudest thing left.
+
+   The section sets `--ink*` locally, so every atom inherited from the dark
+   page (links, focus rings, hairlines) inverts once, here, instead of every
+   component carrying a paper variant.                                      */
+.section--laws { padding-block: 0; }
+.section--laws::before { --glow: none; }
+.slab {
+  --ink:        rgba(8, 9, 12, 0.92);
+  --ink-2:      rgba(8, 9, 12, 0.74);
+  --ink-3:      rgba(8, 9, 12, 0.62);
+  --ink-4:      rgba(8, 9, 12, 0.55);
+  --line:       rgba(8, 9, 12, 0.12);
+  --line-2:     rgba(8, 9, 12, 0.2);
+  --star:       #08090c;
+  --star-bright:#08090c;
+  --star-rgb:   8, 9, 12;
+  position: relative;
+  /* a shade under --star: full-strength cream at this size is glare */
+  background: #ece5d5;
+  color: rgba(8, 9, 12, 0.92);
+  padding-block: clamp(3.75rem, 9vh, 7rem);
+}
+.slab .shead__title, .slab .shead__deck { color: rgba(8, 9, 12, 0.92); }
+.slab .eyebrow { color: rgba(8, 9, 12, 0.6); }
+.slab ::selection { background: rgba(8, 9, 12, 0.16); color: #08090c; }
+
 .chart__cap a {
   color: var(--star);
   text-decoration: underline;
@@ -911,33 +907,30 @@ svg { display: block; }
   text-underline-offset: 0.3em;
   transition: color 0.35s var(--ease);
 }
-.stewardship a:hover,
 .chart__cap a:hover { color: var(--star-bright); }
 .laws {
   position: relative;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(2rem, 6vw, 6rem);
-  margin-top: clamp(1.25rem, 2.5vh, 2rem);
+  margin-top: clamp(2.5rem, 5vh, 3.5rem);
 }
+/* Only the first row in each column carries a top rule; every row draws its
+   own bottom rule as it lands, so a border-top on all of them doubled the
+   shared boundaries and rendered heavier than the outer edges. */
 .laws li {
-  position: relative; border-top: 1px solid var(--line);
+  position: relative;
   transition: background 0.5s var(--ease);
 }
-/* each clause is the door to the docs section that enforces it */
+.laws li:nth-child(1), .laws li:nth-child(2) { border-top: 1px solid var(--line); }
+/* each clause names the docs section that specifies it */
 .laws li > a {
-  display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline;
-  gap: 0.75rem; padding: clamp(0.875rem, 1.8vh, 1.25rem) 0 clamp(0.875rem, 1.8vh, 1.25rem) 1.5rem;
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline; column-gap: 0.75rem; row-gap: 0.375rem;
+  padding: clamp(0.875rem, 1.8vh, 1.25rem) 0;
 }
-/* a fixed point appears as each supporting clause lands */
-.laws li::before {
-  content: ""; position: absolute; left: 0.3125rem; top: 50%;
-  width: 5px; height: 5px; border-radius: 50%;
-  translate: -50% -50%;
-  background: var(--star);
-  opacity: 0; transition: opacity 0.9s var(--ease);
-  transition-delay: calc(var(--d, 0) * 90ms + 260ms);
-}
-.laws li.is-in::before { opacity: 0.85; }
+/* the numeral carries the fixed point itself: a serif roman in the margin,
+   at ledger scale. An uppercased Inter "iii" reads as noise at this size. */
+.laws li::before { content: none; }
 /* each rule draws itself as the clause lands, so the list reads as
    something being set down rather than something already there */
 .laws li::after {
@@ -948,21 +941,105 @@ svg { display: block; }
   transition-delay: calc(var(--d, 0) * 90ms + 140ms);
 }
 .laws li.is-in::after { transform: scaleX(1); }
-.laws li:hover { background: rgba(var(--star-rgb), 0.02); }
-.laws li:focus-within { background: rgba(var(--star-rgb), 0.02); }
+.laws li:hover { background: rgba(8, 9, 12, 0.035); }
+.laws li:focus-within { background: rgba(8, 9, 12, 0.035); }
 .laws__n {
-  font-size: var(--t-micro); letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-  transition: color 0.4s var(--ease);
+  font-family: var(--serif); font-size: 1.125rem;
+  letter-spacing: 0.02em; text-transform: none;
+  color: var(--ink-4);
+  font-variant-numeric: normal;
+  transition: color 0.4s var(--ease), opacity 0.9s var(--ease);
+  opacity: 0;
 }
+.laws li.is-in .laws__n { opacity: 1; transition-delay: calc(var(--d, 0) * 90ms + 200ms); }
 .laws li:hover .laws__n { color: var(--star); }
 .laws p {
   font-family: var(--serif); font-weight: 400;
   font-size: clamp(1.125rem, 1.65vw, 1.5rem);
   line-height: 1.3; letter-spacing: 0;
-  color: var(--star-bright); max-width: 30ch;
+  color: var(--ink); max-width: 30ch;
 }
+/* the "Enforced by" column, honestly titled: this names the specification,
+   not a bytecode proof. Deployment evidence needs protocol-engineer review. */
+.laws__spec {
+  grid-column: 2;
+  font-size: var(--t-micro); font-weight: 500;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink-4);
+  transition: color 0.4s var(--ease);
+}
+.laws__spec::before { content: "specified in — "; opacity: 0.72; }
+.laws li:hover .laws__spec { color: var(--ink-2); }
+
+/* ── the Olympus defuse ──
+   "The floor only rises" is also the backing-price pitch of a generation of
+   rebase protocols. This is the page declining to inherit that association,
+   in the same two-column ledger grammar as §04's stewardship boundary. */
+.defuse {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 5rem); row-gap: 1.5rem;
+  margin-top: clamp(2rem, 4.5vh, 3rem);
+}
+.defuse__side {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--line);
+}
+.defuse__side--is { border-top-color: color-mix(in oklab, var(--peth) 45%, transparent); }
+.defuse__side h3 {
+  font-size: var(--t-micro); font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-4);
+}
+.defuse__side--is h3 { color: color-mix(in oklab, var(--peth) 55%, var(--star)); }
+.defuse__side p {
+  max-width: 44ch;
+  font-size: 1.0625rem; line-height: 1.55;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+.defuse__side--is p { color: var(--ink-2); }
+/* the differentiator, at a scale that admits it is the differentiator */
+.defuse__line {
+  max-width: 34ch;
+  margin-top: clamp(1.75rem, 4vh, 2.5rem);
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.15; letter-spacing: -0.02em;
+  color: var(--star-bright);
+  text-wrap: balance;
+}
+
+@media (min-width: 901px) {
+  .constel.is-focused .node:not(.is-active) { opacity: 0.32; }
+
+  /* USDp sits at the apex, directly above the core, so a label stacked under
+     its orb straddles the thread. The text steps to the orb's right instead.
+     The translate keeps the ORB centred on the node's anchor — not the wider
+     orb-plus-text box — so the thread geometry is unchanged. */
+  .node[data-node="usdp"] {
+    width: auto;
+    transform: translate(calc(clamp(72px, 7vw, 88px) / -2), -50%);
+  }
+  .node[data-node="usdp"] > a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 10rem);
+    column-gap: 0.875rem;
+    row-gap: 0.125rem;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+  }
+  .node[data-node="usdp"] .node__orb { grid-row: 1 / span 3; margin-bottom: 0; }
+}
+
+/* HYG is CC BY-SA 4.0 and the licence requires the credit on the page */
+.footer__credit {
+  padding-bottom: clamp(1.25rem, 3vh, 2rem);
+  font-size: 0.8125rem; color: var(--ink-4);
+}
+.footer__credit a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 0.25em; }
+.footer__credit a:hover { color: var(--star); }
 
 /* ═══════════════════════════ CLOSING ═══════════════════════════ */
 .closing {
@@ -985,10 +1062,6 @@ svg { display: block; }
 }
 .closing__title { font-size: var(--t-display); letter-spacing: -0.025em; }
 .closing__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
-.closing__note {
-  font-size: var(--t-micro); letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--ink-4);
-}
 
 /* ═══════════════════════════ FOOTER ═══════════════════════════ */
 .footer { background: var(--abyss); border-top: 1px solid var(--line); }
@@ -996,7 +1069,7 @@ svg { display: block; }
   display: flex; justify-content: space-between; align-items: baseline;
   gap: 1rem; flex-wrap: wrap;
   padding-block: 1.5rem;
-  font-size: 0.75rem; color: var(--ink-4);
+  font-size: 0.8125rem; color: var(--ink-4);
 }
 .footer__social { display: flex; gap: 1.25rem; }
 .footer__social a {
@@ -1009,16 +1082,14 @@ svg { display: block; }
 
 /* ═══════════════════════════ RESPONSIVE ═══════════════════════════ */
 @media (max-width: 900px) {
-  .hero__facts {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 1.5rem;
-    margin-top: clamp(5.5rem, 13vh, 7rem);
-  }
-  .slab__body { grid-template-columns: 1fr; }
+  .routes__body { grid-template-columns: 1fr; }
   .vectors { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 2.5rem; }
-  .stewardship { grid-template-columns: 1fr; row-gap: 0; }
-  .stewardship__side { padding-bottom: 1.25rem; }
+  .defuse { grid-template-columns: 1fr; row-gap: 0; }
+  .defuse__side { padding-bottom: 1.25rem; }
   .laws { grid-template-columns: 1fr; }
+  /* single column: only the first clause keeps a top rule, or the desktop
+     two-column rule doubles the seam under clause i's animated bottom rule */
+  .laws li:nth-child(2) { border-top: 0; }
 
   /* Constellation collapses to a compact pETH-to-pAssets map. The canvas
      threads give way to a durable CSS relationship label on touch layouts. */
@@ -1054,7 +1125,7 @@ svg { display: block; }
   .chart__frame { aspect-ratio: auto; height: clamp(280px, 424px - 22.6vw, 72svh); }
   .chart__events-label { flex-basis: 100%; min-height: auto; }
   .chart__meta { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
-  .chart__note { max-width: 42ch; text-align: left; letter-spacing: 0.1em; }
+  .chart__note { max-width: 42ch; text-align: left; letter-spacing: 0.05em; }
 }
 
 @media (max-width: 480px) {
@@ -1064,10 +1135,38 @@ svg { display: block; }
   .nav__inner { gap: 1.25rem; }
 }
 
+@media (max-width: 360px) {
+  /* At 320 the Blog link plus the pill overran the right gutter. The blog is
+     reachable from the footer on every page, so it yields here rather than
+     letting navigation clip — `overflow-x: hidden` must never be the thing
+     hiding a reflow failure. */
+  /* the Blog link specifically, not every direct nav link — a future link
+     added here must not vanish silently */
+  .nav__links > .nav__link[href="/blog/"] { display: none; }
+  .nav__inner { gap: 0.75rem; }
+}
+
 @media (max-width: 560px) {
-  .hero__facts { grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
-  .fact dt { min-height: 2lh; }
-  .laws li > a { grid-template-columns: 2.5rem 1fr; gap: 0.5rem; }
+  /* The banner consumed the opening quarter of the phone viewport before the
+     thesis began. Same facts, tighter block, action still a comfortable target. */
+  .status {
+    margin-top: 4rem;
+    padding-block: 0.4375rem;
+    gap: 0.125rem 0.75rem;
+    font-size: 0.8125rem; line-height: 1.4;
+  }
+  .status p { max-width: 36ch; }
+  .laws li > a { grid-template-columns: 2rem minmax(0, 1fr); column-gap: 0.5rem; }
+  /* the flow diagrams stack: sources, a short fall, then where they land —
+     the horizontal merge/split needs more width than a phone has */
+  .flow { display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem; }
+  .flow__lines { display: none; }
+  .flow__via {
+    display: block;
+    font-size: 0.875rem; line-height: 1;
+    color: color-mix(in oklab, var(--lane-c) 60%, var(--star));
+  }
+  .flow__srcs li, .flow__src, .flow__dests li { white-space: normal; height: auto; }
   .nav__cta { padding: 0.5rem 0.875rem; font-size: 0.8125rem; position: relative; }
   /* invisible hit-area extension keeps the pill visually small but 44px to touch */
   .nav__cta::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; }
@@ -1151,8 +1250,7 @@ svg { display: block; }
 @media (forced-colors: active) {
   #field,
   .hero__canvas,
-  .closing__canvas,
-  .strata { display: none; }
+  .closing__canvas { display: none; }
 
   .nav,
   .status,
@@ -1174,27 +1272,38 @@ svg { display: block; }
   .status,
   .chart__frame,
   .btn,
-  .fact,
-  .laws,
-  .laws li::after,
+  .laws li,
   .footer { border-color: CanvasText; }
 
   .slab { border-block: 1px solid CanvasText; }
-  .slab__title,
-  .slab__note,
-  .slab__note b,
-  .flowd__tag,
-  .flowd__dest b,
-  .flowd__list,
-  .flowd__dest span,
-  .flowd__mid { color: CanvasText; }
+  .routes { border-top: 1px solid CanvasText; }
+  .routes__title,
+  .routes__note,
+  .flow__srcs li,
+  .flow__src,
+  .flow__via,
+  .flow__hub b,
+  .flow__hub span,
+  .flow__dests li,
+  .flow__note,
+  .lanes__gap,
+  .defuse__side h3,
+  .defuse__side p,
+  .defuse__line,
+  .laws__spec,
+  .footer__credit { color: CanvasText; }
+
+  .flow__lines path { stroke: CanvasText; }
+  .lanes__gap::before, .lanes__gap::after { border-top-color: CanvasText; }
+  .defuse__side { border-top-color: CanvasText; }
 
   :focus-visible { outline-color: Highlight; }
   .status__link,
   .vector__detail a,
-  .stewardship a,
   .chart__cap a,
-  .slab__note a { color: LinkText; text-decoration: underline; }
+  .routes__note a,
+  .flow__note a,
+  .footer__credit a { color: LinkText; text-decoration: underline; }
 
   .chart__events .ev button {
     border: 1px solid transparent;
@@ -1217,8 +1326,7 @@ svg { display: block; }
   .node::before,
   .node__slot::before,
   .node__slot::after { background: CanvasText; }
-  .constel__lines line,
-  .flowd__threads path { stroke: CanvasText; }
+  .constel__lines line { stroke: CanvasText; }
   .node__slot { border-color: CanvasText; }
 }
 
@@ -1232,10 +1340,7 @@ svg { display: block; }
   }
   [data-reveal] { animation: none !important; opacity: 1; translate: none; }
   [data-reveal="lines"] .line { opacity: 1; translate: none; }
-  [data-reveal="fill"] > * { clip-path: inset(0 0 0 0); }
-  [data-reveal="fill"] .strata li { opacity: 1; translate: none; }
   .laws li::after { transform: scaleX(1); }
-  .laws li::before { opacity: 0.85; }
   .nav__progress, #heroSky { animation: none !important; }
   .hero__cue { display: none; }
 }
