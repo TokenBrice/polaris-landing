@@ -16,7 +16,7 @@
     <description>Putting the De back into DeFi: a personal account of the path that led us here, and the one ahead.</description>
   </item>
   <item>
-    <title>Sustaining the Ecosystem: pETH &amp; pUSD Flows</title>
+    <title>Sustaining the Ecosystem: pETH &amp; USDp Flows</title>
     <link>https://polaris.finance/blog/polaris-flows/</link>
     <guid isPermaLink="true">https://polaris.finance/blog/polaris-flows/</guid>
     <pubDate>Mon, 13 Apr 2026 00:00:00 GMT</pubDate>
@@ -48,20 +48,20 @@
     <description>Governance fails because of structure, not people. Here's how stewardship fixes the structure. Stewardship introduces a philosophy where structure safeguards continuity and ethical responsibility.</description>
   </item>
   <item>
-    <title>pGOLD: Finishing What DigixDAO Started</title>
+    <title>GOLDp: Finishing What DigixDAO Started</title>
     <link>https://polaris.finance/blog/pGOLD-finishing-what-digixdao-started/</link>
     <guid isPermaLink="true">https://polaris.finance/blog/pGOLD-finishing-what-digixdao-started/</guid>
     <pubDate>Tue, 24 Feb 2026 00:00:00 GMT</pubDate>
     <category>pAssets</category>
-    <description>How pGOLD breaks the XAUT/PAXG duopoly without touching a single gold bar.</description>
+    <description>How GOLDp breaks the XAUT/PAXG duopoly without touching a single gold bar.</description>
   </item>
   <item>
-    <title>pUSD: No Counterparty, No Ceiling</title>
+    <title>USDp: No Counterparty, Designed Without a Ceiling</title>
     <link>https://polaris.finance/blog/pusd-no-counterparty/</link>
     <guid isPermaLink="true">https://polaris.finance/blog/pusd-no-counterparty/</guid>
     <pubDate>Wed, 18 Feb 2026 00:00:00 GMT</pubDate>
-    <category>pUSD</category>
-    <description>How pUSD delivers counterparty-free yield that scales with protocol adoption, and the ecosystem taking shape around it.</description>
+    <category>USDp</category>
+    <description>How USDp is designed for counterparty-free yield that scales with protocol adoption, and the ecosystem taking shape around it.</description>
   </item>
   <item>
     <title>The Bonding Curve: Polaris' Secret Weapon</title>
@@ -85,7 +85,7 @@
     <guid isPermaLink="true">https://polaris.finance/blog/why-polaris/</guid>
     <pubDate>Wed, 21 Jan 2026 00:00:00 GMT</pubDate>
     <category>Stablecoins</category>
-    <description>Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.</description>
+    <description>Analyzing where USDC, USDS, USDe and LUSD fall short, and how USDp is designed for scalable, yield-bearing stability without counterparty risk.</description>
   </item>
 </channel>
 </rss>

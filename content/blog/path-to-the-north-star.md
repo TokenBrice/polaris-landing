@@ -12,6 +12,8 @@ coverAlt: "A ship crosses a dark sea toward a bright north star beneath the titl
 
 ***Putting the De back into DeFi: a personal account of the path that led us here, and the one ahead.***
 
+**Protocol status:** Polaris is currently on the Sepolia public testnet; testnet assets have no monetary value, no production redemption, and no mainnet claim.
+
 If we wanted to write a timeline of events to highlight the absolute necessity for what we are building at Polaris, we couldn't have done better. Last week we saw an insufficiently distributed trusted setup failing (LayerZero), because of unsafe implementation and risky parametrization (rsETH), leading to [Aave suffering its biggest hit to date](https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580) (ETH drained with unbacked rsETH collateral). The chain of events continued as the Arbitrum Security Council took action and [posted a transaction on behalf of the attacker to freeze his funds](https://www.coindesk.com/markets/2026/04/21/arbitrum-freezes-usd71-million-in-ether-tied-to-kelp-dao-exploit), clarifying to all how much of a trusted setup L2s themselves are. Of course, the Deus Ex Machina finally appeared: an [initiative to recover](https://defiunited.world/) necessary funds to "fill the gap", sourcing assets from donations and various other sources including the frozen ETH on Arbitrum, should enable to keep chugging as if nothing happens.
 
 Funds are recovered, but at what cost? The full event chain is capturing pretty much all of DeFi's main challenges, which can be summarized with "it's not DeFi to begin with". The full story is of course more nuanced, and [better told elsewhere](https://x.com/OAK_Res/status/2047969649745182939). Today instead we would like to share our own story, why we are building Polaris, why it's needed and how it will bring genuine DeFi back into the spotlight. Grab a coffee, we're going for the full story on this one:
@@ -19,8 +21,6 @@ Funds are recovered, but at what cost? The full event chain is capturing pretty 
 ## NG: Polaris Origins
 
 About two years ago, Robert Lauko (founder of Liquity) began researching a novel approach to build a decentralized and scalable stablecoin, with a fundamental breakthrough compared to previous stablecoins: using a bonding-curve backed ETH derivative as collateral. This key innovation solved a problem that had long plagued CDP stablecoins, SAI (early DAI) and LUSD among them, the latter spending roughly a fifth of its existence >1% above peg: their structural inability to handle above-peg scenarios.
-
-![Early NG presentation slide introducing the bonding-curve collateral concept.](/blog/ng.png "The first presentation of NG, the project that became Polaris.")
 
 Laurens joined this side project to help research this novel approach. They built an **extensive simulation engine allowing them to test many variants of the idea and iterate on the early parametrization**. It quickly became apparent that the bonding curve based approach had many benefits beyond solving the overpeg issue, and the early model for Polaris, then called "NG" (for Next Gen) was further refined.
 
@@ -32,9 +32,9 @@ So I naturally told [Robert Mullins (0xLuude from the DeFi Collective)](https://
 
 Along with Robert M., we already had solid ground: an extensive network in DeFi, deep understanding of the space, suited and complementary skills, practical experience with liquidity management for stablecoins: enough to cover the broad skillset needed for a launching a protocol, apart from the actual development. This is where Laurens formally came into play, even though he was involved in the research since the model's earliest days. Though we previously didn't know each other, the shared Liquity connection helped to jumpstart the bond and Laurens promptly joined the early team as our CTO.
 
-![Timeline from SAI through LUSD and BOLD to Polaris pUSD.](/infographics/polaris-lineage.png "The CDP lineage that led from Maker and Liquity to Polaris.")
+![Timeline from SAI through LUSD and BOLD to Polaris USDp.](/infographics/polaris-lineage.png "The CDP lineage that led from Maker and Liquity to Polaris.")
 
-**Diagram summary.** SAI established single-collateral CDPs in 2017, LUSD made them immutable in 2021, BOLD refined the mechanism in 2024, and pUSD adds bonding-curve collateral to address over-peg pressure.
+**Diagram summary.** SAI established single-collateral CDPs in 2017, LUSD made them immutable in 2021, BOLD refined the mechanism in 2024, and USDp adds bonding-curve collateral to address over-peg pressure.
 
 We quickly learned to work together and the project advanced rapidly. After having hardened the base model until late Summer 2025, we then got support from some of Liquity's devs that had finished their work on V2 by then. Still, it wasn't without hurdles. A fourth cofounder was envisioned for a while, before we realized it wasn't working. At the start, I was the CEO, somehow stumbling into the role, willing to do whatever it took to get the project moving.
 
@@ -82,7 +82,7 @@ ETH staking is security, but do we really need 1/3 of all ETH in existence locke
 
 The whole restaking industry built on top is mostly an economics game. Restaking has yet to find real consumers for the economic guarantees it provides as most of the sector remains speculative, despite being built on the true primitive that is staking.
 
-pETH provides a genuinely novel, uncorrelated yield and represents a novel primitive any protocol can build on top. pETH's yields are not confined to Polaris. Thanks to the [Flows](/blog/polaris-flows/), any protocol building on top can access them. pETH, along with its derivatives fpETH and vpETH, offers a full ETH-correlated yielding suite to DeFi participants. **fpETH will be a direct alternative to staked ETH, a fully redeemable yield-bearing ETH**.
+pETH provides a genuinely novel, uncorrelated yield design and represents a primitive other protocols can build on top. pETH's potential yields are not confined to Polaris. Thanks to the [Flows](/blog/polaris-flows/), eligible protocols building on top can access them. pETH, along with its shipped Sepolia primitives fpETH and vpETH, offers an ETH-correlated testnet suite today. **fpETH is designed as a direct alternative to staked ETH, with redemption tested through the protocol rather than demonstrated in production.**
 
 The third and last item is less technical, but equally important. Beyond the current limitations, **DeFi is in the middle of a crisis of faith**. Early believers who pushed the space are washed out at an alarming rate. Without a sizable course-correction, there will soon be only suits and extractors left.
 
@@ -93,3 +93,5 @@ I was there, from day one. Not a kid anymore, but still young and hopeful; I dov
 In a world where finance is at the core, **this is everything**. If the initial DeFi vision can be delivered upon, it will transform the world for the better. Not in a bullshitty startuppy "let's change the world" way, but in the literal meaning. Even if the success chances are 1%, those odds are worth taking. Many decisions in Polaris were solved on a similar evaluation, when we realized that the worst that could happen with an envisioned feature would be… nothing. "Worst case scenario: nothing happens" became a bit of a motto for the team. Such decisions are the best ones, especially when **the best case scenario swaps the veneration of Moloch for that of Maat**.
 
 Heads up trenchers: not all is lost, not everyone capitulated: the fight is merely beginning and we're ready for it until our last breath.
+
+*This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.*

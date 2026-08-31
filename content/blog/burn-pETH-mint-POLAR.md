@@ -15,6 +15,8 @@ It's a fair question, if not the most important one to ask about any protocol to
 
 So you could meet our claim that POLAR is different with skepticism, and that’s understandable. Let’s earn that claim instead of asserting it. This article details POLAR’s role, focusing on its cornerstone mechanism that connects it with the whole StablecoinOS: conversions.
 
+**Protocol status:** Polaris is currently on the Sepolia public testnet; testnet assets have no monetary value, no production redemption, and no mainnet claim. The mechanism described below is shipped for testing, not demonstrated at mainnet scale.
+
 ## Why a third token?
 
 Polaris runs on three engines: pETH, the pAssets and POLAR. The first two [handle everything the protocol needs to function](/blog/bonding-curve/): pETH backs the CDPs, the [Stability Pool generates yield](/blog/pusd-no-counterparty/#pusd-self-scaling-yield), interest rates self-adjust, liquidations process autonomously. **Polaris works without POLAR**. It would mint pAssets, maintain peg stability and generate yield just fine.
@@ -23,13 +25,13 @@ So why add a third token? Because there's a difference between functioning and s
 
 We used an inward- vs. outward-facing logic while designing Polaris' economic flows. The **inward-facing elements** (interest rates, pETH floor growth, Stability Pool incentivization) are all handled with pETH and the pAssets. They sustain the core. But a protocol that only looks inward doesn't grow an ecosystem around itself: it doesn't bootstrap liquidity on external DEXes, incentivize Pendle markets or attract new teams to deploy pAssets on the [StablecoinOS](/blog/polaris-mints-anything/#one-collateral-all-kinds-of-debt-assets).
 
-**POLAR handles the outward-facing elements**: ecosystem liquidity, gauge-directed incentives, StablecoinOS onboarding. It's the growth lever, deliberately separated from the core so that the core's sustainability never depends on it. If POLAR incentives dried up tomorrow, pUSD would still mint, the bonding curve would still function and the Stability Pool would still pay yield. The base protocol doesn't need POLAR to survive, but it scales much better with it.
+**POLAR handles the outward-facing elements** through bounded stewardship and the ecosystem-growth budget, while hard-asset Flows replace the earlier gauge-directed incentive design. It's a growth lever deliberately separated from the core. If POLAR incentives dried up tomorrow, USDp would still mint, the bonding curve would still function and the Stability Pool would still accrue borrower interest and liquidation gains.
 
 This separation is the whole point. And the conversion mechanism is what enforces it.
 
 ## The conversion mechanism
 
-Here is the core idea: after the initial distribution, new POLAR can only enter circulation one way: burning pETH.
+Here is the core idea: after the initial distribution, new POLAR can only enter circulation through pETH→POLAR conversions. A converter supplies pETH, and the Fee Router is the component that burns the collected pETH at the floor.
 
 This choice is deliberate. Like most of you, we’re not inflation fans to begin with, but this unique design enables us to align inflation with the most synergetic action someone can take in the StablecoinOS, benefiting all its participants, so it makes this special type of inflation tolerable, if not even desirable. Let's unpack how it works.
 
@@ -47,19 +49,19 @@ The mechanism uses a **spike-and-decay pricing model**:
 
 This creates a natural rhythm. The price decays until an arbitrageur spots an opportunity: the conversion price has drifted below the market price of POLAR. They execute a conversion to capture the spread. The conversion spikes the price back up, eliminating the opportunity until the decay reopens it.
 
-![Conversion price decaying over time and spiking upward after each POLAR conversion.](/infographics/spike-and-decay.png "Each conversion resets the opportunity before the POLAR price begins decaying again.")
+![Conversion price decaying over time and spiking upward after each pETH→POLAR conversion.](/infographics/spike-and-decay.png "Each conversion resets the opportunity before the POLAR price begins decaying again.")
 
 **The spike is calculated against the POLAR supply, not the pETH supply**. This is a deliberate design choice: it directs conversions toward smaller, more frequent operations rather than large, supply-shocking events. A whale trying to convert a massive amount of pETH in one go faces rapidly diminishing returns as each conversion spikes the price against them. The mechanism naturally self-regulates toward steady, incremental minting.
 
-*Note: in practice, conversions, similarly to pUSD mintings and redemptions, will primarily be executed by arbitrage bots and MEV searchers, not by regular users. The spike-and-decay dynamics are tuned for this audience: fast, competitive and self-correcting.*
+*Note: in practice, conversions, similarly to USDp mintings and redemptions, will primarily be executed by arbitrage bots and MEV searchers, not by regular users. The spike-and-decay dynamics are tuned for this audience: fast, competitive and self-correcting.*
 
-### What happens to the burned pETH
+### What happens to the collected pETH
 
-Burning pETH through the conversion mechanism has three consequences:
+Submitting pETH through the conversion mechanism and having the Fee Router burn it at the floor has three consequences:
 
 1. **The market price is pushed upward** (since pETH must be acquired to be burned, this is an arbitrage operation)  
 2. **The floor price is pushed upward** (detailed explainer right below).  
-3. **ETH is released from the bonding curve reserve.** The ETH that was backing those burned pETH tokens is freed up. This released ETH is the conversion gain. 
+3. **ETH is released from the bonding curve reserve.** The Fee Router's floor burn frees the ETH backing the collected pETH. 
 
 The released ETH corresponds to the area under the bonding curve for the burned portion of supply. It's not a fixed amount: it's a function of the bonding curve's shape and the current supply. The more pETH that has been minted (higher supply, higher prices on the curve), the more ETH each unit of burned pETH releases.
 
@@ -69,11 +71,11 @@ Here's what matters: **the bonding curve's structural guarantees get better afte
 
 ![pETH conversions ratcheting the bonding-curve floor upward through successive burns.](/infographics/floor-price-ratchet.png "Conversions can raise or preserve the pETH floor, but cannot lower it.")
 
-This is where conversion gets genuinely elegant. Every conversion burns pETH, reducing supply while slightly improving the reserve structure. The mathematical consequence: **the floor and market prices increase with every conversion**.
+This is where conversion gets genuinely elegant. Every conversion sends pETH to the Fee Router for a floor burn, reducing supply while slightly improving the reserve structure. The mathematical consequence is that the floor ratchets upward; market price remains market-dependent.
 
 If all outstanding pETH were sold back to the bonding curve after a conversion event, the final exit price would be higher than before the conversion occurred. It's a direct consequence of reducing supply on a power-law curve.
 
-Conversions are strictly one-way: pETH can be burned for POLAR, but POLAR cannot be converted back to pETH. The floor price can therefore only increase or stay constant. It never decreases from conversion activity.
+Conversions are strictly one-way: pETH can be submitted for POLAR, but POLAR cannot be converted back to pETH. Once the Fee Router burns the collected pETH, the floor price can only increase or stay constant. It never decreases from pETH→POLAR conversion activity.
 
 This creates a feedback loop that benefits the entire protocol:
 
@@ -82,32 +84,27 @@ This creates a feedback loop that benefits the entire protocol:
 * **Stability Pool depositors** benefit from a healthier system-wide collateralization ratio  
 * **The protocol as a whole** becomes more resilient with every conversion
 
-The [bonding curve article](/blog/bonding-curve/) covered the two mechanisms that raise pETH's floor: swap fee burns and conversions. Both are equally important. Swap fees are more frequent and enable the floor to always go up, no matter the price action on POLAR, while the conversions have a bigger floor-goes-up potential, but can be more sporadic, depending on POLAR’s and the broader market price action.
+The [bonding curve article](/blog/bonding-curve/) covers the three fee streams that can raise pETH's floor: Bonding curve swap fees, Reserve Loan fees and pETH→POLAR conversions. Each collects pETH-denominated fees; the Fee Router performs the floor burn that raises the floor.
 
 ### Where does the released ETH go?
 
-The ETH freed from the bonding curve during conversion doesn't vanish: it becomes pETH yield. But for whom and how?
+The ETH freed when the Fee Router burns conversion-collected pETH at the floor doesn't vanish. The router uses it to buy newly minted pETH for eligible pETH-side recipients. But for whom and how?
 
-![Released ETH splitting between a converter rebate and the Fee Router.](/infographics/conversion-flow.png "The Fee Router buffers converted pETH before distributing yield to Troves and vePOLAR lockers.")
+![pETH from a conversion entering the Fee Router, which burns it at the floor before released ETH is recycled into newly minted pETH.](/infographics/conversion-flow.png "The Fee Router burns conversion-collected pETH at the floor, then uses released ETH to buy newly minted pETH.")
 
-**The first step is the payment of the ETH rebate to the converter.** Once that is done, the remaining ETH are swapped into pETH and forwarded to the Fee Router.
+The converter rebate is applied within the conversion parameters. The collected pETH then reaches the Fee Router, which burns it at the floor; released ETH not used by the rebate is used to buy newly minted pETH for distribution.
 
 #### Converter Rebate
 
-**The rebate is a stewardship-controlled dial between conversion volume and system yield**. Let’s consider the two possible extremes to better illustrate it:
-
-1. At 0%: Maximum yield to the system. Conversions are expensive because the converter gets no ETH back. This is the ideal setting when POLAR is in a bull market: people are happy to burn pETH for POLAR, and the system keeps all the yield.   
-2. At 100%: Zero yield. Conversions become very attractive, with their effective cost depending on the pETH floor ratio since all burned reserve tokens are returned to the converter. This is an emergency lever: if the floor price is stalling and POLAR's market value is too low to make conversions attractive, stewardship can crank the rebate up to drive conversion volume and raise the floor. 
-
-**The sweet spot lies somewhere in between**, and it will shift with market conditions. When the protocol needs to encourage more conversion activity (early growth phases, for instance), the rebate can be dialed up. When the protocol is mature and conversions happen organically, the rebate can be lowered to maximize protocol yield. **The core metric stewards must watch is the market cap ratio between POLAR and pETH**. When POLAR’s is bigger, running at 0 rebate is sensible; when the market cap flips, higher rebates are defensible.
+**The rebate is a stewardship-controlled dial between conversion volume and system yield**, adjustable only within predefined protocol boundaries. A lower rebate leaves more released ETH for the pETH-side distribution; a higher rebate makes conversion more attractive but leaves less for that distribution. No numeric upper bound is asserted here.
 
 The total amount of ETH released from the bonding curve is unaffected by this split. The floor price impact is identical regardless of how the pETH is distributed afterward. **The rebate reshapes the distribution of value, not the underlying collateral dynamics.**
 
 #### Fee Router
 
-The Fee Router is a key component of Polaris, **receiving pETH from the Conversion mechanism, as well as from the bonding curve swapping fees**. The Fee Router does a bit more than what its name suggests: beyond routing, it **also buffers the pETH** it gets to release it over time, avoiding yield spikes.
+The Fee Router is a key component of Polaris, receiving pETH-denominated fees from Bonding curve swap fees, Reserve Loan fees and pETH→POLAR conversions. It burns collected pETH at the bonding-curve floor, which raises that floor and releases ETH, then uses the released ETH to buy newly minted pETH.
 
-Stewardship ultimately decides where the Fee Router allocates the pETH it obtains: pETH Troves of various instances (pUSD, pGOLD, etc.), vePOLAR lockers, etc. The initial parameters are set as 100% to pETH Troves to stimulate the protocol’s early growth.
+Stewardship can adjust eligible Flow recipients and weights within predefined protocol boundaries. This pETH-fee path is separate from pAsset minter interest, which goes to Stability Pools and their Earn Vault wrappers, with a share for vePOLAR.
 
 ## vePOLAR: locking and earning
 
@@ -115,12 +112,12 @@ POLAR on its own is a token. vePOLAR is that token put to work.
 
 By locking POLAR as vePOLAR, holders gain two things: **yield and stewardship power**. The yield comes from protocol fees, specifically, a share of the interest rate paid by borrowing any pAsset.
 
-The stewardship powers were [covered extensively in our previous article](/blog/stewardship-not-governance/#so-what-is-stewardship), but to recap: vePOLAR holders steward the bounded parameters of the StablecoinOS: CDP licensing, fee splits, gauge emissions, conversion parameters and onboarding. The core protocol remains immutable and untouchable. Stewardship is about directing growth, not altering foundations.
+The stewardship powers were [covered extensively in our previous article](/blog/stewardship-not-governance/#so-what-is-stewardship), but to recap: vePOLAR holders steward interest-rate splits, pETH→POLAR conversion parameters, faulty-oracle replacement, Flow-recipient whitelisting or removal and Flow-weight adjustments within predefined protocol boundaries. The core protocol remains immutable and untouchable.
 
 What makes this design coherent is the alignment between conversion activity and vePOLAR value. More conversions mean:
 
 * More pETH burned ⇒ higher floor price ⇒ healthier protocol  
-* More ETH released ⇒ more yield for pETH Trove holders ⇒ more interest rates collected ⇒ more yield for vePOLAR holders  
+* More ETH released by Fee Router burns ⇒ more pETH-side Flow capacity; pAsset minter interest separately supports Stability Pools, Earn Vaults and vePOLAR  
 * More POLAR minted ⇒ more potential vePOLAR supply ⇒ more stewardship participation
 
 The conversion mechanism creates a sustainable economic loop where minting the ecosystem token directly strengthens the core protocol. Compare that to the typical DeFi model where token emissions dilute holders while providing no structural benefit to the protocol itself.
@@ -131,8 +128,8 @@ Every token emission is dilutive. We won't pretend otherwise. When new POLAR is 
 
 But consider the full picture. Each conversion that dilutes POLAR holders simultaneously:
 
-* Burns pETH, raising the floor price  
-* Releases ETH yield to vePOLAR holders  
+* Supplies pETH for the Fee Router to burn, raising the floor price  
+* Releases ETH that the Fee Router recycles into newly minted pETH  
 * Strengthens the protocol's collateralization
 
 **The dilution is productive**. Every unit of dilution corresponds to a concrete improvement in the protocol's fundamentals. This is structurally different from emission token models like CRV, where token inflation is disconnected from any direct corresponding protocol benefit. 
@@ -156,6 +153,10 @@ It answers "why does POLAR exist?" with a mechanism, not a promise: **POLAR exis
 
 It also answers "what stops this from being extractive?" with structure: bounded parameters, immutable core contracts and progressive dilution that accelerates with protocol success.
 
-We still have ground to cover. The gauge system, PolarEX integration and the full StablecoinOS economic model all deserve their own deep dives. But the conversion mechanism is the keystone: understand it, and the rest of Polaris' token design falls into place.
+*Editor's note, April 13, 2026: the earlier gauge and PolarEX incentive design was superseded by pETH and pAsset Flows. POLAR gauges are not part of the current design.*
+
+The conversion mechanism remains the keystone: understand it, and the rest of Polaris' token design falls into place.
 
 **The bonding curve makes pETH work. The CDP makes pAssets work. The conversion mechanism and POLAR make them work together.**
+
+*This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.*

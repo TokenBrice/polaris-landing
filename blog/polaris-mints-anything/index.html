@@ -11,11 +11,17 @@
 <meta property="og:url" content="https://polaris.finance/blog/polaris-mints-anything/">
 <meta property="og:site_name" content="Polaris">
 <meta property="og:image" content="https://polaris.finance/assets/blog/polaris-mints-anything-cover.png">
-<meta property="og:image:alt" content="A constellation of pAssets orbiting Polaris, including pUSD, pGOLD, pCHF and pETH.">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="A constellation of pAssets orbiting Polaris, including USDp, GOLDp, pCHF and pETH.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image:alt" content="A constellation of pAssets orbiting Polaris, including pUSD, pGOLD, pCHF and pETH.">
+<meta name="twitter:site" content="@polarisfinance_">
+<meta name="twitter:creator" content="@polarisfinance_">
+<meta name="twitter:title" content="CDPs Mint Dollars. Polaris Mints Anything — Polaris">
+<meta name="twitter:description" content="From Maker to Liquity, CDP models shaped DeFi lending. Polaris takes the blueprint further with pETH, self-adjusting rates and a factory for stablecoins pegged to anything.">
+<meta name="twitter:image" content="https://polaris.finance/assets/blog/polaris-mints-anything-cover.png">
+<meta name="twitter:image:alt" content="A constellation of pAssets orbiting Polaris, including USDp, GOLDp, pCHF and pETH.">
 <meta name="theme-color" content="#08090c">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://polaris.finance/blog/polaris-mints-anything/">
@@ -29,7 +35,7 @@
 <link rel="stylesheet" href="/blog.css">
 <meta property="article:published_time" content="2026-02-02">
 <meta property="article:section" content="StablecoinOS">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"CDPs Mint Dollars. Polaris Mints Anything","description":"From Maker to Liquity, CDP models shaped DeFi lending. Polaris takes the blueprint further with pETH, self-adjusting rates and a factory for stablecoins pegged to anything.","datePublished":"2026-02-02","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@type":"Organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/polaris-mints-anything/"},"articleSection":"StablecoinOS","wordCount":2015,"timeRequired":"PT9M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/blog/polaris-mints-anything-cover.png","width":1200,"height":630},"url":"https://polaris.finance/blog/polaris-mints-anything/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://polaris.finance/blog/polaris-mints-anything/#article","headline":"CDPs Mint Dollars. Polaris Mints Anything","description":"From Maker to Liquity, CDP models shaped DeFi lending. Polaris takes the blueprint further with pETH, self-adjusting rates and a factory for stablecoins pegged to anything.","datePublished":"2026-02-02","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@id":"https://polaris.finance/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/polaris-mints-anything/"},"articleSection":"StablecoinOS","wordCount":1998,"timeRequired":"PT9M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/blog/polaris-mints-anything-cover.png","width":1200,"height":630},"url":"https://polaris.finance/blog/polaris-mints-anything/"},{"@type":"BreadcrumbList","@id":"https://polaris.finance/blog/polaris-mints-anything/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Field notes","item":"https://polaris.finance/blog/"},{"@type":"ListItem","position":2,"name":"StablecoinOS"}]},{"@type":"Organization","@id":"https://polaris.finance/#organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}}]}</script>
 </head>
 <body class="blog">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -75,7 +81,7 @@
   <span>9 min read</span>
 </div>
         </div>
-        <a class="post-hero__media" href="/assets/blog/polaris-mints-anything-cover.png"><img class="post-hero__cover" src="/assets/blog/polaris-mints-anything-cover.png" srcset="/assets/blog/polaris-mints-anything-cover-640.webp 640w, /assets/blog/polaris-mints-anything-cover-1200.webp 1200w" sizes="(min-width: 64rem) 42vw, 100vw" alt="A constellation of pAssets orbiting Polaris, including pUSD, pGOLD, pCHF and pETH." width="1200" height="630" loading="eager" fetchpriority="high" decoding="async"></a>
+        <a class="post-hero__media" href="/assets/blog/polaris-mints-anything-cover.png"><img class="post-hero__cover" src="/assets/blog/polaris-mints-anything-cover.png" srcset="/assets/blog/polaris-mints-anything-cover-640.webp 640w, /assets/blog/polaris-mints-anything-cover-1200.webp 1200w" sizes="(min-width: 64rem) 42vw, 100vw" alt="A constellation of pAssets orbiting Polaris, including USDp, GOLDp, pCHF and pETH." width="1200" height="630" loading="eager" fetchpriority="high" decoding="async"></a>
       </div>
     </div>
   </header>
@@ -107,6 +113,7 @@
 </details>
       <div class="post-body">
 <p>The Collateralized Debt Position (CDP) model has become quite the DeFi staple. It was initially introduced by Maker with the very first version of DAI (now called SAI), which reached mainnet as early as late 2017 back when DeFi was not even called as such. Since the overall model and the very concept of DeFi was so new then, it took a couple of years for Maker to attract deposits in size: it crossed the $200 millions TVL mark about two years post launch.</p>
+<p><strong>Protocol status:</strong> Polaris is currently on the Sepolia public testnet; testnet assets have no monetary value, no production redemption, and no mainnet claim. Historical CDP results below belong to earlier protocols; Polaris-specific performance remains unproven in production.</p>
 <p>But then, as things usually go in DeFi, the innovation picked up, and many twists and variants on the base MakerCDP model were experimented with. With the CDP model now less foreign to the average DeFi user, deposits started to show up much more quickly: Liquity v1 was released in April 2021 and reached $1B TVL in 10 days. The rest is history, and CDP protocols became quasi as familiar as money markets are to the average DeFi user.</p>
 <p>With this article, we want to take a step back to reflect on the main evolution of CDP protocols, the strengths and weaknesses of the model and how Polaris innovates to build a next generation CDP due to some unique additions: the bonding curve and the StablecoinOS.</p>
 <h2 id="what-is-a-cdp">What is a CDP?<a class="heading-anchor" href="#what-is-a-cdp" aria-label="Link to What is a CDP?">#</a></h2>
@@ -123,7 +130,7 @@
 <p>Polaris&#39; unique additions reinforce the core strengths of the CDP system while dampening its weaknesses. We will consider the main ones below:</p>
 <h3 id="peth-the-key-to-greater-capital-efficiency">pETH: The Key to Greater Capital Efficiency<a class="heading-anchor" href="#peth-the-key-to-greater-capital-efficiency" aria-label="Link to pETH: The Key to Greater Capital Efficiency">#</a></h3>
 <p><strong>Polaris is free of any external dependencies which would limit its scaling capabilities</strong>, and that is why it will not accept staked ETH tokens like wstETH as collateral. Instead, it uses pETH, obtained by depositing ETH into a bonding curve. This key difference enables greater capital efficiency, as pETH has an ever-rising rising price floor against ETH.</p>
-<p>pETH deployed as collateral in a borrowing position is also eligible for yield generated by other components of the system, such as the ETH released from the bonding curve when POLAR conversions occur. Overall, that means that:</p>
+<p>pETH deployed as collateral in a borrowing position can also be eligible for the pETH-side Flow. Bonding curve swap fees, Reserve Loan fees and pETH→POLAR conversions collect pETH; the Fee Router burns it at the floor, releases ETH and buys newly minted pETH for eligible recipients. This is separate from pAsset minter interest flowing to Stability Pools / Earn Vaults and vePOLAR. Overall, that means that:</p>
 <ol>
 <li>pETH is an ETH-proxy, with a rising price floor against ETH  </li>
 <li>pETH is yield bearing</li>
@@ -137,35 +144,36 @@
 <p><strong>The depeg upward situation is potentially more problematic</strong>, as this is what forced Maker to adopt the USDC-PSM, erasing any pretense of trustlessness or censorship-resistance. It also affected Liquity v1 adversely, with LUSD sustaining a premium for more than a year (May 2022 - June 2023). An upward depeg creates uncertainty with the borrowers who are not keeping exposure in the borrowed stablecoin: they might sell the stablecoin at $1.02 today, only to find it at $1.04 on the markets later, on the day they want to repay. It effectively creates an additional and unpredictable borrowing cost.</p>
 <p>To solve this, Polaris uses a new mechanism we call “minting” which can be pictured as the inverse of a redemption:</p>
 <ul>
-<li>With redemptions, arbitrageurs burn pUSD (=repay debt) to obtain pETH (from users CDPs).  </li>
-<li>With mintings, arbitrageurs exchange pETH (added to troves collateral) to obtain pUSD (minted on users CDPs).</li>
+<li>With redemptions, arbitrageurs burn USDp (=repay debt) to obtain pETH (from users CDPs).  </li>
+<li>With mintings, arbitrageurs exchange pETH (added to troves collateral) to obtain USDp (minted on users CDPs).</li>
 </ul>
-<p>This new mechanism creates an arbitrage flow in upward-depeg scenario as strong as the redemptions are in downward-depeg situations, ensuring pUSD remain perfectly balanced at all times. <strong>Minting is made possible by the existence of the bonding curve</strong>: yet another one of its many benefits!</p>
+<p>This new mechanism creates an arbitrage flow in upward-depeg scenario as strong as the redemptions are in downward-depeg situations, ensuring USDp remain perfectly balanced at all times. <strong>Minting is made possible by the existence of the bonding curve</strong>: yet another one of its many benefits!</p>
 <h3 id="autonomous-market-aware-interest-rates">Autonomous Market-Aware Interest Rates<a class="heading-anchor" href="#autonomous-market-aware-interest-rates" aria-label="Link to Autonomous Market-Aware Interest Rates">#</a></h3>
 <p>The interest rate calculation is a key point of tension and risks for CDP models. Some never tried to solve the problem: Maker, 8 years in operations, is still using governance-defined interest rates leading to wild rates spikes, unpredictability for the borrowers, mismatch with market conditions and governance bloat. Others, like Liquity v1 had no interest rate to begin with (only an initiation fee), but it led to sustained downward pressure on the LUSD supply as the reference earning rate (T-bill rate) increased. Liquity v2 uses user-defined interest rates, which solves some key issues, but generates another: the added complexity is pushed onto the user, many of which rely on interest rate managers charging additional fees.</p>
-<p><strong>Polaris is internalizing the learnings from all these systems and elegantly solving the problem once and for all with a fully autonomous market-aware interest rate</strong>. How? The simple way would be with a pUSD price oracle. The interest rate can then be adjusted upward if pUSD&lt;$1 (⇒ increased pressure to repay debt) or downward if pUSD&gt;$1 (⇒ increased incentive to borrow). But that would add an avoidable external dependency, so it’s a no-go.</p>
+<p><strong>Polaris is internalizing the learnings from all these systems and elegantly solving the problem once and for all with a fully autonomous market-aware interest rate</strong>. How? The simple way would be with a USDp price oracle. The interest rate can then be adjusted upward if USDp&lt;$1 (⇒ increased pressure to repay debt) or downward if USDp&gt;$1 (⇒ increased incentive to borrow). But that would add an avoidable external dependency, so it’s a no-go.</p>
 <p>But remember the bonding curve, which enables the minting mechanism? And that we also have redemptions? Now the equation is simple:</p>
 <ol>
-<li>Redemption is profitable when pUSD&lt;$1 ⇒ a spike in redemption volume is a proxy signal for a downward depeg  </li>
-<li>Minting is profitable when pUSD&gt;$1 ⇒ a spike in minting volume is a proxy signal for an upward depeg</li>
+<li>Redemption is profitable when USDp&lt;$1 ⇒ a spike in redemption volume is a proxy signal for a downward depeg  </li>
+<li>Minting is profitable when USDp&gt;$1 ⇒ a spike in minting volume is a proxy signal for an upward depeg</li>
 </ol>
-<figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/peg-stability.webp"><img src="/assets/infographics/peg-stability.webp" srcset="/assets/infographics/peg-stability-640.webp 640w, /assets/infographics/peg-stability-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 1040px" alt="Redemption and minting arbitrage flows pushing pUSD back toward its peg." width="1680" height="1049" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">Redemptions counter downward pressure while minting counters upward pressure.</figcaption></figure>
-<p>Using these signals, the system can be aware of the peg situation of pUSD, without needing access to its price feed. And there you have it, the “pUSD price oracle”, except it doesn’t need ChainLink or any other provider; it elegantly uses the information already available in the system. </p>
-<p><em>Please note that we are talking about how the system is aware of pUSD price/peg status here, not how the price of ETH is fetched.</em></p>
+<figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/peg-stability.webp"><img src="/assets/infographics/peg-stability.webp" srcset="/assets/infographics/peg-stability-640.webp 640w, /assets/infographics/peg-stability-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 1040px" alt="Redemption and minting arbitrage flows pushing USDp back toward its peg." width="1680" height="1049" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">Redemptions counter downward pressure while minting counters upward pressure.</figcaption></figure>
+<p>Using these signals, the system can be aware of the peg situation of USDp, without needing access to its price feed. And there you have it, the “USDp price oracle”, except it doesn’t need ChainLink or any other provider; it elegantly uses the information already available in the system. </p>
+<p><em>Please note that we are talking about how the system is aware of USDp price/peg status here, not how the price of ETH is fetched.</em></p>
 <p>The above works in tandem with the usual, slower, native repegging mechanisms stemming from the CDP model:</p>
 <ul>
-<li>If pUSD is under peg, existing borrowers who sold their pUSD might consider repaying their debt with a discount: buy pUSD off market ⇒ burn it to repay debt.  </li>
-<li>If pUSD is over peg, existing borrowers with available capacity / new borrowers might consider borrowing more pUSD and selling it to secure the profits.</li>
+<li>If USDp is under peg, existing borrowers who sold their USDp might consider repaying their debt with a discount: buy USDp off market ⇒ burn it to repay debt.  </li>
+<li>If USDp is over peg, existing borrowers with available capacity / new borrowers might consider borrowing more USDp and selling it to secure the profits.</li>
 </ul>
 <p>Enough with the bonding curve for today, we will deep dive into it soon. Let’s switch the focus to the bigger picture with the StablecoinOS:</p>
 <h2 id="one-collateral-all-kinds-of-debt-assets">One Collateral, All Kinds of Debt Assets<a class="heading-anchor" href="#one-collateral-all-kinds-of-debt-assets" aria-label="Link to One Collateral, All Kinds of Debt Assets">#</a></h2>
-<p>So far, we’ve been working with examples that are one step away from reality: we considered only pUSD. Yet <strong>Polaris is less a CDP-protocol than a CDP protocols factory</strong>, all neatly integrated within the broader ecosystem, with every instance sharing the same pETH collateral minted against the same bonding curve: </p>
+<p>So far, we’ve been working with examples that are one step away from reality: we considered only USDp. Yet <strong>Polaris is less a CDP-protocol than a CDP protocols factory</strong>, all neatly integrated within the broader ecosystem, with every instance sharing the same pETH collateral minted against the same bonding curve: </p>
 <figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/stablecoin-OS.webp"><img src="/assets/infographics/stablecoin-OS.webp" srcset="/assets/infographics/stablecoin-OS-640.webp 640w, /assets/infographics/stablecoin-OS-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 1040px" alt="Multiple pAssets sharing the same pETH collateral through StablecoinOS." width="1686" height="955" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">StablecoinOS uses one pETH collateral base for many debt assets.</figcaption></figure>
-<p>In that sense, <strong>Polaris will be the first protocol to make full use of one of the key benefits of CDP models: they can produce assets pegged to virtually anything</strong>, assuming that, just like Polaris, their fee flow is flexible enough to support assets with negative borrowing costs such as Gold. We’re working on pUSD and pGold ourselves, and any relevant team can join the StablecoinOS and deliver the stable of their choosing: pCHF, pEUR, pAUD, etc.</p>
+<p>In that sense, <strong>Polaris is designed to make full use of one of the key benefits of CDP models: they can produce assets pegged to virtually anything</strong>, assuming their interest flows can support assets with low or negative effective borrowing costs such as gold. USDp and GOLDp are the initial examples; future pAssets remain prospective.</p>
 <figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/pbigmac-icon.webp"><img src="/assets/infographics/pbigmac-icon.webp" alt="Concept icon for pBigMac, a hypothetical Big Mac Index token." width="256" height="256" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">pBigMac illustrates that StablecoinOS debt assets need not track fiat currencies.</figcaption></figure>
-<p><strong>We aren&#39;t limited to fiat currencies</strong> either, as pGold shows: pSilver, pCopper, pUranium are all potentially on the table, granted credible teams manifest to bring them to market. We can get even wilder! Remember: CDP-models are debt-asset agnostic and Polaris can handle all types of interest flows ⇒ <strong>even a pBigMac</strong>, tracking the price of a Big Mac (<a href="https://en.wikipedia.org/wiki/Big_Mac_Index" rel="noopener">Big Mac Index</a>) <strong>is within the realm of possibilities:</strong> we would need a solid team of burgers to carry this one!</p>
-<p>The diversification of the debt assets, all against the same pETH collateral also has benefits beyond increasing the scope that Polaris can cover. Indeed, consider for instance a minimal StablecoinOS with pUSD, pCHF and pGold. On a sigma-6 day on Gold, like January 29, we might observe a spike in liquidations on the pGold instance. But meanwhile, pCHF and pUSD barely moved, so the liquidations on these branches should be marginal. The mutualization of the pETH collateral coupled with each instance having its own debt asset further strengthens the whole StablecoinOS. </p>
-<p>This is the <strong>first layer of what we call the StablecoinOS: many stables sharing the same collateral, each running their dedicated instance</strong>. There is a second layer to the StablecoinOS, which is the incentivization and coordination flows between all these instances, under the stewardship of vePOLAR holders, but we will have to keep this one for a further publication. This layer will allow for further mutualization of the liquidity, with each new stablecoins only needing to sustain liquidity against pUSD to get 1-hop-access to its dense routes against USDC, USDT and ETH.</p>
+<p><strong>We aren&#39;t limited to fiat currencies</strong> either, as GOLDp shows: pSilver, pCopper and pUranium are conceptually possible if suitable oracle and market infrastructure exists. We can get even wilder! Remember: CDP models are debt-asset agnostic and Polaris can handle varied interest flows ⇒ <strong>even a pBigMac</strong>, tracking the price of a Big Mac (<a href="https://en.wikipedia.org/wiki/Big_Mac_Index" rel="noopener">Big Mac Index</a>), is within the design space.</p>
+<p>The diversification of debt assets against the same pETH collateral also has benefits beyond increasing the scope Polaris can cover. Consider a future StablecoinOS with USDp, pCHF and GOLDp. On a severe gold-volatility day, the GOLDp instance might see a liquidation spike while pCHF and USDp move less. Each pAsset has its own Stability Pool NFT positions and corresponding ERC-4626 Earn Vault wrapper, while all instances share pETH collateral.</p>
+<p>This is the <strong>first layer of what we call the StablecoinOS: many stables sharing the same collateral, each running their dedicated instance</strong>. The second layer is the pETH and pAsset Flow system, with recipient whitelisting, removal and weight adjustments bounded under vePOLAR stewardship.</p>
+<p><em>This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.</em></p>
       </div>
     </div>
   </section>
@@ -175,7 +183,7 @@
     <h2 id="related-polaris-mints-anything">Related reading</h2>
     <div class="related-posts">
       <a class="related-post" href="/blog/path-to-the-north-star/"><span>Team &amp; mission · 12 min</span><strong>The Path to the North Star</strong></a>
-      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; pUSD Flows</strong></a>
+      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; USDp Flows</strong></a>
       <a class="related-post" href="/blog/bull-case/"><span>Polaris thesis · 10 min</span><strong>The Bull Case for Polaris</strong></a>
     </div>
   </section>

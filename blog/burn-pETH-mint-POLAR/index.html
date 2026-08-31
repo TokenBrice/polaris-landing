@@ -11,10 +11,16 @@
 <meta property="og:url" content="https://polaris.finance/blog/burn-pETH-mint-POLAR/">
 <meta property="og:site_name" content="Polaris">
 <meta property="og:image" content="https://polaris.finance/assets/blog/burn-peth-mint-polar-cover.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="pETH converting through a burning gateway into POLAR against a starry background.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@polarisfinance_">
+<meta name="twitter:creator" content="@polarisfinance_">
+<meta name="twitter:title" content="Burn pETH, Mint POLAR: The Conversion Mechanism — Polaris">
+<meta name="twitter:description" content="How a single primitive connects Polaris' three engines, and why every conversion strengthens the protocol.">
+<meta name="twitter:image" content="https://polaris.finance/assets/blog/burn-peth-mint-polar-cover.png">
 <meta name="twitter:image:alt" content="pETH converting through a burning gateway into POLAR against a starry background.">
 <meta name="theme-color" content="#08090c">
 <meta name="color-scheme" content="dark light">
@@ -29,7 +35,7 @@
 <link rel="stylesheet" href="/blog.css">
 <meta property="article:published_time" content="2026-03-10">
 <meta property="article:section" content="POLAR mechanics">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Burn pETH, Mint POLAR: The Conversion Mechanism","description":"How a single primitive connects Polaris' three engines, and why every conversion strengthens the protocol.","datePublished":"2026-03-10","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@type":"Organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/burn-pETH-mint-POLAR/"},"articleSection":"POLAR mechanics","wordCount":2348,"timeRequired":"PT11M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/blog/burn-peth-mint-polar-cover.png","width":1200,"height":630},"url":"https://polaris.finance/blog/burn-pETH-mint-POLAR/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://polaris.finance/blog/burn-pETH-mint-POLAR/#article","headline":"Burn pETH, Mint POLAR: The Conversion Mechanism","description":"How a single primitive connects Polaris' three engines, and why every conversion strengthens the protocol.","datePublished":"2026-03-10","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@id":"https://polaris.finance/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/burn-pETH-mint-POLAR/"},"articleSection":"POLAR mechanics","wordCount":2292,"timeRequired":"PT11M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/blog/burn-peth-mint-polar-cover.png","width":1200,"height":630},"url":"https://polaris.finance/blog/burn-pETH-mint-POLAR/"},{"@type":"BreadcrumbList","@id":"https://polaris.finance/blog/burn-pETH-mint-POLAR/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Field notes","item":"https://polaris.finance/blog/"},{"@type":"ListItem","position":2,"name":"POLAR mechanics"}]},{"@type":"Organization","@id":"https://polaris.finance/#organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}}]}</script>
 </head>
 <body class="blog">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -87,7 +93,7 @@
     <li class="post-toc__item post-toc__item--h2"><a href="#why-a-third-token">Why a third token?</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#the-conversion-mechanism">The conversion mechanism</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#the-auction-spike-and-decay-pricing">The auction: spike-and-decay pricing</a></li>
-    <li class="post-toc__item post-toc__item--h3"><a href="#what-happens-to-the-burned-peth">What happens to the burned pETH</a></li>
+    <li class="post-toc__item post-toc__item--h3"><a href="#what-happens-to-the-collected-peth">What happens to the collected pETH</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#the-floor-price-only-goes-up">The floor price only goes up</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#where-does-the-released-eth-go">Where does the released ETH go?</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#vepolar-locking-and-earning">vePOLAR: locking and earning</a></li>
@@ -102,7 +108,7 @@
     <li class="post-toc__item post-toc__item--h2"><a href="#why-a-third-token">Why a third token?</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#the-conversion-mechanism">The conversion mechanism</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#the-auction-spike-and-decay-pricing">The auction: spike-and-decay pricing</a></li>
-    <li class="post-toc__item post-toc__item--h3"><a href="#what-happens-to-the-burned-peth">What happens to the burned pETH</a></li>
+    <li class="post-toc__item post-toc__item--h3"><a href="#what-happens-to-the-collected-peth">What happens to the collected pETH</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#the-floor-price-only-goes-up">The floor price only goes up</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#where-does-the-released-eth-go">Where does the released ETH go?</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#vepolar-locking-and-earning">vePOLAR: locking and earning</a></li>
@@ -115,14 +121,15 @@
 <p>&quot;Why does POLAR exist?&quot;</p>
 <p>It&#39;s a fair question, if not the most important one to ask about any protocol token. The DeFi graveyard is littered with governance tokens that exist primarily to be sold by foundations and farmers: minted out of thin air, distributed as mercenary incentives and governed by structures that serve insiders more than users. We covered the governance problem <a href="/blog/stewardship-not-governance/">in our last article</a>, and we meant every word of it: we don’t intend to add yet another tombstone to the cemetery of dead DeFi dreams.</p>
 <p>So you could meet our claim that POLAR is different with skepticism, and that’s understandable. Let’s earn that claim instead of asserting it. This article details POLAR’s role, focusing on its cornerstone mechanism that connects it with the whole StablecoinOS: conversions.</p>
+<p><strong>Protocol status:</strong> Polaris is currently on the Sepolia public testnet; testnet assets have no monetary value, no production redemption, and no mainnet claim. The mechanism described below is shipped for testing, not demonstrated at mainnet scale.</p>
 <h2 id="why-a-third-token">Why a third token?<a class="heading-anchor" href="#why-a-third-token" aria-label="Link to Why a third token?">#</a></h2>
 <p>Polaris runs on three engines: pETH, the pAssets and POLAR. The first two <a href="/blog/bonding-curve/">handle everything the protocol needs to function</a>: pETH backs the CDPs, the <a href="/blog/pusd-no-counterparty/#pusd-self-scaling-yield">Stability Pool generates yield</a>, interest rates self-adjust, liquidations process autonomously. <strong>Polaris works without POLAR</strong>. It would mint pAssets, maintain peg stability and generate yield just fine.</p>
 <p>So why add a third token? Because there&#39;s a difference between functioning and scaling.</p>
 <p>We used an inward- vs. outward-facing logic while designing Polaris&#39; economic flows. The <strong>inward-facing elements</strong> (interest rates, pETH floor growth, Stability Pool incentivization) are all handled with pETH and the pAssets. They sustain the core. But a protocol that only looks inward doesn&#39;t grow an ecosystem around itself: it doesn&#39;t bootstrap liquidity on external DEXes, incentivize Pendle markets or attract new teams to deploy pAssets on the <a href="/blog/polaris-mints-anything/#one-collateral-all-kinds-of-debt-assets">StablecoinOS</a>.</p>
-<p><strong>POLAR handles the outward-facing elements</strong>: ecosystem liquidity, gauge-directed incentives, StablecoinOS onboarding. It&#39;s the growth lever, deliberately separated from the core so that the core&#39;s sustainability never depends on it. If POLAR incentives dried up tomorrow, pUSD would still mint, the bonding curve would still function and the Stability Pool would still pay yield. The base protocol doesn&#39;t need POLAR to survive, but it scales much better with it.</p>
+<p><strong>POLAR handles the outward-facing elements</strong> through bounded stewardship and the ecosystem-growth budget, while hard-asset Flows replace the earlier gauge-directed incentive design. It&#39;s a growth lever deliberately separated from the core. If POLAR incentives dried up tomorrow, USDp would still mint, the bonding curve would still function and the Stability Pool would still accrue borrower interest and liquidation gains.</p>
 <p>This separation is the whole point. And the conversion mechanism is what enforces it.</p>
 <h2 id="the-conversion-mechanism">The conversion mechanism<a class="heading-anchor" href="#the-conversion-mechanism" aria-label="Link to The conversion mechanism">#</a></h2>
-<p>Here is the core idea: after the initial distribution, new POLAR can only enter circulation one way: burning pETH.</p>
+<p>Here is the core idea: after the initial distribution, new POLAR can only enter circulation through pETH→POLAR conversions. A converter supplies pETH, and the Fee Router is the component that burns the collected pETH at the floor.</p>
 <p>This choice is deliberate. Like most of you, we’re not inflation fans to begin with, but this unique design enables us to align inflation with the most synergetic action someone can take in the StablecoinOS, benefiting all its participants, so it makes this special type of inflation tolerable, if not even desirable. Let&#39;s unpack how it works.</p>
 <h3 id="the-auction-spike-and-decay-pricing">The auction: spike-and-decay pricing<a class="heading-anchor" href="#the-auction-spike-and-decay-pricing" aria-label="Link to The auction: spike-and-decay pricing">#</a></h3>
 <p>Think of a Dutch auction, as used for <a href="https://docs.balancer.fi/concepts/explore-available-balancer-pools/liquidity-bootstrapping-pool/liquidity-bootstrapping-pool.html" rel="noopener">Balancer LBPs</a> or <a href="https://developers.skyeco.com/protocol/vaults/collateral-liquidation/" rel="noopener">in Maker/Sky for liquidations</a>: the price starts high and drops until a buyer bites. Polaris’ conversion mechanism works similarly.</p>
@@ -134,23 +141,23 @@
 <li>After the spike, the decay resumes, and the price drifts back down until the next conversion.</li>
 </ol>
 <p>This creates a natural rhythm. The price decays until an arbitrageur spots an opportunity: the conversion price has drifted below the market price of POLAR. They execute a conversion to capture the spread. The conversion spikes the price back up, eliminating the opportunity until the decay reopens it.</p>
-<figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/spike-and-decay.webp"><img src="/assets/infographics/spike-and-decay.webp" srcset="/assets/infographics/spike-and-decay-640.webp 640w, /assets/infographics/spike-and-decay-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 1040px" alt="Conversion price decaying over time and spiking upward after each POLAR conversion." width="2800" height="1560" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">Each conversion resets the opportunity before the POLAR price begins decaying again.</figcaption></figure>
+<figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/spike-and-decay.webp"><img src="/assets/infographics/spike-and-decay.webp" srcset="/assets/infographics/spike-and-decay-640.webp 640w, /assets/infographics/spike-and-decay-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 1040px" alt="Conversion price decaying over time and spiking upward after each pETH→POLAR conversion." width="2800" height="1560" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">Each conversion resets the opportunity before the POLAR price begins decaying again.</figcaption></figure>
 <p><strong>The spike is calculated against the POLAR supply, not the pETH supply</strong>. This is a deliberate design choice: it directs conversions toward smaller, more frequent operations rather than large, supply-shocking events. A whale trying to convert a massive amount of pETH in one go faces rapidly diminishing returns as each conversion spikes the price against them. The mechanism naturally self-regulates toward steady, incremental minting.</p>
-<p><em>Note: in practice, conversions, similarly to pUSD mintings and redemptions, will primarily be executed by arbitrage bots and MEV searchers, not by regular users. The spike-and-decay dynamics are tuned for this audience: fast, competitive and self-correcting.</em></p>
-<h3 id="what-happens-to-the-burned-peth">What happens to the burned pETH<a class="heading-anchor" href="#what-happens-to-the-burned-peth" aria-label="Link to What happens to the burned pETH">#</a></h3>
-<p>Burning pETH through the conversion mechanism has three consequences:</p>
+<p><em>Note: in practice, conversions, similarly to USDp mintings and redemptions, will primarily be executed by arbitrage bots and MEV searchers, not by regular users. The spike-and-decay dynamics are tuned for this audience: fast, competitive and self-correcting.</em></p>
+<h3 id="what-happens-to-the-collected-peth">What happens to the collected pETH<a class="heading-anchor" href="#what-happens-to-the-collected-peth" aria-label="Link to What happens to the collected pETH">#</a></h3>
+<p>Submitting pETH through the conversion mechanism and having the Fee Router burn it at the floor has three consequences:</p>
 <ol>
 <li><strong>The market price is pushed upward</strong> (since pETH must be acquired to be burned, this is an arbitrage operation)  </li>
 <li><strong>The floor price is pushed upward</strong> (detailed explainer right below).  </li>
-<li><strong>ETH is released from the bonding curve reserve.</strong> The ETH that was backing those burned pETH tokens is freed up. This released ETH is the conversion gain.</li>
+<li><strong>ETH is released from the bonding curve reserve.</strong> The Fee Router&#39;s floor burn frees the ETH backing the collected pETH.</li>
 </ol>
 <p>The released ETH corresponds to the area under the bonding curve for the burned portion of supply. It&#39;s not a fixed amount: it&#39;s a function of the bonding curve&#39;s shape and the current supply. The more pETH that has been minted (higher supply, higher prices on the curve), the more ETH each unit of burned pETH releases.</p>
 <p>Here&#39;s what matters: <strong>the bonding curve&#39;s structural guarantees get better after every conversion</strong>. The collateralization improves slightly, with the pETH market price rising from the pETH purchase by the arbitrageur performing the conversion, as well as the second ETH ⇒ pETH purchase from the released ETH. The floor price mechanism is preserved.</p>
 <h3 id="the-floor-price-only-goes-up">The floor price only goes up<a class="heading-anchor" href="#the-floor-price-only-goes-up" aria-label="Link to The floor price only goes up">#</a></h3>
 <figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/floor-price-ratchet.webp"><img src="/assets/infographics/floor-price-ratchet.webp" srcset="/assets/infographics/floor-price-ratchet-640.webp 640w, /assets/infographics/floor-price-ratchet-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 1040px" alt="pETH conversions ratcheting the bonding-curve floor upward through successive burns." width="2800" height="1560" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">Conversions can raise or preserve the pETH floor, but cannot lower it.</figcaption></figure>
-<p>This is where conversion gets genuinely elegant. Every conversion burns pETH, reducing supply while slightly improving the reserve structure. The mathematical consequence: <strong>the floor and market prices increase with every conversion</strong>.</p>
+<p>This is where conversion gets genuinely elegant. Every conversion sends pETH to the Fee Router for a floor burn, reducing supply while slightly improving the reserve structure. The mathematical consequence is that the floor ratchets upward; market price remains market-dependent.</p>
 <p>If all outstanding pETH were sold back to the bonding curve after a conversion event, the final exit price would be higher than before the conversion occurred. It&#39;s a direct consequence of reducing supply on a power-law curve.</p>
-<p>Conversions are strictly one-way: pETH can be burned for POLAR, but POLAR cannot be converted back to pETH. The floor price can therefore only increase or stay constant. It never decreases from conversion activity.</p>
+<p>Conversions are strictly one-way: pETH can be submitted for POLAR, but POLAR cannot be converted back to pETH. Once the Fee Router burns the collected pETH, the floor price can only increase or stay constant. It never decreases from pETH→POLAR conversion activity.</p>
 <p>This creates a feedback loop that benefits the entire protocol:</p>
 <ul>
 <li><strong>pETH holders</strong> see a higher floor, reducing their max drawdown  </li>
@@ -158,30 +165,25 @@
 <li><strong>Stability Pool depositors</strong> benefit from a healthier system-wide collateralization ratio  </li>
 <li><strong>The protocol as a whole</strong> becomes more resilient with every conversion</li>
 </ul>
-<p>The <a href="/blog/bonding-curve/">bonding curve article</a> covered the two mechanisms that raise pETH&#39;s floor: swap fee burns and conversions. Both are equally important. Swap fees are more frequent and enable the floor to always go up, no matter the price action on POLAR, while the conversions have a bigger floor-goes-up potential, but can be more sporadic, depending on POLAR’s and the broader market price action.</p>
+<p>The <a href="/blog/bonding-curve/">bonding curve article</a> covers the three fee streams that can raise pETH&#39;s floor: Bonding curve swap fees, Reserve Loan fees and pETH→POLAR conversions. Each collects pETH-denominated fees; the Fee Router performs the floor burn that raises the floor.</p>
 <h3 id="where-does-the-released-eth-go">Where does the released ETH go?<a class="heading-anchor" href="#where-does-the-released-eth-go" aria-label="Link to Where does the released ETH go?">#</a></h3>
-<p>The ETH freed from the bonding curve during conversion doesn&#39;t vanish: it becomes pETH yield. But for whom and how?</p>
-<figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/conversion-flow.webp"><img src="/assets/infographics/conversion-flow.webp" srcset="/assets/infographics/conversion-flow-640.webp 640w, /assets/infographics/conversion-flow-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 1040px" alt="Released ETH splitting between a converter rebate and the Fee Router." width="3000" height="1800" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">The Fee Router buffers converted pETH before distributing yield to Troves and vePOLAR lockers.</figcaption></figure>
-<p><strong>The first step is the payment of the ETH rebate to the converter.</strong> Once that is done, the remaining ETH are swapped into pETH and forwarded to the Fee Router.</p>
+<p>The ETH freed when the Fee Router burns conversion-collected pETH at the floor doesn&#39;t vanish. The router uses it to buy newly minted pETH for eligible pETH-side recipients. But for whom and how?</p>
+<figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/conversion-flow.webp"><img src="/assets/infographics/conversion-flow.webp" srcset="/assets/infographics/conversion-flow-640.webp 640w, /assets/infographics/conversion-flow-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 1040px" alt="pETH from a conversion entering the Fee Router, which burns it at the floor before released ETH is recycled into newly minted pETH." width="3000" height="1800" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">The Fee Router burns conversion-collected pETH at the floor, then uses released ETH to buy newly minted pETH.</figcaption></figure>
+<p>The converter rebate is applied within the conversion parameters. The collected pETH then reaches the Fee Router, which burns it at the floor; released ETH not used by the rebate is used to buy newly minted pETH for distribution.</p>
 <h4 id="converter-rebate">Converter Rebate<a class="heading-anchor" href="#converter-rebate" aria-label="Link to Converter Rebate">#</a></h4>
-<p><strong>The rebate is a stewardship-controlled dial between conversion volume and system yield</strong>. Let’s consider the two possible extremes to better illustrate it:</p>
-<ol>
-<li>At 0%: Maximum yield to the system. Conversions are expensive because the converter gets no ETH back. This is the ideal setting when POLAR is in a bull market: people are happy to burn pETH for POLAR, and the system keeps all the yield.   </li>
-<li>At 100%: Zero yield. Conversions become very attractive, with their effective cost depending on the pETH floor ratio since all burned reserve tokens are returned to the converter. This is an emergency lever: if the floor price is stalling and POLAR&#39;s market value is too low to make conversions attractive, stewardship can crank the rebate up to drive conversion volume and raise the floor.</li>
-</ol>
-<p><strong>The sweet spot lies somewhere in between</strong>, and it will shift with market conditions. When the protocol needs to encourage more conversion activity (early growth phases, for instance), the rebate can be dialed up. When the protocol is mature and conversions happen organically, the rebate can be lowered to maximize protocol yield. <strong>The core metric stewards must watch is the market cap ratio between POLAR and pETH</strong>. When POLAR’s is bigger, running at 0 rebate is sensible; when the market cap flips, higher rebates are defensible.</p>
+<p><strong>The rebate is a stewardship-controlled dial between conversion volume and system yield</strong>, adjustable only within predefined protocol boundaries. A lower rebate leaves more released ETH for the pETH-side distribution; a higher rebate makes conversion more attractive but leaves less for that distribution. No numeric upper bound is asserted here.</p>
 <p>The total amount of ETH released from the bonding curve is unaffected by this split. The floor price impact is identical regardless of how the pETH is distributed afterward. <strong>The rebate reshapes the distribution of value, not the underlying collateral dynamics.</strong></p>
 <h4 id="fee-router">Fee Router<a class="heading-anchor" href="#fee-router" aria-label="Link to Fee Router">#</a></h4>
-<p>The Fee Router is a key component of Polaris, <strong>receiving pETH from the Conversion mechanism, as well as from the bonding curve swapping fees</strong>. The Fee Router does a bit more than what its name suggests: beyond routing, it <strong>also buffers the pETH</strong> it gets to release it over time, avoiding yield spikes.</p>
-<p>Stewardship ultimately decides where the Fee Router allocates the pETH it obtains: pETH Troves of various instances (pUSD, pGOLD, etc.), vePOLAR lockers, etc. The initial parameters are set as 100% to pETH Troves to stimulate the protocol’s early growth.</p>
+<p>The Fee Router is a key component of Polaris, receiving pETH-denominated fees from Bonding curve swap fees, Reserve Loan fees and pETH→POLAR conversions. It burns collected pETH at the bonding-curve floor, which raises that floor and releases ETH, then uses the released ETH to buy newly minted pETH.</p>
+<p>Stewardship can adjust eligible Flow recipients and weights within predefined protocol boundaries. This pETH-fee path is separate from pAsset minter interest, which goes to Stability Pools and their Earn Vault wrappers, with a share for vePOLAR.</p>
 <h2 id="vepolar-locking-and-earning">vePOLAR: locking and earning<a class="heading-anchor" href="#vepolar-locking-and-earning" aria-label="Link to vePOLAR: locking and earning">#</a></h2>
 <p>POLAR on its own is a token. vePOLAR is that token put to work.</p>
 <p>By locking POLAR as vePOLAR, holders gain two things: <strong>yield and stewardship power</strong>. The yield comes from protocol fees, specifically, a share of the interest rate paid by borrowing any pAsset.</p>
-<p>The stewardship powers were <a href="/blog/stewardship-not-governance/#so-what-is-stewardship">covered extensively in our previous article</a>, but to recap: vePOLAR holders steward the bounded parameters of the StablecoinOS: CDP licensing, fee splits, gauge emissions, conversion parameters and onboarding. The core protocol remains immutable and untouchable. Stewardship is about directing growth, not altering foundations.</p>
+<p>The stewardship powers were <a href="/blog/stewardship-not-governance/#so-what-is-stewardship">covered extensively in our previous article</a>, but to recap: vePOLAR holders steward interest-rate splits, pETH→POLAR conversion parameters, faulty-oracle replacement, Flow-recipient whitelisting or removal and Flow-weight adjustments within predefined protocol boundaries. The core protocol remains immutable and untouchable.</p>
 <p>What makes this design coherent is the alignment between conversion activity and vePOLAR value. More conversions mean:</p>
 <ul>
 <li>More pETH burned ⇒ higher floor price ⇒ healthier protocol  </li>
-<li>More ETH released ⇒ more yield for pETH Trove holders ⇒ more interest rates collected ⇒ more yield for vePOLAR holders  </li>
+<li>More ETH released by Fee Router burns ⇒ more pETH-side Flow capacity; pAsset minter interest separately supports Stability Pools, Earn Vaults and vePOLAR  </li>
 <li>More POLAR minted ⇒ more potential vePOLAR supply ⇒ more stewardship participation</li>
 </ul>
 <p>The conversion mechanism creates a sustainable economic loop where minting the ecosystem token directly strengthens the core protocol. Compare that to the typical DeFi model where token emissions dilute holders while providing no structural benefit to the protocol itself.</p>
@@ -189,8 +191,8 @@
 <p>Every token emission is dilutive. We won&#39;t pretend otherwise. When new POLAR is minted through conversion, existing POLAR holders see their share of the total supply decrease. This is a real cost, and it deserves honest treatment.</p>
 <p>But consider the full picture. Each conversion that dilutes POLAR holders simultaneously:</p>
 <ul>
-<li>Burns pETH, raising the floor price  </li>
-<li>Releases ETH yield to vePOLAR holders  </li>
+<li>Supplies pETH for the Fee Router to burn, raising the floor price  </li>
+<li>Releases ETH that the Fee Router recycles into newly minted pETH  </li>
 <li>Strengthens the protocol&#39;s collateralization</li>
 </ul>
 <p><strong>The dilution is productive</strong>. Every unit of dilution corresponds to a concrete improvement in the protocol&#39;s fundamentals. This is structurally different from emission token models like CRV, where token inflation is disconnected from any direct corresponding protocol benefit. </p>
@@ -206,8 +208,10 @@
 <p>The conversion mechanism is a single primitive, but it carries the weight of Polaris&#39; entire token design.</p>
 <p>It answers &quot;why does POLAR exist?&quot; with a mechanism, not a promise: <strong>POLAR exists because burning pETH to mint it is the most protocol-synergetic action possible</strong>. It simultaneously raises the floor price, generates yield and creates the token that powers ecosystem growth. No other protocol we&#39;re aware of <strong>ties its token&#39;s creation so directly to the strengthening of its core collateral</strong>.</p>
 <p>It also answers &quot;what stops this from being extractive?&quot; with structure: bounded parameters, immutable core contracts and progressive dilution that accelerates with protocol success.</p>
-<p>We still have ground to cover. The gauge system, PolarEX integration and the full StablecoinOS economic model all deserve their own deep dives. But the conversion mechanism is the keystone: understand it, and the rest of Polaris&#39; token design falls into place.</p>
+<p><em>Editor&#39;s note, April 13, 2026: the earlier gauge and PolarEX incentive design was superseded by pETH and pAsset Flows. POLAR gauges are not part of the current design.</em></p>
+<p>The conversion mechanism remains the keystone: understand it, and the rest of Polaris&#39; token design falls into place.</p>
 <p><strong>The bonding curve makes pETH work. The CDP makes pAssets work. The conversion mechanism and POLAR make them work together.</strong></p>
+<p><em>This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.</em></p>
       </div>
     </div>
   </section>
@@ -217,7 +221,7 @@
     <h2 id="related-burn-pETH-mint-POLAR">Related reading</h2>
     <div class="related-posts">
       <a class="related-post" href="/blog/path-to-the-north-star/"><span>Team &amp; mission · 12 min</span><strong>The Path to the North Star</strong></a>
-      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; pUSD Flows</strong></a>
+      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; USDp Flows</strong></a>
       <a class="related-post" href="/blog/bull-case/"><span>Polaris thesis · 10 min</span><strong>The Bull Case for Polaris</strong></a>
     </div>
   </section>

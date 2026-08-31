@@ -9,7 +9,7 @@
    on resize, and no extension dependency.
 
    Pipeline (all core WebGL2, no extensions):
-     scene FBO (SRGB8_ALPHA8, blending happens in linear)
+     budgeted scene FBO (SRGB8_ALPHA8, blending happens in linear)
        ├─ arcs   — instanced ribbons, exact box-filter coverage across width
        └─ heads  — instanced sprites, crisp AA core + tight shoulder
      bloom (quarter res, skipped at low quality)
@@ -34,8 +34,12 @@
   const RELEASE   = 1.05;    // 1/s — and relax slowly
   const SEGS_HI   = 28;
   const SEGS_LO   = 14;
+  const TURN_SEGS_HI = 160;
+  const TURN_SEGS_LO = 96;
   const BLOOM_DIV = 4;
   const BLOOM_K   = 0.28;
+  const SCENE_AREA_BUDGET = 2200000;
+  const GPU_AREA_BUDGET = 2500000;
   const ABYSS     = [8 / 255, 9 / 255, 12 / 255];   // #08090c, sRGB
 
   /* ── colour, in linear light ─────────────────────────────────────────
@@ -377,7 +381,7 @@ void main() {
     let dpr = 1, devW = 1, devH = 1, cssW = 1, cssH = 1;
     let poleX = 0, poleY = 0;
     let total = 0, count = 0;
-    let quality = 1, segs = SEGS_HI, bloomOn = true;
+    let quality = 1, segs = SEGS_HI, bloomOn = false, bloomBudget = false;
     let arc = -1;              // < 0 means "snap to target on the first frame"
     let lastT = 0;
     let dead = false;
@@ -391,11 +395,42 @@ void main() {
     }
     canvas.addEventListener('webglcontextlost', onLost, false);
 
-    function dropTargets() {
-      for (const t of [scene, bloomA, bloomB]) {
+    function dropBloom() {
+      for (const t of [bloomA, bloomB]) {
         if (t) { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fb); }
       }
-      scene = bloomA = bloomB = null;
+      bloomA = bloomB = null;
+    }
+
+    function dropTargets() {
+      if (scene) { gl.deleteTexture(scene.tex); gl.deleteFramebuffer(scene.fb); }
+      scene = null;
+      dropBloom();
+    }
+
+    /* Bloom is optional work and optional memory. Allocate its pair only
+       while the surface, area budget and active quality tier all leave room;
+       failure loses the glow, never the sky. */
+    function syncBloom() {
+      const wanted = quality >= 1 && bloomBudget && !!scene;
+      if (!wanted) {
+        bloomOn = false;
+        dropBloom();
+        return;
+      }
+      if (!bloomA || !bloomB) {
+        const bw = Math.max(1, Math.ceil(devW / BLOOM_DIV));
+        const bh = Math.max(1, Math.ceil(devH / BLOOM_DIV));
+        bloomA = makeTarget(gl, bw, bh);
+        bloomB = makeTarget(gl, bw, bh);
+        if (!bloomA || !bloomB) {
+          dropBloom();
+          bloomBudget = false;
+          bloomOn = false;
+          return;
+        }
+      }
+      bloomOn = true;
     }
 
     /* Returns false when the sky can no longer render — allocation failure
@@ -403,22 +438,26 @@ void main() {
        told synchronously that it is time to fall back to Canvas2D. */
     function resize(w, h, ratio) {
       if (dead) return false;
-      dpr = clamp(ratio || 1, 0.5, 2);
       cssW = Math.max(1, Math.round(w));
       cssH = Math.max(1, Math.round(h));
+      const requested = clamp(ratio || 1, 0.5, 2);
+      const dprCap = cssW < 760 ? 1.25 : 2;
+      const areaCap = Math.sqrt(SCENE_AREA_BUDGET / (cssW * cssH));
+      dpr = clamp(Math.min(requested, dprCap, areaCap), 0.5, 2);
       const nw = Math.max(1, Math.round(cssW * dpr));
       const nh = Math.max(1, Math.round(cssH * dpr));
-      if (scene && nw === devW && nh === devH) return true;
+      const bloomArea = Math.ceil(nw / BLOOM_DIV) * Math.ceil(nh / BLOOM_DIV) * 2;
+      const nextBloomBudget = cssW >= 760 && dpr >= 1.25
+        && nw * nh + bloomArea <= GPU_AREA_BUDGET;
+      if (scene && nw === devW && nh === devH && nextBloomBudget === bloomBudget) return true;
+      bloomBudget = nextBloomBudget;
       devW = nw; devH = nh;
-      canvas.width = devW;
-      canvas.height = devH;
+      if (canvas.width !== devW) canvas.width = devW;
+      if (canvas.height !== devH) canvas.height = devH;
       dropTargets();
       scene = makeTarget(gl, devW, devH);
-      const bw = Math.max(1, Math.ceil(devW / BLOOM_DIV));
-      const bh = Math.max(1, Math.ceil(devH / BLOOM_DIV));
-      bloomA = makeTarget(gl, bw, bh);
-      bloomB = makeTarget(gl, bw, bh);
-      if (!scene || !bloomA || !bloomB) { dropTargets(); dead = true; return false; }
+      if (!scene) { dropTargets(); dead = true; return false; }
+      syncBloom();
       return true;
     }
 
@@ -448,7 +487,7 @@ void main() {
       const keep = quality < 1 ? 0.55 : 1;
       count = Math.max(0, Math.round(total * keep));
       segs = quality < 1 ? SEGS_LO : SEGS_HI;
-      bloomOn = quality >= 1;
+      syncBloom();
     }
 
     function setQuality(q) {
@@ -485,7 +524,7 @@ void main() {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
-    function render(phase, arcRad) {
+    function render(phase, arcRad, turnArc, turnGain) {
       if (dead || !scene || count === 0) return;
 
       const gain = clamp(Math.pow(REF_ARC / Math.max(arcRad, 1e-3), 0.38), 0.45, 1.3);
@@ -512,6 +551,18 @@ void main() {
       gl.uniform1f(a.uSegs, segs);
       gl.uniform1f(a.uGain, gain);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (segs + 1) * 2, count);
+
+      /* A small brightest-first prefix receives the compressed circular
+         exposure. The ambient arcs remain untouched underneath; the overlay
+         grows to one exact turn, holds, then its gain returns to zero. */
+      if (turnArc > 0.001 && turnGain > 0.001) {
+        const turnSegs = quality < 1 ? TURN_SEGS_LO : TURN_SEGS_HI;
+        const turnCount = Math.min(count, Math.max(12, Math.round(count * 0.045)));
+        gl.uniform1f(a.uArc, turnArc);
+        gl.uniform1f(a.uSegs, turnSegs);
+        gl.uniform1f(a.uGain, 0.52 * turnGain);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (turnSegs + 1) * 2, turnCount);
+      }
 
       drawHeads(scene, dpr, 1.15 * dpr, 1.0, 0.28, 0.0, 1.75, 1.4, phase);
 
@@ -552,7 +603,7 @@ void main() {
       gl.bindVertexArray(null);
     }
 
-    function frame(phase, speed) {
+    function frame(phase, speed, turnArc, turnGain) {
       if (dead) return;
       const now = performance.now();
       const dt = lastT ? clamp((now - lastT) / 1000, 0, 0.05) : 0;
@@ -564,14 +615,14 @@ void main() {
         const k = target > arc ? ATTACK : RELEASE;
         arc += (target - arc) * (1 - Math.exp(-dt * k));
       }
-      render(phase, arc);
+      render(phase, arc, turnArc || 0, turnGain || 0);
     }
 
     function still(phase, arcRad) {
       if (dead) return;
       arc = arcRad == null ? REF_ARC : Math.max(arcRad, 1e-3);
       lastT = 0;
-      render(phase, arc);
+      render(phase, arc, 0, 0);
     }
 
     function destroy() {

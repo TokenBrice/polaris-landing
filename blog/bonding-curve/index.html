@@ -11,10 +11,16 @@
 <meta property="og:url" content="https://polaris.finance/blog/bonding-curve/">
 <meta property="og:site_name" content="Polaris">
 <meta property="og:image" content="https://polaris.finance/assets/blog/bonding-curve-cover.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="pETH on its rising bonding curve, with ETH loans, CDPs and DeFi integrations branching above it.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@polarisfinance_">
+<meta name="twitter:creator" content="@polarisfinance_">
+<meta name="twitter:title" content="The Bonding Curve: Polaris' Secret Weapon — Polaris">
+<meta name="twitter:description" content="How a single mechanism enables pETH's rising floor, guaranteed liquidity and protocol-wide value capture.">
+<meta name="twitter:image" content="https://polaris.finance/assets/blog/bonding-curve-cover.png">
 <meta name="twitter:image:alt" content="pETH on its rising bonding curve, with ETH loans, CDPs and DeFi integrations branching above it.">
 <meta name="theme-color" content="#08090c">
 <meta name="color-scheme" content="dark light">
@@ -29,7 +35,7 @@
 <link rel="stylesheet" href="/blog.css">
 <meta property="article:published_time" content="2026-02-09">
 <meta property="article:section" content="pETH mechanics">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Bonding Curve: Polaris' Secret Weapon","description":"How a single mechanism enables pETH's rising floor, guaranteed liquidity and protocol-wide value capture.","datePublished":"2026-02-09","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@type":"Organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/bonding-curve/"},"articleSection":"pETH mechanics","wordCount":2133,"timeRequired":"PT10M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/blog/bonding-curve-cover.png","width":1200,"height":630},"url":"https://polaris.finance/blog/bonding-curve/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://polaris.finance/blog/bonding-curve/#article","headline":"The Bonding Curve: Polaris' Secret Weapon","description":"How a single mechanism enables pETH's rising floor, guaranteed liquidity and protocol-wide value capture.","datePublished":"2026-02-09","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@id":"https://polaris.finance/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/bonding-curve/"},"articleSection":"pETH mechanics","wordCount":2215,"timeRequired":"PT10M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/blog/bonding-curve-cover.png","width":1200,"height":630},"url":"https://polaris.finance/blog/bonding-curve/"},{"@type":"BreadcrumbList","@id":"https://polaris.finance/blog/bonding-curve/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Field notes","item":"https://polaris.finance/blog/"},{"@type":"ListItem","position":2,"name":"pETH mechanics"}]},{"@type":"Organization","@id":"https://polaris.finance/#organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}}]}</script>
 </head>
 <body class="blog">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -89,7 +95,7 @@
     <li class="post-toc__item post-toc__item--h2"><a href="#whats-unique-with-peth-bonding-curve">What’s unique with pETH bonding curve?</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#bonding-curve-parametrization">Bonding Curve Parametrization</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#peth-beyond-the-cdp">pETH, beyond the CDP</a></li>
-    <li class="post-toc__item post-toc__item--h3"><a href="#eth-loans-peth-loops">ETH Loans: pETH loops</a></li>
+    <li class="post-toc__item post-toc__item--h3"><a href="#reserve-loans-peth-loops">Reserve Loans: pETH loops</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#peth-defi-integrations">pETH DeFi Integrations</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#the-foundation-of-polaris">The Foundation of Polaris</a></li>
   </ol>
@@ -102,16 +108,17 @@
     <li class="post-toc__item post-toc__item--h2"><a href="#whats-unique-with-peth-bonding-curve">What’s unique with pETH bonding curve?</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#bonding-curve-parametrization">Bonding Curve Parametrization</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#peth-beyond-the-cdp">pETH, beyond the CDP</a></li>
-    <li class="post-toc__item post-toc__item--h3"><a href="#eth-loans-peth-loops">ETH Loans: pETH loops</a></li>
+    <li class="post-toc__item post-toc__item--h3"><a href="#reserve-loans-peth-loops">Reserve Loans: pETH loops</a></li>
     <li class="post-toc__item post-toc__item--h3"><a href="#peth-defi-integrations">pETH DeFi Integrations</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#the-foundation-of-polaris">The Foundation of Polaris</a></li>
   </ol>
 </details>
       <div class="post-body">
 <p>The bonding curve structures a continuous, transparent and non-arbitrary relationship between supply, demand and price, allowing the system to adjust without central authority or discretionary intervention.</p>
+<p><strong>Protocol status:</strong> Polaris is currently on the Sepolia public testnet; testnet assets have no monetary value, no production redemption, and no mainnet claim. The properties below describe the immutable testnet mechanism and projected production behavior, not realized mainnet performance.</p>
 <p>Trust no longer stems from a promise, but <strong>from a shared rule</strong>: observable, verifiable and collectively accessible. <strong>Value then emerges from use, exposure to risk and duration</strong>: money ceases to be a state and becomes a process transparently enforced onchain.</p>
 <p>You&#39;ve probably used a bonding curve without knowing it, they are everywhere: Uniswap, Curve, Pump.fun. etc. Most are designed for trading but Polaris uses one for something else: creating a collateral with guaranteed liquidity and a floor price that only goes up.</p>
-<p>Polaris is made of three synergetic products: pUSD, pETH and POLAR. Each has relevance on their own and are competitive within their own vertical, but the real magic happens with the synergy they achieve together: they are the three engines of Polaris. Today, we will put the spotlight on one in particular, pETH, and the bonding curve used to back it.</p>
+<p>Polaris is made of three synergetic products: USDp, pETH and POLAR. Each has relevance on their own and are competitive within their own vertical, but the real magic happens with the synergy they achieve together: they are the three engines of Polaris. Today, we will put the spotlight on one in particular, pETH, and the bonding curve used to back it.</p>
 <h2 id="starting-with-the-basics-whats-a-bonding-curve">Starting with the basics: what’s a bonding curve?<a class="heading-anchor" href="#starting-with-the-basics-whats-a-bonding-curve" aria-label="Link to Starting with the basics: what’s a bonding curve?">#</a></h2>
 <p>From a user perspective, a two-way bonding curve enables swaps, just like a regular AMM pool (constant product) would do. Yet, there is a key difference: <strong>bonding curves do not require liquidity providers</strong>. Indeed, a bonding curve enforces a mathematical relationship between a token price and its supply:</p>
 <ul>
@@ -134,13 +141,15 @@
 <li>Aavegotchi used a bonding curve for the <a href="https://wiki.aavegotchi.com/en/curve" rel="noopener">distribution and pricing of their GHST token</a></li>
 </ul>
 <h2 id="whats-unique-with-peth-bonding-curve">What’s unique with pETH bonding curve?<a class="heading-anchor" href="#whats-unique-with-peth-bonding-curve" aria-label="Link to What’s unique with pETH bonding curve?">#</a></h2>
-<p>pETH bonding curve is a <strong>two-way curve</strong>: it enables swaps from ETH to pETH and from pETH to ETH. One of its unique characteristics is that it <strong>enforces an ever-rising price floor for pETH</strong> (in ETH terms), stemming from several mechanisms:</p>
+<p>pETH bonding curve is a <strong>two-way curve</strong>: it enables swaps from ETH to pETH and from pETH to ETH. One of its unique characteristics is that it <strong>enforces an ever-rising price floor for pETH</strong> (in ETH terms), stemming from three canonical fee streams:</p>
 <ul>
-<li>A fee is charged on each swap, in pETH, and burned ⇒ the floor rises with each interaction  </li>
-<li>A novel mechanism connects pETH and POLAR, the conversion auction. New POLAR tokens can be minted through this mechanism, which requires the burn of pETH ⇒ the floor rises with POLAR minting.</li>
+<li><strong>Bonding curve swap fees</strong> are collected in pETH.  </li>
+<li><strong>Reserve Loan fees</strong> are time-weighted performance fees deducted from fpETH floor growth.  </li>
+<li><strong>pETH→POLAR conversions</strong> collect pETH through the one-way conversion auction.</li>
 </ul>
+<p>In each case, the Fee Router—not the fee itself—burns collected pETH at the floor, raising the floor and releasing ETH, then buys newly minted pETH for distribution.</p>
 <p>The rising floor is a very desirable property for pETH, and its value goes well beyond a safety hatch for holders: it <strong>enables the whole protocol to capture value with each interaction, and secure a fair value to be redeemable by all participants, regardless of the market conditions</strong>:</p>
-<figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/rising-floor-mechanism.webp"><img src="/assets/infographics/rising-floor-mechanism.webp" srcset="/assets/infographics/rising-floor-mechanism-640.webp 640w" sizes="(max-width: 720px) 100vw, 1040px" alt="Stepped pETH floor-price chart with swap-fee and POLAR-conversion burns." width="1200" height="700" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">Every pETH burn permanently raises the bonding-curve floor.</figcaption></figure>
+<figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/rising-floor-mechanism.webp"><img src="/assets/infographics/rising-floor-mechanism.webp" srcset="/assets/infographics/rising-floor-mechanism-640.webp 640w" sizes="(max-width: 720px) 100vw, 1040px" alt="Stepped pETH floor-price chart showing Fee Router burns from Bonding curve swap fees and pETH→POLAR conversions." width="1200" height="700" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">Every Fee Router floor burn permanently raises the bonding-curve floor.</figcaption></figure>
 <p>Looking for more details to understand the bonding curve shape and maths? Right below:</p>
 <h3 id="bonding-curve-parametrization">Bonding Curve Parametrization<a class="heading-anchor" href="#bonding-curve-parametrization" aria-label="Link to Bonding Curve Parametrization">#</a></h3>
 <p>The bonding curve follows the formula <strong>alpha*Q^beta</strong>.</p>
@@ -153,9 +162,9 @@
 <p>The choice of beta is vital for the dynamics of pETH. A large beta decouples pETH from ETH and it behaves like a volatile asset. Small betas on the other hand tightly couple pETH to ETH. Polaris will use a beta around 0.3 to closely couple pETH to ETH but allow it enough freedom for interesting dynamics. The exact final beta value will be disclosed closer to launch. </p>
 <h2 id="peth-beyond-the-cdp">pETH, beyond the CDP<a class="heading-anchor" href="#peth-beyond-the-cdp" aria-label="Link to pETH, beyond the CDP">#</a></h2>
 <p>While pETH is a prime and tailor-made collateral for Polaris CDPs, it has a life on its own as well! Several actually. We’ll consider them one by one:</p>
-<h3 id="eth-loans-peth-loops">ETH Loans: pETH loops<a class="heading-anchor" href="#eth-loans-peth-loops" aria-label="Link to ETH Loans: pETH loops">#</a></h3>
+<h3 id="reserve-loans-peth-loops">Reserve Loans: pETH loops<a class="heading-anchor" href="#reserve-loans-peth-loops" aria-label="Link to Reserve Loans: pETH loops">#</a></h3>
 <p>The first other life of pETH is enabled directly by the bonding curve, and its interaction with the CDP protocol.</p>
-<p><strong>ETH loans enable users to supply pETH back into the bonding curve, and borrow the floor price value in ETH from the reserve</strong>. Such loans are non-liquidatable and borrowers can withdraw their pETH at any time by paying back the ETH owed to the bonding curve contract. The position is recorded onchain as an NFT.</p>
+<p><strong>Reserve Loans enable users to supply pETH back into the bonding curve and borrow the floor-price value in ETH from the reserve</strong>. Such loans are non-liquidatable and borrowers can withdraw their pETH at any time by paying back the ETH owed to the bonding curve contract. The position is recorded onchain as an NFT; Reserve Loan fees are collected separately and reach the Fee Router before any floor burn.</p>
 <p>Since the value loaned is based on the floor price, these loans are safe for the protocol: if a borrower decided to never pay back, that would be the equivalent of selling pETH to the bonding curve at floor price in ETH value: a very good deal for our dear bonding curve, considering pETH will trade at a premium against floor price. We’ll cover the mechanism more extensively in further articles, at this point, we just wanted you to know its existence.  </p>
 <figure class="post-figure"><a class="post-figure__link" href="/assets/infographics/peth-eth-loops-v1.webp"><img src="/assets/infographics/peth-eth-loops-v1.webp" srcset="/assets/infographics/peth-eth-loops-v1-640.webp 640w" sizes="(max-width: 720px) 100vw, 1040px" alt="pETH–ETH loop with entry, exit and profit zones on the bonding curve." width="1200" height="720" loading="lazy" decoding="async"></a><figcaption class="post-figure__caption">A non-liquidatable pETH loop keeps ETH-aligned exposure while the floor rises.</figcaption></figure>
 <h4 id="why-loop-peth">Why loop pETH?<a class="heading-anchor" href="#why-loop-peth" aria-label="Link to Why loop pETH?">#</a></h4>
@@ -166,7 +175,7 @@
 <li>Confident that the bonding curve will keep growing</li>
 </ol>
 <p><strong>It’s another lever to interact with Polaris and speculate on its growth, but contained to pure ETH/pETH exposure</strong> only and focusing entirely on the bonding curve. Bullish Polaris but not willing to touch anything else than ETH? ⇒ You can own/loop pETH.</p>
-<p>From a protocol perspective, these loans are another way to make the ETH reserves in the bonding curve productive, thus generating more activity, which in turn pushes the pETH floor price up: almost like a self-fulfilling prophecy.</p>
+<p>From a protocol perspective, Reserve Loans make the ETH reserves in the bonding curve productive. Their fees become one of the three pETH-denominated streams collected for the Fee Router, which performs the floor burn.</p>
 <h3 id="peth-defi-integrations">pETH DeFi Integrations<a class="heading-anchor" href="#peth-defi-integrations" aria-label="Link to pETH DeFi Integrations">#</a></h3>
 <p>pETH’s ever rising floor, paired with its eventually massive ETH backing makes for a prime asset to be used in DeFi beyond Polaris itself: while the ETH loan terms are favorable, capacity will be limited, and we anticipate a demand for leverage greater than what the ETH loan can cover.</p>
 <p>So… Why not a pETH/ETH eMode on Aave? Or maybe on Morpho or Euler? Why not all three? Just like stETH is used as collateral in many protocols, even CDP (other than Polaris’), we can also anticipate a similar usage for pETH once it has grown enough. Thanks to the bonding curve and the rising price floor, <strong>pETH can offer something that stETH cannot: guaranteed liquidity</strong>.</p>
@@ -180,7 +189,7 @@
 <h4 id="peth-risk-overview">pETH risk overview<a class="heading-anchor" href="#peth-risk-overview" aria-label="Link to pETH risk overview">#</a></h4>
 <p>While pETH is a compelling product, we are not in the business of selling snake oil here. Let’s have a comprehensive overview of its risk profiles, there are two main risks to watch for:</p>
 <ol>
-<li><strong>Technical risk</strong>: pETH lives onchain, the bonding curve is a smart contract, the technical risk is thus unavoidable but will be extensively mitigated with audits and advanced modelization.  </li>
+<li><strong>Technical risk</strong>: pETH lives onchain and the bonding curve is a smart contract, so technical risk is unavoidable. Testing, modeling and independent review are essential; no audit is currently published.  </li>
 <li><strong>Price risk</strong>: when it comes to the price risk, each user is different, based on his entry price and more specifically the spread between his entry price and the floor price (floor ratio). Buying pETH at a price 1 ETH when the floor price is 0.9 ETH (90% floor ratio ⇒ 10% max drawdown) is obviously much safer than say at 1.5 ETH with a floor price at 1 ETH (66% floor ratio ⇒ 33% max drawdown.)</li>
 </ol>
 <p>Liquidity related risks are erased:</p>
@@ -188,7 +197,7 @@
 <li>The bonding curve guarantees liquidity at the market price, independent of liquidity providers.  </li>
 <li>And mathematically enforces a minimal guaranteed price: the floor price.</li>
 </ol>
-<p>We&#39;re eager to see how users interact with pETH once it&#39;s live: our quest to craft the best collateral possible for the pAssets has been fruitful and we’re equally bullish pETH as we are for pAssets.</p>
+<p>Users can interact with pETH on Sepolia today. Those testnet interactions validate surfaces and mechanics, not mainnet liquidity, safety or realized returns.</p>
 <h2 id="the-foundation-of-polaris">The Foundation of Polaris<a class="heading-anchor" href="#the-foundation-of-polaris" aria-label="Link to The Foundation of Polaris">#</a></h2>
 <p>The bonding curve is more than a mechanism: it&#39;s the foundation that makes Polaris possible.</p>
 <p>From a single primitive, we get:</p>
@@ -202,6 +211,7 @@
 <p>The floor ratio will fluctuate. pETH will trade at varying premiums above it. But the floor itself only moves in one direction: up.</p>
 <p>We still have a lot of ground to cover, but we hope this article helped you understand the specificities of pETH bonding curve better, and what it enables. For now, the key takeaway is simple. <strong>The bonding curve is how Polaris turns ETH into a tightly correlated yield-bearing variant with a safety net: a prime collateral for the pAssets, as well as a desirable token all across DeFi</strong>. </p>
 <p>Polaris replaces the sovereignty of decision with the sovereignty of rules, making money not an act of authority, but a collective form that stabilizes through use, responsibility and time.</p>
+<p><em>This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.</em></p>
       </div>
     </div>
   </section>
@@ -211,13 +221,13 @@
     <h2 id="related-bonding-curve">Related reading</h2>
     <div class="related-posts">
       <a class="related-post" href="/blog/path-to-the-north-star/"><span>Team &amp; mission · 12 min</span><strong>The Path to the North Star</strong></a>
-      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; pUSD Flows</strong></a>
+      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; USDp Flows</strong></a>
       <a class="related-post" href="/blog/bull-case/"><span>Polaris thesis · 10 min</span><strong>The Bull Case for Polaris</strong></a>
     </div>
   </section>
   <nav class="post-end__pagination" aria-label="Article pagination">
     <a class="post-end__previous" href="/blog/polaris-mints-anything/"><span>Previous</span><strong>CDPs Mint Dollars. Polaris Mints Anything</strong></a>
-    <a class="post-end__next" href="/blog/pusd-no-counterparty/"><span>Next</span><strong>pUSD: No Counterparty, No Ceiling</strong></a>
+    <a class="post-end__next" href="/blog/pusd-no-counterparty/"><span>Next</span><strong>USDp: No Counterparty, Designed Without a Ceiling</strong></a>
   </nav>
   <aside class="post-end__connect" aria-label="Follow Polaris">
     <p>Follow the research and read the mechanisms in full.</p>

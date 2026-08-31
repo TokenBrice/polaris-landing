@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Polaris? — Polaris</title>
-<meta name="description" content="Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.">
+<meta name="description" content="Analyzing where USDC, USDS, USDe and LUSD fall short, and how USDp is designed for scalable, yield-bearing stability without counterparty risk.">
 <meta property="og:title" content="Why Polaris? — Polaris">
-<meta property="og:description" content="Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.">
+<meta property="og:description" content="Analyzing where USDC, USDS, USDe and LUSD fall short, and how USDp is designed for scalable, yield-bearing stability without counterparty risk.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://polaris.finance/blog/why-polaris/">
 <meta property="og:site_name" content="Polaris">
 <meta property="og:image" content="https://polaris.finance/assets/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="Polaris landing art with the fixed north star, protocol emblem and four core protocol properties.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@polarisfinance_">
+<meta name="twitter:creator" content="@polarisfinance_">
+<meta name="twitter:title" content="Why Polaris? — Polaris">
+<meta name="twitter:description" content="Analyzing where USDC, USDS, USDe and LUSD fall short, and how USDp is designed for scalable, yield-bearing stability without counterparty risk.">
+<meta name="twitter:image" content="https://polaris.finance/assets/og.png">
 <meta name="twitter:image:alt" content="Polaris landing art with the fixed north star, protocol emblem and four core protocol properties.">
 <meta name="theme-color" content="#08090c">
 <meta name="color-scheme" content="dark light">
@@ -29,7 +35,7 @@
 <link rel="stylesheet" href="/blog.css">
 <meta property="article:published_time" content="2026-01-21">
 <meta property="article:section" content="Stablecoins">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why Polaris?","description":"Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.","datePublished":"2026-01-21","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@type":"Organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/why-polaris/"},"articleSection":"Stablecoins","wordCount":1215,"timeRequired":"PT6M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/og.png","width":1200,"height":630},"url":"https://polaris.finance/blog/why-polaris/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://polaris.finance/blog/why-polaris/#article","headline":"Why Polaris?","description":"Analyzing where USDC, USDS, USDe and LUSD fall short, and how USDp is designed for scalable, yield-bearing stability without counterparty risk.","datePublished":"2026-01-21","author":{"@type":"Organization","name":"Polaris Team","url":"https://polaris.finance/"},"publisher":{"@id":"https://polaris.finance/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://polaris.finance/blog/why-polaris/"},"articleSection":"Stablecoins","wordCount":1326,"timeRequired":"PT6M","image":{"@type":"ImageObject","url":"https://polaris.finance/assets/og.png","width":1200,"height":630},"url":"https://polaris.finance/blog/why-polaris/"},{"@type":"BreadcrumbList","@id":"https://polaris.finance/blog/why-polaris/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Field notes","item":"https://polaris.finance/blog/"},{"@type":"ListItem","position":2,"name":"Stablecoins"}]},{"@type":"Organization","@id":"https://polaris.finance/#organization","name":"Polaris","url":"https://polaris.finance/","logo":{"@type":"ImageObject","url":"https://polaris.finance/assets/symbol.svg"}}]}</script>
 </head>
 <body class="blog">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -68,7 +74,7 @@
         <div class="post-hero__copy">
           <p class="post-hero__topic">Stablecoins</p>
           <h1 class="post-hero__title">Why Polaris?</h1>
-          <p class="post-hero__deck">Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk.</p>
+          <p class="post-hero__deck">Analyzing where USDC, USDS, USDe and LUSD fall short, and how USDp is designed for scalable, yield-bearing stability without counterparty risk.</p>
           <div class="post-meta">
   <span>Polaris Team</span>
   <time datetime="2026-01-21">Published 21 January 2026</time>
@@ -88,7 +94,7 @@
     <li class="post-toc__item post-toc__item--h2"><a href="#usds-compromised-decentralization">USDS: Compromised Decentralization</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#usde-a-wild-bet">USDe: A Wild Bet</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#lusdbold-niche-decentralized-yield-bearing-stables">LUSD/BOLD: Niche Decentralized &amp; Yield-Bearing Stables</a></li>
-    <li class="post-toc__item post-toc__item--h2"><a href="#pusd-yields-that-scale-with-defi">pUSD: Yields That Scale with DeFi</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#usdp-yields-that-scale-with-defi">USDp: Yields That Scale with DeFi</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#why-this-matters">Why This Matters</a></li>
   </ol>
 </nav>
@@ -99,14 +105,15 @@
     <li class="post-toc__item post-toc__item--h2"><a href="#usds-compromised-decentralization">USDS: Compromised Decentralization</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#usde-a-wild-bet">USDe: A Wild Bet</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#lusdbold-niche-decentralized-yield-bearing-stables">LUSD/BOLD: Niche Decentralized &amp; Yield-Bearing Stables</a></li>
-    <li class="post-toc__item post-toc__item--h2"><a href="#pusd-yields-that-scale-with-defi">pUSD: Yields That Scale with DeFi</a></li>
+    <li class="post-toc__item post-toc__item--h2"><a href="#usdp-yields-that-scale-with-defi">USDp: Yields That Scale with DeFi</a></li>
     <li class="post-toc__item post-toc__item--h2"><a href="#why-this-matters">Why This Matters</a></li>
   </ol>
 </details>
       <div class="post-body">
 <p>“Stablecoins are either scalable, yield-bearing or trustless.” The situation is now commonly accepted and often presented as a trilemma between decentralization, scalability and yield capacity. So far, empirical observation confirms the assessment: the few available trustless stablecoins do not scale leading to the vast majority of the stablecoins in circulation (~98%) being <strong>centralized and/or censorable</strong>.</p>
+<p><strong>Protocol status:</strong> Polaris is currently on the Sepolia public testnet; testnet assets have no monetary value, no production redemption, and no mainnet claim. The comparison below explains the design thesis rather than claiming realized production scale or yield.</p>
 <p>To reach mass scale, the next step is to take the best of what DeFi can offer and deliver it in a package that TradFi can trust. The goal is a trustless, counterparty-free stablecoin drawing on diversified yield sources that scale with volume and can autonomously respond to market conditions through interest rate management automation.</p>
-<p>While their unprecedented growth receives attention, their shortcomings are less discussed. Across projects, despite their varied natures, similar flaws emerge as time tests the models: counterparty risk, capture of growth potential, yield risk/reward mismatch and antisynergistic token models. This article analyzes where major stablecoins fall short and clarifies how pUSD avoids these pitfalls.</p>
+<p>While their unprecedented growth receives attention, their shortcomings are less discussed. Across projects, despite their varied natures, similar flaws emerge as time tests the models: counterparty risk, capture of growth potential, yield risk/reward mismatch and antisynergistic token models. This article analyzes where major stablecoins fall short and clarifies how USDp avoids these pitfalls.</p>
 <h2 id="usdc-privatized-crypto-dollar">USDC: Privatized Crypto Dollar<a class="heading-anchor" href="#usdc-privatized-crypto-dollar" aria-label="Link to USDC: Privatized Crypto Dollar">#</a></h2>
 <p>USDC is still the go-to DeFi stablecoin, used in all the major protocols. DEXs, lending protocols, perp protocols, prediction markets and more all run on USDC, effectively creating diversified sources of yield for their liquidity providers. Yet USDC holders get no exposure to the yield realized with the underlying collateral, the t-bills, fully captured by Circle, as usual, and also observed with USDT/Tether.</p>
 <p>USDC’s ownership remains centralized, as a <strong>proxy exposure to its growth can only be realized by the ownership of a stock (CRCL)</strong>, and <strong>the counterparty risks are real</strong>, as they already manifested with the SVB fallout in March 2023, which led to a USDC depeg sustained for a weekend.</p>
@@ -122,16 +129,17 @@
 <h2 id="lusdbold-niche-decentralized-yield-bearing-stables">LUSD/BOLD: Niche Decentralized &amp; Yield-Bearing Stables<a class="heading-anchor" href="#lusdbold-niche-decentralized-yield-bearing-stables" aria-label="Link to LUSD/BOLD: Niche Decentralized &amp; Yield-Bearing Stables">#</a></h2>
 <p>Liquity rose where Maker failed, delivering a pure ETH-backed stablecoin emitted by an <strong>opinionated infrastructure maximizing for resilience and trustlessness</strong>. Powered by immutable code and devoid of any admin keys or functions, Liquity delivered unprecedented guarantees to stablecoin users, free of dependence on counterparties.</p>
 <p>Yet both v1 and v2 designs have limited yield sources and suffer from capital inefficiencies. LUSD &amp; BOLD are great stablecoins to hold, but <strong>not the most attractive to borrow/mint</strong>. The growth is limited to a <strong>trustless-focused niche</strong>, as more centralized but also lucrative alternatives are favored by regular users.</p>
-<h2 id="pusd-yields-that-scale-with-defi">pUSD: Yields That Scale with DeFi<a class="heading-anchor" href="#pusd-yields-that-scale-with-defi" aria-label="Link to pUSD: Yields That Scale with DeFi">#</a></h2>
+<h2 id="usdp-yields-that-scale-with-defi">USDp: Yields That Scale with DeFi<a class="heading-anchor" href="#usdp-yields-that-scale-with-defi" aria-label="Link to USDp: Yields That Scale with DeFi">#</a></h2>
 <p>The examples above show why the market believes stablecoins must choose between scalability, yield or trustlessness. This is primarily because high offchain rates in recent years have allowed centralized stablecoins to tap into offchain yield sources and bring them onchain. </p>
 <p>Yet, this was the easy path, not the innovative one. Wrapping TradFi, adding extra steps and calling it innovation is not the future of DeFi. For DeFi to reach its full potential and attract TradFi investors and users, the only counterparty they should trust is immutable code and Ethereum. That is what makes a stablecoin decentralized.</p>
 <p>Designing a scalable, yield-bearing and trustless stablecoin isn’t an easy feat. It <strong>requires the full automation of the interest rate management</strong>, and a sensible economic model to ensure the stablecoin remains at peg in all market situations. Finally, to stand the test of time, a stablecoin must be able to <strong>draw on diversified yield sources</strong>, to avoid scenarios where one becomes too prominent and turn into a risk vector (ex: USDe for USDS).</p>
-<p>pUSD uses pure ETH collateral and an infrastructure powered by immutable contracts to issue capital-efficient, trustless stablecoins. While remaining counterparty-free, it delivers yields that grow with scale, turning onchain trading volume into a stablecoin yield source thanks to its bonding curve.</p>
-<p>The protocol is designed for <strong>maximal scalability without compromises</strong>. It uses several yield sources to maximize pUSD minting, including interest, bonding curve swap fees, conversion gains and PolarEX swap fees, all of which grow with activity.</p>
+<p>USDp uses pure ETH collateral and infrastructure powered by immutable contracts to issue capital-efficient, trustless stablecoins. Its yield design scales with protocol activity: pAsset minter interest flows to Stability Pools and their Earn Vault wrappers, with a share for vePOLAR. Depositing directly in a Stability Pool creates an NFT position; sUSDp is the ERC-4626 ERC-20 Earn Vault token wrapping that position.</p>
+<p>The protocol is designed for <strong>maximal scalability without compromising its trust model</strong>. Separately from pAsset minter interest, Bonding curve swap fees, Reserve Loan fees and pETH→POLAR conversions collect pETH-denominated fees. The Fee Router burns collected pETH at the floor, releases ETH and buys newly minted pETH; those pETH-side fees do not pass through the USDp interest stream.</p>
 <h2 id="why-this-matters">Why This Matters<a class="heading-anchor" href="#why-this-matters" aria-label="Link to Why This Matters">#</a></h2>
 <p>Beyond scalability and censorship-related concerns, the massive dominance of centralized stablecoin models has profound consequences for the whole DeFi ecosystem. With their current weight, both Circle and Tether pose a potential threat to the future of Ethereum as they would play an outsized part in a fork choice discussion. There are also growing concerns about a TVL exodus, with the launch of stable-focused L1 alternatives supported by these teams (such as Plasma). </p>
 <p>The capture of the stablecoin landscape by centralized actors poses a long-term sustainability risk that Polaris is designed to resolve. Large asset issuers are prone to become kingmakers on the chain they sit on, as we’ve seen with Lido/stETH in the past; and Polaris acts like a double-edged sword in this fight: <strong>it captures raw ETH, and uses it to output trustless stablecoins that scale</strong>.</p>
 <p>DeFi has known only uncensorable but low-scale stablecoins, or censorable and scalable stablecoins. It’s time for it to meet an uncensorable, scalable stablecoin. Bringing onchain what we already have will not get DeFi to its full potential. It has to <strong>build something entirely new with all the great properties DeFi enables</strong>: trustlessness, absence of counterparty, censorship resistance and the nuclear grade security ETH can deliver. Making this accessible to TradFi is the future of DeFi, and this is how we scale to trillions.</p>
+<p><em>This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.</em></p>
       </div>
     </div>
   </section>
@@ -141,7 +149,7 @@
     <h2 id="related-why-polaris">Related reading</h2>
     <div class="related-posts">
       <a class="related-post" href="/blog/path-to-the-north-star/"><span>Team &amp; mission · 12 min</span><strong>The Path to the North Star</strong></a>
-      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; pUSD Flows</strong></a>
+      <a class="related-post" href="/blog/polaris-flows/"><span>Ecosystem incentives · 14 min</span><strong>Sustaining the Ecosystem: pETH &amp; USDp Flows</strong></a>
       <a class="related-post" href="/blog/bull-case/"><span>Polaris thesis · 10 min</span><strong>The Bull Case for Polaris</strong></a>
     </div>
   </section>

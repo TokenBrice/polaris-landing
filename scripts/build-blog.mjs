@@ -12,7 +12,8 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { basename, dirname, extname, join } from "node:path";
+import { tmpdir } from "node:os";
+import { basename, dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import { parseDocument } from "yaml";
@@ -24,6 +25,15 @@ const SRC = join(ROOT, "content", "blog");
 const OUT = join(ROOT, "blog");
 const CHECK_ONLY = process.argv.includes("--check");
 const WORDS_PER_MINUTE = 225;
+const ORGANIZATION_ID = `${ORIGIN}/#organization`;
+
+const ORGANIZATION = {
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: "Polaris",
+  url: `${ORIGIN}/`,
+  logo: { "@type": "ImageObject", url: `${ORIGIN}/assets/symbol.svg` },
+};
 
 const AUTHORS = {
   polaris: {
@@ -51,6 +61,8 @@ const esc = (value) => String(value)
   .replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;");
+
+const jsonLd = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 
 const stripTags = (value) => String(value).replace(/<[^>]*>/g, "");
 
@@ -171,6 +183,13 @@ function responsiveImageAttributes(url, sizes) {
     .filter(({ url: candidate }) => existsSync(join(ROOT, candidate.slice(1))));
   if (!candidates.length) return "";
   return ` srcset="${candidates.map(({ width, url: candidate }) => `${esc(candidate)} ${width}w`).join(", ")}" sizes="${esc(sizes)}"`;
+}
+
+function imageContentType(url) {
+  const extension = extname(new URL(url, ORIGIN).pathname).toLowerCase();
+  if (extension === ".png") return "image/png";
+  if (extension === ".webp") return "image/webp";
+  throw new Error(`Unsupported social image type for ${url}`);
 }
 
 function countWords(markdown) {
@@ -313,6 +332,10 @@ const slugs = new Set(posts.map(({ slug }) => slug));
 if (slugs.size !== posts.length) throw new Error("Duplicate blog slugs");
 for (const post of posts) Object.assign(post, renderMarkdown(post, slugs));
 posts.sort((a, b) => b.meta.date.localeCompare(a.meta.date) || a.slug.localeCompare(b.slug));
+const latestModified = posts.reduce((latest, post) => {
+  const modified = post.meta.updated ?? post.meta.date;
+  return modified > latest ? modified : latest;
+}, "");
 
 const featuredPosts = posts.filter((post) => post.meta.featured);
 if (featuredPosts.length > 1) throw new Error("Only one post may set featured: true");
@@ -356,6 +379,7 @@ const footer = `
 </footer>`;
 
 function page({ title, description, canonical, ogImage, ogImageAlt, ogImageDimensions, ogType, extraHead = "", body, article }) {
+  const socialImage = ogImage.startsWith("http") ? ogImage : ORIGIN + ogImage;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -368,11 +392,17 @@ function page({ title, description, canonical, ogImage, ogImageAlt, ogImageDimen
 <meta property="og:type" content="${esc(ogType)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:site_name" content="Polaris">
-<meta property="og:image" content="${esc(ogImage.startsWith("http") ? ogImage : ORIGIN + ogImage)}">
+<meta property="og:image" content="${esc(socialImage)}">
+<meta property="og:image:type" content="${esc(imageContentType(socialImage))}">
 <meta property="og:image:alt" content="${esc(ogImageAlt)}">${ogImageDimensions ? `
 <meta property="og:image:width" content="${ogImageDimensions.width}">
 <meta property="og:image:height" content="${ogImageDimensions.height}">` : ""}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="${esc("@polarisfinance_")}">
+<meta name="twitter:creator" content="${esc("@polarisfinance_")}">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(socialImage)}">
 <meta name="twitter:image:alt" content="${esc(ogImageAlt)}">
 <meta name="theme-color" content="#08090c">
 <meta name="color-scheme" content="dark light">
@@ -469,18 +499,28 @@ function renderArticle(post, index) {
     width: post.coverDimensions.width, height: post.coverDimensions.height,
   };
   const jsonld = {
-    "@context": "https://schema.org", "@type": "BlogPosting",
-    headline: post.meta.title, description: post.meta.description,
-    datePublished: post.meta.date,
-    ...(post.meta.updated ? { dateModified: post.meta.updated } : {}),
-    author: { "@type": author.type, name: author.name, url: author.url },
-    publisher: {
-      "@type": "Organization", name: "Polaris", url: `${ORIGIN}/`,
-      logo: { "@type": "ImageObject", url: `${ORIGIN}/assets/symbol.svg` },
-    },
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    articleSection: post.meta.topic, wordCount: post.wordCount,
-    timeRequired: `PT${post.readingMinutes}M`, image, url,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting", "@id": `${url}#article`,
+        headline: post.meta.title, description: post.meta.description,
+        datePublished: post.meta.date,
+        ...(post.meta.updated ? { dateModified: post.meta.updated } : {}),
+        author: { "@type": author.type, name: author.name, url: author.url },
+        publisher: { "@id": ORGANIZATION_ID },
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        articleSection: post.meta.topic, wordCount: post.wordCount,
+        timeRequired: `PT${post.readingMinutes}M`, image, url,
+      },
+      {
+        "@type": "BreadcrumbList", "@id": `${url}#breadcrumbs`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Field notes", item: `${ORIGIN}/blog/` },
+          { "@type": "ListItem", position: 2, name: post.meta.topic },
+        ],
+      },
+      ORGANIZATION,
+    ],
   };
   const toc = renderToc(post);
   const body = `<article class="post">
@@ -511,18 +551,34 @@ ${post.html}      </div>
     title: `${post.meta.title} — Polaris`, description: post.meta.description,
     canonical: url, ogImage: post.cover, ogImageAlt: post.meta.coverAlt,
     ogImageDimensions: post.coverDimensions, ogType: "article", article: true,
-    extraHead: `\n<meta property="article:published_time" content="${post.meta.date}">${post.meta.updated ? `\n<meta property="article:modified_time" content="${post.meta.updated}">` : ""}\n<meta property="article:section" content="${esc(post.meta.topic)}">\n<script type="application/ld+json">${JSON.stringify(jsonld).replaceAll("<", "\\u003c")}</script>`,
+    extraHead: `\n<meta property="article:published_time" content="${post.meta.date}">${post.meta.updated ? `\n<meta property="article:modified_time" content="${post.meta.updated}">` : ""}\n<meta property="article:section" content="${esc(post.meta.topic)}">\n<script type="application/ld+json">${jsonLd(jsonld)}</script>`,
     body,
   });
 }
 
 function renderArchive() {
+  // DESIGN.md deliberately fixes this orientation path and its order.
   const primerSlugs = ["why-polaris", "bonding-curve", "polaris-mints-anything"];
   const primer = primerSlugs.map((slug) => posts.find((post) => post.slug === slug));
   if (primer.some((post) => !post)) throw new Error("The archive primer references a missing post");
   const remaining = posts.filter((post) => post.slug !== featured.slug);
   const ogImage = "/assets/og.png";
   const ogImageDimensions = imageDimensions(ogImage, "blog-index");
+  const url = `${ORIGIN}/blog/`;
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog", "@id": `${url}#blog`,
+        name: "Field notes from the North Star",
+        description: "Mechanism design, protocol research, and the evidence behind Polaris.",
+        url,
+        publisher: { "@id": ORGANIZATION_ID },
+        blogPost: posts.map((post) => ({ "@id": `${ORIGIN}/blog/${post.slug}/#article` })),
+      },
+      ORGANIZATION,
+    ],
+  };
   const body = `<section class="publication">
   <header class="publication__masthead">
     <div class="publication__intro">
@@ -566,9 +622,11 @@ ${remaining.map((post) => `      <li class="archive__item">
   return page({
     title: "Field notes from the North Star — Polaris",
     description: "Mechanism design, protocol research, and the evidence behind Polaris.",
-    canonical: `${ORIGIN}/blog/`, ogImage,
+    canonical: url, ogImage,
     ogImageAlt: "Polaris, stablecoin infrastructure guided by a rising north star",
-    ogImageDimensions, ogType: "website", article: false, body,
+    ogImageDimensions, ogType: "website", article: false,
+    extraHead: `\n<script type="application/ld+json">${jsonLd(jsonld)}</script>`,
+    body,
   });
 }
 
@@ -582,7 +640,7 @@ function renderFeed() {
   <link>${ORIGIN}/blog/</link>
   <description>Mechanism design, protocol research, and the evidence behind Polaris.</description>
   <language>en</language>
-  <lastBuildDate>${rfc822(posts[0].meta.updated ?? posts[0].meta.date)}</lastBuildDate>
+  <lastBuildDate>${rfc822(latestModified)}</lastBuildDate>
   <atom:link href="${ORIGIN}/blog/feed.xml" rel="self" type="application/rss+xml"/>
 ${posts.map((post) => `  <item>
     <title>${esc(post.meta.title)}</title>
@@ -601,7 +659,7 @@ function renderSitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${ORIGIN}/</loc></url>
-  <url><loc>${ORIGIN}/blog/</loc><lastmod>${posts[0].meta.updated ?? posts[0].meta.date}</lastmod></url>
+  <url><loc>${ORIGIN}/blog/</loc><lastmod>${latestModified}</lastmod></url>
 ${posts.map((post) => `  <url><loc>${ORIGIN}/blog/${post.slug}/</loc><lastmod>${post.meta.updated ?? post.meta.date}</lastmod></url>`).join("\n")}
 </urlset>
 `;
@@ -684,6 +742,19 @@ function validateGeneratedOutput(stageBlog, stageSitemap) {
   if ((feed.match(/<item>/g) ?? []).length !== posts.length) {
     errors.push("feed.xml: item count does not match source posts");
   }
+  const obsoleteAssetName = /\b(pUSD|pGOLD)\b/g;
+  for (const [file, output] of [...htmlCache, [join(stageBlog, "feed.xml"), feed]]) {
+    /* Historical spellings remain valid inside route and asset names. Exclude
+       JSON-LD, feed URL elements, every tag and its attributes, and bare URLs
+       before applying the prose-level whole-word terminology guard. */
+    const searchable = output
+      .replace(/<script\b[^>]*\btype\s*=\s*(?:"application\/ld\+json"|'application\/ld\+json')[^>]*>[\s\S]*?<\/script\s*>/gi, "")
+      .replace(/<(link|guid)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
+      .replace(/<[^>]*>/g, "")
+      .replace(/(?:https?:\/\/|\/)[^\s<>"']+/g, "");
+    const matches = new Set([...searchable.matchAll(obsoleteAssetName)].map((match) => match[1]));
+    for (const term of matches) errors.push(`${file}: obsolete asset name "${term}"`);
+  }
   const sitemap = readFileSync(stageSitemap, "utf8");
   if (!sitemap.startsWith("<?xml") || !sitemap.includes("<urlset ")) {
     errors.push("sitemap.xml: missing required sitemap structure");
@@ -692,6 +763,31 @@ function validateGeneratedOutput(stageBlog, stageSitemap) {
     errors.push("sitemap.xml: URL count does not match expected routes");
   }
   if (errors.length) throw new Error(`Generated blog validation failed:\n${errors.join("\n")}`);
+}
+
+/* Check mode compares bytes and paths, catching both stale files and files a new
+   render no longer owns. Its staging tree lives outside the repository below. */
+function validateCommittedOutput(stageBlog, stageSitemap) {
+  const staged = new Map(walkFiles(stageBlog).map((file) => [`blog/${relative(stageBlog, file)}`, file]));
+  staged.set("sitemap.xml", stageSitemap);
+
+  const committed = new Map();
+  if (existsSync(OUT)) {
+    for (const file of walkFiles(OUT)) committed.set(`blog/${relative(OUT, file)}`, file);
+  }
+  const committedSitemap = join(ROOT, "sitemap.xml");
+  if (existsSync(committedSitemap)) committed.set("sitemap.xml", committedSitemap);
+
+  const differences = [...new Set([...staged.keys(), ...committed.keys()])]
+    .sort()
+    .filter((path) => {
+      const stagedFile = staged.get(path);
+      const committedFile = committed.get(path);
+      return !stagedFile || !committedFile || !readFileSync(stagedFile).equals(readFileSync(committedFile));
+    });
+  if (differences.length) {
+    throw new Error(`Generated blog output differs from the committed files:\n${differences.join("\n")}`);
+  }
 }
 
 function commitBuild(stage, stageBlog, stageSitemap) {
@@ -711,7 +807,7 @@ function commitBuild(stage, stageBlog, stageSitemap) {
   }
 }
 
-const stage = mkdtempSync(join(ROOT, ".blog-build-"));
+const stage = mkdtempSync(CHECK_ONLY ? join(tmpdir(), "polaris-blog-check-") : join(ROOT, ".blog-build-"));
 const stageBlog = join(stage, "blog");
 const stageSitemap = join(stage, "sitemap.xml");
 
@@ -728,8 +824,9 @@ try {
   validateGeneratedOutput(stageBlog, stageSitemap);
 
   if (CHECK_ONLY) {
+    validateCommittedOutput(stageBlog, stageSitemap);
     rmSync(stage, { recursive: true, force: true });
-    console.log(`Validated ${posts.length} posts without changing generated output`);
+    console.log(`Validated ${posts.length} posts and confirmed generated output is current`);
   } else {
     commitBuild(stage, stageBlog, stageSitemap);
     console.log(`Built ${posts.length} posts -> blog/, feed.xml, sitemap.xml`);

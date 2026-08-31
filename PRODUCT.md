@@ -10,7 +10,7 @@ Polaris serves technically sophisticated DeFi participants, protocol integrators
 
 ## Product Purpose
 
-Polaris is a fully onchain, counterparty-free protocol built around an ever-rising pETH floor and autonomous pAssets. Its publication is the public record of the protocol's argument: explain the mechanisms, show the evidence, document the design decisions, and give readers a confident path from first principles to implementation details. Success means readers can discover the right article, understand where they are in a long argument, inspect the evidence, and continue into related research or documentation.
+Polaris is a fully onchain, counterparty-free protocol built around an ever-rising pETH floor and autonomous pAssets. It addresses two Ethereum problems: pETH provides a scalable ETH yield engine as an alternative to staking, speaking directly to the staking-issuance-reduction debate; and trustless stablecoins that can scale answer the dominance of USDC and USDT. Its publication is the public record of the protocol's argument: explain the mechanisms, show the evidence, document the design decisions, and give readers a confident path from first principles to implementation details. Polaris is currently on the Sepolia public testnet, and the site ships in that state; testnet assets have no monetary value, no production redemption, and no mainnet claim. Success means readers can discover the right article, understand where they are in a long argument, inspect the evidence, and continue into related research or documentation.
 
 ## Brand Personality
 

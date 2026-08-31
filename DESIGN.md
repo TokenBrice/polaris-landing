@@ -31,7 +31,8 @@ The interface should feel precise, consequential, and technically calm. It must 
 Use protocol colors sparingly and only when the subject is named or encoded:
 
 - pETH: `#c540b5`
-- pUSD: `#dbc99a`
+- USDp: `#dbc99a`
+- GOLDp: `#d4a94e`
 - POLAR: `#f0d050`
 - fpETH: `#2dc4c0`
 - vpETH: `#e26830`
@@ -102,7 +103,8 @@ Provides meaningful continuation: previous/next or related research, RSS/social 
 - One restrained archive/article opening sequence is acceptable, but content is visible by default.
 - Hover may increase artwork luminance slightly and move an arrow by 1–2px.
 - A one-pixel reading progress line may use CSS scroll-driven animation as progressive enhancement.
-- No bounce, elastic easing, scroll-gated prose, or repeated section fade-ups.
+- Restrained repeated section fade-ups and the scroll-scrubbed mechanism diagram are deliberate landing-page exceptions; content remains visible by default.
+- No bounce, elastic easing, or scroll-gated prose.
 - Respect `prefers-reduced-motion` and keep navigation usable during every transition.
 
 ## Responsive Behavior

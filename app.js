@@ -46,43 +46,86 @@
     return p;
   }
 
+  const CANVAS_AREA_BUDGET = 3000000;
+  const dprWatchers = new Set();
+
+  /* A browser can move between monitors without changing a canvas's CSS box,
+     so ResizeObserver alone cannot keep its backing store honest. Resolution
+     media queries do fire at that boundary; re-arm after every crossing
+     because the old query describes the monitor we just left. */
+  function armDprWatch() {
+    const mq = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    mq.addEventListener('change', () => {
+      armDprWatch();
+      for (const redraw of dprWatchers) redraw();
+    }, { once: true });
+  }
+  armDprWatch();
+  const onDprChange = (redraw) => dprWatchers.add(redraw);
+
   /* Sizes a canvas to its box in device pixels; returns CSS-pixel dims.
-     The backing store snaps to whole device pixels — rounding the CSS box
-     first and scaling after left a mismatch at fractional DPR (the
-     Windows/Android norm) that resampled every 1px star into a smear. */
+     Narrow screens cap density before large full-viewport canvases exhaust
+     mobile tile memory; larger surfaces also observe an area budget. The
+     backing store changes only when its device dimensions do, avoiding a
+     clear-and-reallocate cycle on no-op ResizeObserver deliveries. */
   function fitCanvas(canvas) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const { width, height } = canvas.getBoundingClientRect();
     const w = Math.max(1, width);
     const h = Math.max(1, height);
-    canvas.width = Math.max(1, Math.round(w * dpr));
-    canvas.height = Math.max(1, Math.round(h * dpr));
+    const mobileCap = Math.min(innerWidth, w) < 760 ? 1.25 : 2;
+    const areaCap = Math.sqrt(CANVAS_AREA_BUDGET / (w * h));
+    const dpr = Math.min(window.devicePixelRatio || 1, mobileCap, areaCap);
+    const dw = Math.max(1, Math.round(w * dpr));
+    const dh = Math.max(1, Math.round(h * dpr));
+    const changed = canvas.width !== dw || canvas.height !== dh;
+    if (changed) { canvas.width = dw; canvas.height = dh; }
     const ctx = canvas.getContext('2d');
     ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
-    return { ctx, w, h };
+    return { ctx, w, h, dpr: canvas.width / w, changed };
   }
 
-  /* Runs a draw loop only while the canvas is on screen. Time accumulates
-     from clamped frame deltas rather than the wall clock, so pausing offscreen
-     never leaves a gap that would snap the sky forward on return. */
-  function loop(canvas, draw) {
-    let raf = 0, visible = false, last = 0, elapsed = 0;
+  /* Runs a draw loop only while its stage is visible and the page is active.
+     Animated canvases use rAF; a cadence asks the same scheduler for sparse
+     frames instead of scheduling 60 callbacks to discover that eleven out of
+     twelve paints are identical. Time pauses offscreen in either mode. */
+  function loop(canvas, draw, fps = 0) {
+    let raf = 0, timer = 0, visible = false, pageVisible = !document.hidden;
+    let last = 0, elapsed = 0, next = 0;
+    const stop = () => {
+      if (raf) cancelAnimationFrame(raf);
+      if (timer) clearTimeout(timer);
+      raf = timer = 0;
+      last = 0;
+    };
+    const schedule = () => {
+      if (raf || timer || !visible || !pageVisible || reduced) return;
+      if (!fps) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      const delay = Math.max(0, next - performance.now());
+      timer = setTimeout(() => {
+        timer = 0;
+        if (visible && pageVisible && !reduced) raf = requestAnimationFrame(frame);
+      }, delay);
+    };
     const frame = (now) => {
-      raf = requestAnimationFrame(frame);
-      if (last) elapsed += Math.min((now - last) / 1000, 0.05);
+      raf = 0;
+      if (last) elapsed += Math.min((now - last) / 1000, fps ? 1.5 / fps : 0.05);
       last = now;
       draw(elapsed);
+      if (fps) next = now + 1000 / fps;
+      schedule();
     };
     const start = () => {
-      if (raf || !visible || reduced) return;
-      last = 0;
-      raf = requestAnimationFrame(frame);
+      if (!visible || !pageVisible || reduced) return;
+      schedule();
     };
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
         if (visible) start();
-        else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        else stop();
       }, { rootMargin: '120px' });
       io.observe(canvas);
     } else {
@@ -90,12 +133,17 @@
       visible = true;
       start();
     }
+    document.addEventListener('visibilitychange', () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) start();
+      else stop();
+    });
     /* a mid-session preference switch must actually stop the loop, not just
        flip a flag the next frame ignores — and restart it when switched back.
        The shared `reduced` is updated by the first-registered listener. */
     reducedMq.addEventListener('change', () => {
       if (reduced) {
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        stop();
         requestAnimationFrame(() => draw(elapsed));   // settle on one still
       } else if (visible) {
         start();
@@ -126,15 +174,22 @@
     let gsky = null, glTried = false;   // the WebGL2 sky, once granted
     const CAT = window.PolarisSky || null;   // the real star catalogue
     const stars = [];
+    const exposureStars = [];  // bright subset used by the short long-exposure beat
     const falls = [];
     const rings = [];            // absorption ripples in the orbital plane
     let charge = 0;              // bloom accumulated as matter is absorbed
     let washTick = 0;
     let boot = 0;                // pre-roll steps still to consume
     let ignited = false;
-    let quality = 1;             // sheds stars under thermal pressure
+    let quality = 1;             // sheds stars under thermal or frame-time pressure
+    let pressureQuality = 1, frameQuality = 1;
+    let frameMean = 1 / 60, slowFor = 0, fastFor = 0;
 
     const SPIN = 0.038;          // rad/s — a full turn of the sky every ~2.8 min
+    const TURN_START = 0.8;      // s — begin while the opening ignition is still settling
+    const TURN_GROW = 3.0;       // s — the completed turn lands inside a short visit
+    const TURN_HOLD = 0.7;
+    const TURN_RELEASE = 1.4;
     /* The wash lands every few frames rather than diluted per frame: an 8-bit
        surface stalls once a pass moves a pixel less than half an LSB, so a
        sub-1% per-frame wash would leave permanent smear. Same ghost floor as
@@ -239,6 +294,9 @@
         }
       }
 
+      exposureStars.length = 0;
+      exposureStars.push(...stars.slice().sort((a, b) => b.b - a.b).slice(0, 32));
+
       if (gsky) {
         if (gsky.resize(W, H, window.devicePixelRatio || 1) === false) {   // capped at 2 inside
           /* framebuffer allocation failed — the GL sky is dead but no
@@ -330,6 +388,25 @@
       }
     }
 
+    /* Canvas2D cannot ask a shader for a second analytic arc, so its
+       brightest stars draw the same growing exposure directly. The quiet
+       ambient accumulation continues underneath and takes over as this
+       layer fades. */
+    function drawCompressedExposure(spin, arc, gain) {
+      if (!sctx || arc <= 0 || gain <= 0) return;
+      sctx.save();
+      sctx.lineCap = 'round';
+      for (const st of exposureStars) {
+        const th = st.a + spin;
+        sctx.beginPath();
+        sctx.arc(cx, cy, st.r, th, th + arc);
+        sctx.strokeStyle = `rgba(${STAR}, ${(gain * (0.08 + st.b * 0.34)).toFixed(3)})`;
+        sctx.lineWidth = Math.max(0.8, st.s * 0.62);
+        sctx.stroke();
+      }
+      sctx.restore();
+    }
+
     function spawnFall() {
       falls.push({
         a: Math.random() * TAU,
@@ -339,7 +416,7 @@
       });
     }
 
-    function drawFore(t, dt, ox, oy) {
+    function drawFore(t, dt, ox, oy, holdMark) {
       fctx.clearRect(0, 0, W, H);
       /* the orbital plane breathes with the pointer; the mark does not —
          the page's one idea, testable by the visitor's own hand */
@@ -350,9 +427,21 @@
          Positions are solved first so the bodies can be painted in depth
          order: far side, then the mark, then near side. Without the split
          everything hides behind the mark and the plane reads flat.        */
-      const bodies = ORBITS.map((o) => {
-        const rx = R * o.k * spread;
-        const ry = rx * 0.24;
+      const bodies = ORBITS.map((o, i) => {
+        /* The ellipse's minor axis is its closest approach to Polaris. Base
+           that approach on the rendered mark and the body's largest on-screen
+           footprint, not a flattened fixed ratio: even the square corner of
+           the largest pETH token retains a clear, mark-sized exclusion gap at
+           every phase and viewport. Successive tracks then step outward from
+           that protected radius. */
+        const bodyExtent = R * 0.72 * (o.scale || 1) * Math.SQRT1_2;
+        /* The plane itself has a small pointer offset. Adding its live extent
+           preserves the same clearance after that translation in every
+           direction, rather than letting interaction erode the exclusion. */
+        const exclusion = R + bodyExtent + R * (0.34 + i * 0.12)
+          + Math.hypot(ox, oy);
+        const rx = Math.max(R * o.k * spread, exclusion);
+        const ry = exclusion;
         const th = t * o.spd * TAU + o.phase;
         const c = Math.cos(o.tilt), s = Math.sin(o.tilt);
         const ex = Math.cos(th) * rx, ey = Math.sin(th) * ry;
@@ -450,12 +539,13 @@
       fctx.save();
       fctx.translate(cx, cy);
       charge = Math.max(0, charge - dt * 0.7);
+      if (holdMark) charge = 0;
 
       /* the ignition beat: the mark waits as an ember while the headline
          sets, and lights as "that doesn't move." lands — the words stop
          describing the scene and are demonstrated by it */
       let lit = 1;
-      if (!reduced) {
+      if (!reduced && !holdMark) {
         lit = clamp((t - 1.15) / 0.5, 0, 1);
         lit = 1 - (1 - lit) ** 3;
         if (!ignited && lit === 1) { ignited = true; charge = Math.min(1, charge + 0.45); }
@@ -464,7 +554,7 @@
 
       /* held tight — a wide halo floods the innermost arcs, the only
          evidence the rotation has a centre; the mark must not erase
-         its own proof */
+         the geometry that makes its fixed position legible */
       const halo = fctx.createRadialGradient(0, 0, R * 0.2, 0, 0, R * 3);
       halo.addColorStop(0, `rgba(${STAR}, ${0.09 * glow})`);
       halo.addColorStop(0.3, `rgba(${STAR}, ${0.028 * glow})`);
@@ -499,25 +589,65 @@
        time-lapses forward. Phase only ever decreases: facing north, the
        sky turns counterclockwise, and GMST only ever grows. */
     let skyPhase = CAT ? CAT.currentPhase(new Date(), 0) : 0;
-    let spinBoost = 0, basePhase = 0, turnShown = false;
+    let spinBoost = 0, turnShown = false;
+    let turnEpoch = performance.now();
     let mx = 0, my = 0, txp = 0, typ = 0;
     const turnEl = document.querySelector('.hero__turn');
+    if (turnEl) turnEl.textContent = 'Compressed time · one full turn. It hasn\u2019t moved.';
+    reducedMq.addEventListener('change', () => {
+      /* A reduced-from-load visit has no running exposure to resume. If motion
+         is enabled later, give that newly animated visit the complete beat
+         instead of inheriting an already-expired wall-clock window. */
+      if (!reduced && !turnShown) turnEpoch = performance.now();
+    });
 
-    if (!reduced && matchMedia('(pointer: fine)').matches) {
-      const heroEl = sky.closest('.hero') || document.body;
-      heroEl.addEventListener('pointermove', (e) => {
-        txp = (e.clientX / innerWidth - 0.5) * -16;
-        typ = (e.clientY / innerHeight - 0.5) * -10;
-      });
-      heroEl.addEventListener('pointerleave', () => { txp = 0; typ = 0; });
+    /* Input is installed even for a reduced-from-load visit. Its effects are
+       gated at event time, so turning the preference off later immediately
+       restores the same pointer and scroll response as a motion-first load. */
+    const finePointer = matchMedia('(pointer: fine)');
+    const heroEl = sky.closest('.hero') || document.body;
+    heroEl.addEventListener('pointermove', (e) => {
+      if (reduced || !finePointer.matches) return;
+      txp = (e.clientX / innerWidth - 0.5) * -16;
+      typ = (e.clientY / innerHeight - 0.5) * -10;
+    });
+    heroEl.addEventListener('pointerleave', () => { txp = 0; typ = 0; });
+    let lastSY = window.scrollY;
+    addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      if (!reduced) spinBoost = Math.min(14, spinBoost + Math.abs(sy - lastSY) * 0.012);
+      lastSY = sy;
+    }, { passive: true });
+
+    function applyHeroQuality() {
+      const q = Math.min(pressureQuality, frameQuality);
+      if (q === quality) return;
+      quality = q;
+      if (gsky) gsky.setQuality(q < 1 ? 0.5 : 1);
+      else build();
     }
-    if (!reduced) {
-      let lastSY = window.scrollY;
-      addEventListener('scroll', () => {
-        const sy = window.scrollY;
-        spinBoost = Math.min(14, spinBoost + Math.abs(sy - lastSY) * 0.012);
-        lastSY = sy;
-      }, { passive: true });
+
+    /* PressureObserver is not universal, so the observed rAF interval keeps
+       a rolling, hysteretic fallback. It sheds detail after sustained missed
+       frames and restores it only after several genuinely calm seconds. */
+    function sampleFrameTime(dt) {
+      if (!dt) return;
+      frameMean += (dt - frameMean) * 0.06;
+      if (frameMean > 0.024) {
+        slowFor += dt; fastFor = 0;
+        if (slowFor > 1.1 && frameQuality === 1) {
+          frameQuality = 0.6;
+          applyHeroQuality();
+        }
+      } else if (frameMean < 0.019) {
+        fastFor += dt; slowFor = 0;
+        if (fastFor > 6 && frameQuality < 1) {
+          frameQuality = 1;
+          applyHeroQuality();
+        }
+      } else {
+        slowFor = fastFor = 0;
+      }
     }
 
     function draw(t) {
@@ -535,25 +665,36 @@
       }
       const speed = SPIN * (1 + spinBoost);
       skyPhase -= speed * dt;
-      basePhase += SPIN * dt;
       spinBoost = Math.max(0, spinBoost * (1 - dt * 2.4));
       mx += (txp - mx) * Math.min(1, dt * 5);
       my += (typ - my) * Math.min(1, dt * 5);
       if (!reduced) sky.style.transform = `translate(${mx.toFixed(2)}px, ${my.toFixed(2)}px) scale(1.03)`;
+
+      /* The sky itself keeps resting at sidereal pace. Only a small bright
+         subset grows a complete analytic exposure; after the completed turn
+         holds long enough to read, it fades back into the ambient trails. */
+      const turnAge = (performance.now() - turnEpoch) / 1000 - TURN_START;
+      const turnArc = reduced ? 0 : TAU * clamp(turnAge / TURN_GROW, 0, 1);
+      const releaseAge = turnAge - TURN_GROW - TURN_HOLD;
+      const turnGain = turnAge < 0 || reduced ? 0
+        : releaseAge <= 0 ? 1
+          : clamp(1 - releaseAge / TURN_RELEASE, 0, 1);
+      const holdMark = turnGain > 0;
       if (gsky) {
         // trail length eases toward the current speed, so a fling stretches
         // the arcs and they relax after — the churn payoff, in the shader
         if (reduced) gsky.still(skyPhase);
-        else gsky.frame(skyPhase, speed);
+        else gsky.frame(skyPhase, speed, turnArc, turnGain);
       } else if (sctx) {
         drawSky(skyPhase);
+        drawCompressedExposure(skyPhase, turnArc, turnGain);
       }
-      // the patience reward: one true turn of the sky, watched, not flung
-      if (turnEl && !turnShown && basePhase >= TAU) {
+      if (turnEl && !turnShown && turnAge >= TURN_GROW) {
         turnShown = true;
         turnEl.classList.add('is-in');
       }
-      drawFore(t, dt, mx * 0.4, my * 0.4);
+      drawFore(t, dt, mx * 0.4, my * 0.4, holdMark);
+      if (!reduced) sampleFrameTime(dt);
     }
 
     /* Visibility and size are observed on the stage, not the canvas: a
@@ -563,20 +704,17 @@
     const kick = loop(stage, draw);
     const ro = new ResizeObserver(() => { build(); kick(); if (reduced) draw(0); });
     ro.observe(stage);
+    onDprChange(() => { build(); kick(); if (reduced) draw(0); });
 
     /* Thermal headroom: when the CPU reports sustained pressure the sky
        sheds work rather than cooking the phone. Experimental API —
        where absent, nothing changes. */
-    if ('PressureObserver' in window && !reduced) {
+    if ('PressureObserver' in window) {
       try {
         new PressureObserver((recs) => {
           const s = recs[recs.length - 1].state;
-          const q = s === 'critical' ? 0.35 : s === 'serious' ? 0.6 : 1;
-          if (q !== quality) {
-            quality = q;
-            if (gsky) gsky.setQuality(q < 1 ? 0.5 : 1);
-            else build();
-          }
+          pressureQuality = s === 'critical' ? 0.35 : s === 'serious' ? 0.6 : 1;
+          applyHeroQuality();
         }).observe('cpu', { sampleInterval: 2000 });
       } catch (err) { /* permission policy or vanished API — ignore */ }
     }
@@ -613,7 +751,7 @@
         nextBurn = i + 26 + Math.floor(rnd() * 26);
       }
       floorY[i] = f;
-      // Premium above the floor: wanders, sometimes kisses the floor,
+      // Premium above the floor: wanders, sometimes contacts the floor,
       // and by construction never goes under it.
       const wave =
         Math.sin(i * 0.075) * 0.055 +
@@ -623,20 +761,21 @@
       marketY[i] = f + Math.max(0.004, 0.085 + wave);
     }
 
-    /* The proofs: episodes where the market comes down, touches the floor,
-       and the floor holds. That bounce IS redeemability — the chart marks it. */
-    const kisses = [];
+    /* Mechanism checks: episodes where the market comes down to the floor
+       before rebounding. The constructed series cannot breach its floor, so
+       these are mechanism illustrations rather than observed evidence. */
+    const checks = [];
     let touching = false;
     for (let i = 0; i < N; i++) {
       const g = marketY[i] - floorY[i];
       if (g <= 0.0045) {
-        if (!touching) { kisses.push({ i, len: 1 }); touching = true; }
-        else kisses[kisses.length - 1].len++;
+        if (!touching) { checks.push({ i, len: 1 }); touching = true; }
+        else checks[checks.length - 1].len++;
       } else if (g > 0.006) {
         touching = false;
       }
     }
-    return { N, BASE, floorY, marketY, burns, kisses };
+    return { N, BASE, floorY, marketY, burns, checks };
   })();
 
   /* ═══════════════════════ 01 · THE RATCHET ═══════════════════════
@@ -647,13 +786,22 @@
     const frame = document.querySelector('.chart__frame');
     const events = document.getElementById('chartEvents');
     if (!canvas || !frame) return;
+    const chartDesc = document.getElementById('chartDesc');
+    canvas.setAttribute('aria-label',
+      'Mechanism schematic, not historical, simulated, or forecast data. The market price moves above the pETH floor, contacts it, and rebounds while the floor only steps upward. Each step follows a Fee Router burn funded by Bonding curve swap fees, pETH→POLAR conversion, or Reserve Loan fees.');
+    canvas.setAttribute('aria-describedby', 'chartDesc');
+    const baseChartDesc = chartDesc ? chartDesc.textContent.trim() : '';
+    if (chartDesc) {
+      chartDesc.setAttribute('aria-live', 'polite');
+      chartDesc.setAttribute('aria-atomic', 'true');
+    }
     const evItems = new Map(
       events ? [...events.querySelectorAll('[data-ev]')].map((el) => [el.dataset.ev, el]) : []
     );
 
-    const { N, floorY, marketY, burns, kisses } = FLOOR;
+    const { N, floorY, marketY, burns, checks } = FLOOR;
 
-    let ctx, W, H;
+    let ctx, W, H, chartDpr = 1;
     const PAD = { t: 46, b: 44 };
     /* Fixed scale across the whole scrub, sized so the market's highest
        excursion still clears the frame — the floor must visibly climb. */
@@ -664,14 +812,14 @@
     const X = (i) => (i / (N - 1)) * W;
     const Y = (v) => H - PAD.b - (v / TOP) * (H - PAD.t - PAD.b);
 
-    /* Scroll sets a target; a critically-damped approach carries the drawn
-       progress toward it, so the ratchet lands with weight instead of
-       printing. Fresh landings ring outward for a beat.               */
+    /* Scroll sets a target; a frame-rate-independent exponential approach
+       carries the drawn progress toward it, so the ratchet lands with weight
+       instead of printing. Fresh landings ring outward for a beat. */
     let target = reduced ? 1 : 0;
     let progress = target;
     let lastEnd = -1;
     let raf = 0;
-    const pops = [];    // { kind: 'burn'|'kiss', i, type?, t0 }
+    const pops = [];    // { kind: 'burn'|'check', i, type?, t0 }
     let hot = -1;       // burn under the pointer, if any
     let pinned = '';    // mechanism pinned from the legend buttons
     let evSig = '';     // last legend state, to avoid DOM churn per frame
@@ -684,7 +832,11 @@
       conv: (rootCss.getPropertyValue('--polar') || '#f0d050').trim(),
       loan: (rootCss.getPropertyValue('--fpeth') || '#2dc4c0').trim(),
     };
-    const EV_NAME = { swap: 'Swap fees', conv: 'POLAR conversion', loan: 'Reserve loan fee' };
+    const EV_NAME = {
+      swap: 'Bonding curve swap fees',
+      conv: 'pETH→POLAR conversion',
+      loan: 'Reserve Loan fees',
+    };
     const hexA = (hex, a) => {
       const n = parseInt(hex.slice(1), 16);
       return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
@@ -734,7 +886,7 @@
     }
     function buildSprites() {
       if (!W) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = chartDpr;
       // full size needs a full-width chart; on narrow frames the burns sit
       // close together and the orbs would touch
       const r = 10.5 * (W < 640 ? 0.62 : 1);
@@ -802,7 +954,7 @@
       /* anything the scrub head just crossed becomes a landing pulse */
       if (!reduced && lastEnd >= 0 && end > lastEnd) {
         for (const b of burns) if (b.i > lastEnd && b.i <= end) pops.push({ kind: 'burn', i: b.i, type: b.type, t0: now });
-        for (const k of kisses) if (k.i > lastEnd && k.i <= end) pops.push({ kind: 'kiss', i: k.i, t0: now });
+        for (const k of checks) if (k.i > lastEnd && k.i <= end) pops.push({ kind: 'check', i: k.i, t0: now });
       }
       lastEnd = end;
 
@@ -821,7 +973,7 @@
       ctx.clip();
       ctx.fillStyle = fillGrad;
       ctx.fill(fillPath);
-      ctx.strokeStyle = `rgba(${STAR}, 0.30)`;
+      ctx.strokeStyle = `rgba(${STAR}, 0.42)`;
       ctx.lineWidth = 1.15;
       ctx.stroke(marketPath);
       ctx.strokeStyle = 'rgba(250, 246, 238, 0.95)';
@@ -833,16 +985,55 @@
       ctx.shadowBlur = 0;
       ctx.restore();
 
-      /* the proofs: the market came down, touched, and the floor held */
-      for (const k of kisses) {
+      /* Persistent mechanism checks hold the whole causal sequence at a
+         glance. Both strokes follow the constructed series itself: a broad
+         approach establishes the descent, then the heavier outgoing stroke
+         makes the rebound unmistakable without inventing another trajectory. */
+      for (const k of checks) {
         if (k.i > end) break;
         const x = X(k.i), y = Y(floorY[k.i]);
+        const approachStart = Math.max(0, k.i - 16);
+        const reboundStart = k.i + k.len - 1;
+        const reboundEnd = Math.min(end, reboundStart + 22);
         ctx.beginPath();
-        ctx.moveTo(x, y - 4);
-        ctx.lineTo(x, y - 11);
-        ctx.strokeStyle = `rgba(${STAR}, 0.55)`;
-        ctx.lineWidth = 1;
+        for (let i = approachStart; i <= reboundEnd; i++) {
+          if (i === approachStart) ctx.moveTo(X(i), Y(marketY[i]));
+          else ctx.lineTo(X(i), Y(marketY[i]));
+        }
+        ctx.strokeStyle = `rgba(${STAR}, 0.72)`;
+        ctx.lineWidth = 2.2;
+        ctx.lineJoin = 'round';
         ctx.stroke();
+
+        if (reboundEnd > reboundStart) {
+          ctx.save();
+          ctx.beginPath();
+          for (let i = reboundStart; i <= reboundEnd; i++) {
+            if (i === reboundStart) ctx.moveTo(X(i), Y(marketY[i]));
+            else ctx.lineTo(X(i), Y(marketY[i]));
+          }
+          ctx.strokeStyle = `rgba(${STAR}, 0.98)`;
+          ctx.lineWidth = 3.4;
+          ctx.shadowColor = `rgba(${STAR}, 0.48)`;
+          ctx.shadowBlur = 7;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const bw = 24, bh = 22;
+        ctx.beginPath();
+        ctx.moveTo(x - bw / 2, y - bh);
+        ctx.lineTo(x - bw / 2, y);
+        ctx.lineTo(x + bw / 2, y);
+        ctx.lineTo(x + bw / 2, y - bh);
+        ctx.strokeStyle = `rgba(${STAR}, 0.96)`;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x, y - 3, 3.2, 0, TAU);
+        ctx.fillStyle = 'rgba(250, 246, 238, 1)';
+        ctx.fill();
       }
 
       /* burn markers: the token orb at the base of the nudge it caused,
@@ -929,18 +1120,24 @@
       }
     }
 
-    /* the spring: runs only while converging or while pulses live */
-    function tickAnim() {
+    /* The approach runs only while converging or while landing pulses live. */
+    let animLast = 0;
+    function tickAnim(now) {
       raf = 0;
+      const dt = animLast ? Math.min((now - animLast) / 1000, 0.05) : 1 / 60;
+      animLast = now;
       const d = target - progress;
-      if (Math.abs(d) > 0.0004) progress += d * 0.16;
+      if (Math.abs(d) > 0.0004) progress += d * (1 - Math.exp(-dt * 24));
       else progress = target;
-      const now = performance.now();
       for (let i = pops.length - 1; i >= 0; i--) if (now - pops[i].t0 > 680) pops.splice(i, 1);
       draw();
       if (progress !== target || pops.length) raf = requestAnimationFrame(tickAnim);
     }
-    const kickAnim = () => { if (!raf) raf = requestAnimationFrame(tickAnim); };
+    const kickAnim = () => {
+      if (raf) return;
+      animLast = 0;
+      raf = requestAnimationFrame(tickAnim);
+    };
 
     /* switching to reduced motion mid-session lands the chart on its
        completed frame — the same still a reduced-from-load visit gets —
@@ -959,19 +1156,40 @@
 
     function resize() {
       const m = fitCanvas(canvas);
-      ctx = m.ctx; W = m.w; H = m.h;
-      // the legend wraps on narrow frames — keep the baseline above it
-      if (events) PAD.b = Math.max(44, events.getBoundingClientRect().height + 24);
+      ctx = m.ctx; W = m.w; H = m.h; chartDpr = m.dpr;
       buildSprites();
       buildPaths();
       draw();
+    }
+
+    /* A short prelude and a held interval at every burn give each ratchet
+       landing its own scroll distance. The remaining travel stays linear in
+       series time, so the shape and order of the schematic are unchanged. */
+    const PACE_LEAD = 0.08;
+    const PACE_HOLD = 0.022;
+    const PACE_TRAVEL = 1 - PACE_LEAD - burns.length * PACE_HOLD;
+    function pacedProgress(raw) {
+      if (raw <= PACE_LEAD) return 0;
+      let scrollAt = PACE_LEAD;
+      let dataAt = 0;
+      for (const burn of burns) {
+        const burnAt = burn.i / (N - 1);
+        const travel = (burnAt - dataAt) * PACE_TRAVEL;
+        if (raw < scrollAt + travel) return dataAt + (raw - scrollAt) / PACE_TRAVEL;
+        scrollAt += travel;
+        if (raw < scrollAt + PACE_HOLD) return burnAt;
+        scrollAt += PACE_HOLD;
+        dataAt = burnAt;
+      }
+      return clamp(dataAt + (raw - scrollAt) / PACE_TRAVEL, 0, 1);
     }
 
     function onScroll() {
       if (reduced) return;   // reduced holds the completed frame, scroll or not
       const r = frame.getBoundingClientRect();
       const vh = window.innerHeight;
-      const p = clamp((vh * 0.88 - r.top) / (vh * 0.62), 0, 1);
+      const raw = clamp((vh * 0.84 - r.top) / (vh * 0.82), 0, 1);
+      const p = pacedProgress(raw);
       if (Math.abs(p - target) < 0.001) return;
       target = p;
       kickAnim();
@@ -1006,6 +1224,11 @@
           const b2 = li2.querySelector('button');
           if (b2) b2.setAttribute('aria-pressed', String(pinned === t2));
         }
+        if (chartDesc) {
+          chartDesc.textContent = pinned
+            ? `${baseChartDesc} Mechanism emphasis changed to ${EV_NAME[pinned]}. Matching Fee Router burns are emphasized; the other mechanisms remain visible.`
+            : `${baseChartDesc} Mechanism emphasis cleared. All three floor-raising mechanisms are shown without a pinned emphasis.`;
+        }
         evSig = '';
         draw();
       });
@@ -1013,6 +1236,7 @@
 
     resize();
     new ResizeObserver(resize).observe(frame);
+    onDprChange(resize);
     /* the listener is unconditional: a visit that loads reduced and later
        switches the preference off must still gain scrubbing */
     let ticking = false;
@@ -1177,6 +1401,7 @@
     build();
     draw(0);
     new ResizeObserver(() => { build(); draw(0); }).observe(canvas);
+    onDprChange(() => { build(); draw(0); });
   }
 
   /* ═══════════════════════ SHARED FIELD ═══════════════════════
@@ -1210,19 +1435,14 @@
             `rgba(${STAR}, ${((0.05 + 0.19 * z) * (0.1 + 0.9 * (k / 7))).toFixed(3)})`),
         });
       }
-      // a rebuild cleared the canvas — the next frame must repaint, not skip
-      lastT = -1;
+      // a rebuild cleared the canvas; the cadence scheduler repaints next
     }
 
-    let lastT = -1, lastS = -1;
-
     function draw(t) {
-      /* the twinkle is quantised to 8 steps at 0.55 rad/s — a ~12fps repaint
-         is pixel-identical to 60fps here. Scroll repaints immediately so the
-         parallax never lags the page. */
+      /* The twinkle is quantised to 8 steps at 0.55 rad/s, so a true 12fps
+         cadence is visually equivalent to probing it on every display frame.
+         Scroll invalidations join that same cadence and cannot multiply it. */
       const scroll = window.scrollY;
-      if (lastT >= 0 && scroll === lastS && t - lastT < 0.08) return;
-      lastT = t; lastS = scroll;
       ctx.clearRect(0, 0, W, H);
       for (const s of stars) {
         const depth = 0.18 + s.z * 0.82;
@@ -1239,9 +1459,10 @@
     }
 
     build();
-    const kick = loop(canvas, draw);
+    const kick = loop(canvas, draw, 12);
     new ResizeObserver(() => { build(); kick(); if (reduced) draw(0); }).observe(canvas);
-    if (!reduced) addEventListener('scroll', kick, { passive: true });
+    onDprChange(() => { build(); kick(); if (reduced) draw(0); });
+    addEventListener('scroll', kick, { passive: true });
   }
 
   /* ═══════════════════════ REVEALS + NAV ═══════════════════════ */

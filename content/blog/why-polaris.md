@@ -1,6 +1,6 @@
 ---
 title: "Why Polaris?"
-description: "Analyzing where USDC, USDS, USDe and LUSD fall short, and how pUSD delivers scalable, yield-bearing stability without counterparty risk."
+description: "Analyzing where USDC, USDS, USDe and LUSD fall short, and how USDp is designed for scalable, yield-bearing stability without counterparty risk."
 date: "2026-01-21"
 author: "Polaris Team"
 authorId: "polaris"
@@ -11,9 +11,11 @@ coverAlt: "Polaris landing art with the fixed north star, protocol emblem and fo
 
 “Stablecoins are either scalable, yield-bearing or trustless.” The situation is now commonly accepted and often presented as a trilemma between decentralization, scalability and yield capacity. So far, empirical observation confirms the assessment: the few available trustless stablecoins do not scale leading to the vast majority of the stablecoins in circulation (~98%) being **centralized and/or censorable**.
 
+**Protocol status:** Polaris is currently on the Sepolia public testnet; testnet assets have no monetary value, no production redemption, and no mainnet claim. The comparison below explains the design thesis rather than claiming realized production scale or yield.
+
 To reach mass scale, the next step is to take the best of what DeFi can offer and deliver it in a package that TradFi can trust. The goal is a trustless, counterparty-free stablecoin drawing on diversified yield sources that scale with volume and can autonomously respond to market conditions through interest rate management automation.
 
-While their unprecedented growth receives attention, their shortcomings are less discussed. Across projects, despite their varied natures, similar flaws emerge as time tests the models: counterparty risk, capture of growth potential, yield risk/reward mismatch and antisynergistic token models. This article analyzes where major stablecoins fall short and clarifies how pUSD avoids these pitfalls.
+While their unprecedented growth receives attention, their shortcomings are less discussed. Across projects, despite their varied natures, similar flaws emerge as time tests the models: counterparty risk, capture of growth potential, yield risk/reward mismatch and antisynergistic token models. This article analyzes where major stablecoins fall short and clarifies how USDp avoids these pitfalls.
 
 ## USDC: Privatized Crypto Dollar
 
@@ -45,7 +47,7 @@ Liquity rose where Maker failed, delivering a pure ETH-backed stablecoin emitted
 
 Yet both v1 and v2 designs have limited yield sources and suffer from capital inefficiencies. LUSD & BOLD are great stablecoins to hold, but **not the most attractive to borrow/mint**. The growth is limited to a **trustless-focused niche**, as more centralized but also lucrative alternatives are favored by regular users.
 
-## pUSD: Yields That Scale with DeFi
+## USDp: Yields That Scale with DeFi
 
 The examples above show why the market believes stablecoins must choose between scalability, yield or trustlessness. This is primarily because high offchain rates in recent years have allowed centralized stablecoins to tap into offchain yield sources and bring them onchain. 
 
@@ -53,9 +55,9 @@ Yet, this was the easy path, not the innovative one. Wrapping TradFi, adding ext
 
 Designing a scalable, yield-bearing and trustless stablecoin isn’t an easy feat. It **requires the full automation of the interest rate management**, and a sensible economic model to ensure the stablecoin remains at peg in all market situations. Finally, to stand the test of time, a stablecoin must be able to **draw on diversified yield sources**, to avoid scenarios where one becomes too prominent and turn into a risk vector (ex: USDe for USDS).
 
-pUSD uses pure ETH collateral and an infrastructure powered by immutable contracts to issue capital-efficient, trustless stablecoins. While remaining counterparty-free, it delivers yields that grow with scale, turning onchain trading volume into a stablecoin yield source thanks to its bonding curve.
+USDp uses pure ETH collateral and infrastructure powered by immutable contracts to issue capital-efficient, trustless stablecoins. Its yield design scales with protocol activity: pAsset minter interest flows to Stability Pools and their Earn Vault wrappers, with a share for vePOLAR. Depositing directly in a Stability Pool creates an NFT position; sUSDp is the ERC-4626 ERC-20 Earn Vault token wrapping that position.
 
-The protocol is designed for **maximal scalability without compromises**. It uses several yield sources to maximize pUSD minting, including interest, bonding curve swap fees, conversion gains and PolarEX swap fees, all of which grow with activity.
+The protocol is designed for **maximal scalability without compromising its trust model**. Separately from pAsset minter interest, Bonding curve swap fees, Reserve Loan fees and pETH→POLAR conversions collect pETH-denominated fees. The Fee Router burns collected pETH at the floor, releases ETH and buys newly minted pETH; those pETH-side fees do not pass through the USDp interest stream.
 
 ## Why This Matters
 
@@ -64,3 +66,5 @@ Beyond scalability and censorship-related concerns, the massive dominance of cen
 The capture of the stablecoin landscape by centralized actors poses a long-term sustainability risk that Polaris is designed to resolve. Large asset issuers are prone to become kingmakers on the chain they sit on, as we’ve seen with Lido/stETH in the past; and Polaris acts like a double-edged sword in this fight: **it captures raw ETH, and uses it to output trustless stablecoins that scale**.
 
 DeFi has known only uncensorable but low-scale stablecoins, or censorable and scalable stablecoins. It’s time for it to meet an uncensorable, scalable stablecoin. Bringing onchain what we already have will not get DeFi to its full potential. It has to **build something entirely new with all the great properties DeFi enables**: trustlessness, absence of counterparty, censorship resistance and the nuclear grade security ETH can deliver. Making this accessible to TradFi is the future of DeFi, and this is how we scale to trillions.
+
+*This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.*

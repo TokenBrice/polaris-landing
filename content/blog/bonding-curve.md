@@ -11,11 +11,13 @@ coverAlt: "pETH on its rising bonding curve, with ETH loans, CDPs and DeFi integ
 
 The bonding curve structures a continuous, transparent and non-arbitrary relationship between supply, demand and price, allowing the system to adjust without central authority or discretionary intervention.
 
+**Protocol status:** Polaris is currently on the Sepolia public testnet; testnet assets have no monetary value, no production redemption, and no mainnet claim. The properties below describe the immutable testnet mechanism and projected production behavior, not realized mainnet performance.
+
 Trust no longer stems from a promise, but **from a shared rule**: observable, verifiable and collectively accessible. **Value then emerges from use, exposure to risk and duration**: money ceases to be a state and becomes a process transparently enforced onchain.
 
 You've probably used a bonding curve without knowing it, they are everywhere: Uniswap, Curve, Pump.fun. etc. Most are designed for trading but Polaris uses one for something else: creating a collateral with guaranteed liquidity and a floor price that only goes up.
 
-Polaris is made of three synergetic products: pUSD, pETH and POLAR. Each has relevance on their own and are competitive within their own vertical, but the real magic happens with the synergy they achieve together: they are the three engines of Polaris. Today, we will put the spotlight on one in particular, pETH, and the bonding curve used to back it.
+Polaris is made of three synergetic products: USDp, pETH and POLAR. Each has relevance on their own and are competitive within their own vertical, but the real magic happens with the synergy they achieve together: they are the three engines of Polaris. Today, we will put the spotlight on one in particular, pETH, and the bonding curve used to back it.
 
 ## Starting with the basics: what’s a bonding curve?
 
@@ -45,14 +47,17 @@ Beyond Pump.fun, bonding curves are quite the DeFi staple, used by many protocol
 
 ## What’s unique with pETH bonding curve?
 
-pETH bonding curve is a **two-way curve**: it enables swaps from ETH to pETH and from pETH to ETH. One of its unique characteristics is that it **enforces an ever-rising price floor for pETH** (in ETH terms), stemming from several mechanisms:
+pETH bonding curve is a **two-way curve**: it enables swaps from ETH to pETH and from pETH to ETH. One of its unique characteristics is that it **enforces an ever-rising price floor for pETH** (in ETH terms), stemming from three canonical fee streams:
 
-- A fee is charged on each swap, in pETH, and burned ⇒ the floor rises with each interaction  
-- A novel mechanism connects pETH and POLAR, the conversion auction. New POLAR tokens can be minted through this mechanism, which requires the burn of pETH ⇒ the floor rises with POLAR minting.
+- **Bonding curve swap fees** are collected in pETH.  
+- **Reserve Loan fees** are time-weighted performance fees deducted from fpETH floor growth.  
+- **pETH→POLAR conversions** collect pETH through the one-way conversion auction.
+
+In each case, the Fee Router—not the fee itself—burns collected pETH at the floor, raising the floor and releasing ETH, then buys newly minted pETH for distribution.
 
 The rising floor is a very desirable property for pETH, and its value goes well beyond a safety hatch for holders: it **enables the whole protocol to capture value with each interaction, and secure a fair value to be redeemable by all participants, regardless of the market conditions**:
 
-![Stepped pETH floor-price chart with swap-fee and POLAR-conversion burns.](/infographics/rising-floor-mechanism.png "Every pETH burn permanently raises the bonding-curve floor.")
+![Stepped pETH floor-price chart showing Fee Router burns from Bonding curve swap fees and pETH→POLAR conversions.](/infographics/rising-floor-mechanism.png "Every Fee Router floor burn permanently raises the bonding-curve floor.")
 
 Looking for more details to understand the bonding curve shape and maths? Right below:
 
@@ -72,11 +77,11 @@ The choice of beta is vital for the dynamics of pETH. A large beta decouples pET
 
 While pETH is a prime and tailor-made collateral for Polaris CDPs, it has a life on its own as well\! Several actually. We’ll consider them one by one:
 
-### ETH Loans: pETH loops
+### Reserve Loans: pETH loops
 
 The first other life of pETH is enabled directly by the bonding curve, and its interaction with the CDP protocol.
 
-**ETH loans enable users to supply pETH back into the bonding curve, and borrow the floor price value in ETH from the reserve**. Such loans are non-liquidatable and borrowers can withdraw their pETH at any time by paying back the ETH owed to the bonding curve contract. The position is recorded onchain as an NFT.
+**Reserve Loans enable users to supply pETH back into the bonding curve and borrow the floor-price value in ETH from the reserve**. Such loans are non-liquidatable and borrowers can withdraw their pETH at any time by paying back the ETH owed to the bonding curve contract. The position is recorded onchain as an NFT; Reserve Loan fees are collected separately and reach the Fee Router before any floor burn.
 
 Since the value loaned is based on the floor price, these loans are safe for the protocol: if a borrower decided to never pay back, that would be the equivalent of selling pETH to the bonding curve at floor price in ETH value: a very good deal for our dear bonding curve, considering pETH will trade at a premium against floor price. We’ll cover the mechanism more extensively in further articles, at this point, we just wanted you to know its existence.  
 
@@ -92,7 +97,7 @@ The rising floor price makes such positions much more safe, since that, over a l
 
 **It’s another lever to interact with Polaris and speculate on its growth, but contained to pure ETH/pETH exposure** only and focusing entirely on the bonding curve. Bullish Polaris but not willing to touch anything else than ETH? ⇒ You can own/loop pETH.
 
-From a protocol perspective, these loans are another way to make the ETH reserves in the bonding curve productive, thus generating more activity, which in turn pushes the pETH floor price up: almost like a self-fulfilling prophecy.
+From a protocol perspective, Reserve Loans make the ETH reserves in the bonding curve productive. Their fees become one of the three pETH-denominated streams collected for the Fee Router, which performs the floor burn.
 
 ### pETH DeFi Integrations
 
@@ -118,7 +123,7 @@ While pETH will be volatile against ETH, **the floor price sets a lower bound of
 
 While pETH is a compelling product, we are not in the business of selling snake oil here. Let’s have a comprehensive overview of its risk profiles, there are two main risks to watch for:
 
-1. **Technical risk**: pETH lives onchain, the bonding curve is a smart contract, the technical risk is thus unavoidable but will be extensively mitigated with audits and advanced modelization.  
+1. **Technical risk**: pETH lives onchain and the bonding curve is a smart contract, so technical risk is unavoidable. Testing, modeling and independent review are essential; no audit is currently published.  
 2. **Price risk**: when it comes to the price risk, each user is different, based on his entry price and more specifically the spread between his entry price and the floor price (floor ratio). Buying pETH at a price 1 ETH when the floor price is 0.9 ETH (90% floor ratio ⇒ 10% max drawdown) is obviously much safer than say at 1.5 ETH with a floor price at 1 ETH (66% floor ratio ⇒ 33% max drawdown.)
 
 Liquidity related risks are erased:
@@ -126,7 +131,7 @@ Liquidity related risks are erased:
 1. The bonding curve guarantees liquidity at the market price, independent of liquidity providers.  
 2. And mathematically enforces a minimal guaranteed price: the floor price.
 
-We're eager to see how users interact with pETH once it's live: our quest to craft the best collateral possible for the pAssets has been fruitful and we’re equally bullish pETH as we are for pAssets.
+Users can interact with pETH on Sepolia today. Those testnet interactions validate surfaces and mechanics, not mainnet liquidity, safety or realized returns.
 
 ## The Foundation of Polaris
 
@@ -146,3 +151,5 @@ The floor ratio will fluctuate. pETH will trade at varying premiums above it. Bu
 We still have a lot of ground to cover, but we hope this article helped you understand the specificities of pETH bonding curve better, and what it enables. For now, the key takeaway is simple. **The bonding curve is how Polaris turns ETH into a tightly correlated yield-bearing variant with a safety net: a prime collateral for the pAssets, as well as a desirable token all across DeFi**. 
 
 Polaris replaces the sovereignty of decision with the sovereignty of rules, making money not an act of authority, but a collective form that stabilizes through use, responsibility and time.
+
+*This post is for informational purposes only and does not constitute financial, investment or legal advice, nor an offer or solicitation to purchase any token or financial instrument.*

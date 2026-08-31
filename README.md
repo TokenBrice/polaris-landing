@@ -5,6 +5,10 @@ runtime dependencies: static HTML, CSS and one JS file. The blog is
 pre-rendered from markdown by a small script whose output is committed, so the
 deployed directory stays plain static files.
 
+Polaris is currently on the Sepolia public testnet. Try the protocol at
+<https://app.testnet.polarisfinance.io> and follow the walkthrough at
+<https://docs.polaris.finance/testnet/guide>.
+
 ```
 index.html      markup + inlined emblem sprite
 styles.css      design tokens and layout
