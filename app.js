@@ -13,8 +13,6 @@
   let reduced = reducedMq.matches;
   reducedMq.addEventListener('change', (e) => {
     reduced = e.matches;
-    // a mid-session switch to reduced must land everything immediately
-    if (reduced) document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
   });
 
   /* Compositor scroll timelines: where the browser has them, CSS drives the
@@ -1397,119 +1395,6 @@
     onScroll();
   }
 
-  /* ═══════════════════════ 02 · CONSTELLATION ═══════════════════════ */
-  function initConstellation() {
-    const root = document.getElementById('constel');
-    if (!root) return;
-    const svg = root.querySelector('.constel__lines');
-    const lines = new Map(
-      [...root.querySelectorAll('[data-link]')].map((l) => [l.dataset.link, l])
-    );
-
-    /* Each thread runs from the reserve mark to an outer mark. Labels remain
-       a legend beneath each asset instead of influencing the geometry. */
-    const CORE_GAP = 6;
-    const NODE_GAP = 6;
-
-    /* Slab test: where a ray from (cx,cy) along (ux,uy) meets a padded rect. */
-    function slab(cx, cy, ux, uy, r, pad) {
-      const x0 = r.x - pad, x1 = r.x + r.w + pad;
-      const y0 = r.y - pad, y1 = r.y + r.h + pad;
-      let tmin = -Infinity, tmax = Infinity;
-      if (ux !== 0) {
-        const a = (x0 - cx) / ux, b = (x1 - cx) / ux;
-        tmin = Math.max(tmin, Math.min(a, b));
-        tmax = Math.min(tmax, Math.max(a, b));
-      } else if (cx < x0 || cx > x1) return null;
-      if (uy !== 0) {
-        const a = (y0 - cy) / uy, b = (y1 - cy) / uy;
-        tmin = Math.max(tmin, Math.min(a, b));
-        tmax = Math.min(tmax, Math.max(a, b));
-      } else if (cy < y0 || cy > y1) return null;
-      return tmin <= tmax ? { tmin, tmax } : null;
-    }
-
-    function layout() {
-      if (getComputedStyle(svg).display === 'none') return;  // stacked layout
-      const box = root.getBoundingClientRect();
-      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-      const local = (el) => {
-        const b = el.getBoundingClientRect();
-        return { x: b.left - box.left, y: b.top - box.top, w: b.width, h: b.height };
-      };
-      /* Rays originate at the orb's centre but exit the whole core anchor
-         (orb + name + descriptor), so the downward thread clears the label
-         instead of striking through it. */
-      const orb = local(root.querySelector('.constel__orb'));
-      const core = local(root.querySelector('.constel__core > a'));
-      const cx = orb.x + orb.w / 2;
-      const cy = orb.y + orb.h / 2;
-
-      for (const [key, line] of lines) {
-        const nodeEl = root.querySelector(`[data-node="${key}"]`);
-        if (!nodeEl) continue;
-        const markEl = nodeEl.querySelector('.node__orb, .node__slot');
-        if (!markEl) continue;
-        const n = local(markEl);
-        const vx = n.x + n.w / 2 - cx, vy = n.y + n.h / 2 - cy;
-        const len = Math.hypot(vx, vy) || 1;
-        const ux = vx / len, uy = vy / len;
-
-        const out = slab(cx, cy, ux, uy, core, CORE_GAP);
-        if (!out) { line.removeAttribute('x2'); continue; }
-
-        const hit = slab(cx, cy, ux, uy, n, NODE_GAP);
-        if (!hit || hit.tmin <= out.tmax) { line.removeAttribute('x2'); continue; }
-
-        line.setAttribute('x1', cx + ux * out.tmax);
-        line.setAttribute('y1', cy + uy * out.tmax);
-        line.setAttribute('x2', cx + ux * hit.tmin);
-        line.setAttribute('y2', cy + uy * hit.tmin);
-      }
-    }
-
-    layout();
-    new ResizeObserver(layout).observe(root);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-    /* Reveal motion changes visual bounds without triggering ResizeObserver.
-       Re-measure when each mark settles so threads stay attached to the art. */
-    root.addEventListener('transitionend', (event) => {
-      if (event.propertyName === 'translate') layout();
-    });
-    /* Purely decorative: lighting a node's thread reveals no information
-       that isn't already on screen, so there's nothing to expose to AT. */
-    const nodes = [...root.querySelectorAll('[data-node]')];
-    let pointerNode = null;
-    let focusNode = null;
-    function emphasize(node) {
-      root.classList.toggle('is-focused', Boolean(node));
-      for (const candidate of nodes) {
-        const active = candidate === node;
-        candidate.classList.toggle('is-active', active);
-        lines.get(candidate.dataset.node)?.classList.toggle('is-lit', active);
-      }
-    }
-    for (const node of nodes) {
-      node.addEventListener('pointerenter', () => {
-        pointerNode = node;
-        emphasize(node);
-      });
-      node.addEventListener('pointerleave', () => {
-        if (pointerNode === node) pointerNode = null;
-        emphasize(focusNode?.contains(document.activeElement) ? focusNode : null);
-      });
-      node.addEventListener('focusin', () => {
-        focusNode = node;
-        emphasize(node);
-      });
-      node.addEventListener('focusout', (event) => {
-        if (node.contains(event.relatedTarget)) return;
-        if (focusNode === node) focusNode = null;
-        emphasize(pointerNode?.matches(':hover') ? pointerNode : null);
-      });
-    }
-
-  }
 
   /* ═══════════════════════ CLOSING MARK ═══════════════════════
      Only the ghost mark lives here — stars come from the shared field. */
@@ -1612,46 +1497,6 @@
     addEventListener('scroll', kick, { passive: true });
   }
 
-  /* ═══════════════════════ REVEALS + NAV ═══════════════════════ */
-  function initReveals() {
-    /* The simple reveals in the body sections are CSS-scrubbed where the
-       browser supports it (reversible, off-main-thread); JS keeps the hero
-       intro, split-line titles and everything with is-in dependents. */
-    const SCRUBBED = '.section .eyebrow[data-reveal], .section__cap[data-reveal], ' +
-                     '.chart__cap[data-reveal], .closing [data-reveal]:not([data-reveal="lines"])';
-    const items = [...document.querySelectorAll('[data-reveal]')]
-      .filter((el) => !SDA || !el.matches(SCRUBBED));
-    if (reduced) { items.forEach((el) => el.classList.add('is-in')); return; }
-
-    const show = (el) => {
-      el.style.setProperty('--d', el.dataset.revealDelay || 0);
-      el.classList.add('is-in');
-    };
-
-    if (!('IntersectionObserver' in window)) {
-      // without the observer every reveal shows immediately — hidden-forever
-      // content is the one failure this page must never have
-      items.forEach(show);
-      return;
-    }
-
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        show(e.target);
-        io.unobserve(e.target);
-      }
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-
-    /* Anything already on screen at load animates in straight away — the
-       observer's bottom inset would otherwise strand it invisible. */
-    requestAnimationFrame(() => {
-      for (const el of items) {
-        if (el.getBoundingClientRect().top < window.innerHeight) show(el);
-        else io.observe(el);
-      }
-    });
-  }
 
   function initNav() {
     const nav = document.getElementById('nav');
@@ -1702,10 +1547,9 @@
     }, { passive: true });
   }
 
-  /* Each scene stands alone: one throwing must never blank the page —
-     initReveals is what undoes [data-reveal]{opacity:0}. */
-  for (const init of [initNav, initReveals, initField, initHero,
-                      initFloor, initConstellation, initClosing]) {
+  /* A failed canvas never prevents another scene or the document rendering. */
+  for (const init of [initNav, initField, initHero,
+                      initFloor, initClosing]) {
     try { init(); } catch (err) { console.error('[polaris]', err); }
   }
 })();

@@ -41,10 +41,15 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hedvig-letters-serif-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="markets.css">
+<link rel="stylesheet" href="conversion.css">
 <noscript><style>body [data-reveal],body .shead__title[data-reveal="lines"]{opacity:1!important;translate:none!important;clip-path:none!important;animation:none!important}body [data-reveal="lines"] .line{opacity:1!important;translate:none!important}body .chart__frame canvas{display:none}</style></noscript>
 <script src="stars-data.js" defer></script>
 <script src="hero-gl.js" defer></script>
 <script src="app.js" defer></script>
+<script src="mechanism.js" defer></script>
+<script src="markets.js" defer></script>
 </head>
 <body>
 
@@ -77,13 +82,11 @@
     <nav class="nav__links" aria-label="Primary">
       <a class="nav__link" href="/blog/">Blog</a>
 
-      <a class="nav__x" href="https://x.com/polarisfinance_" rel="noopener" aria-label="Polaris on X">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
-      </a>
+      <a class="nav__link" href="https://docs.polaris.finance" rel="noopener">Docs</a>
 
-      <a class="btn btn--ghost nav__cta" href="https://docs.polaris.finance" rel="noopener">
-        Documentation
-        <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a class="btn btn--solid nav__cta" href="#start">
+        Try testnet
+        <span aria-hidden="true">↓</span>
       </a>
     </nav>
   </div>
@@ -92,7 +95,6 @@
 
 <aside class="status" role="note">
   <p><b>Sepolia testnet.</b> Testnet assets have no monetary value and no mainnet claim.</p>
-  <a class="status__link" href="https://app.testnet.polarisfinance.io" rel="noopener">Try Polaris on Sepolia</a>
 </aside>
 
 <main id="main">
@@ -113,23 +115,19 @@
     </h1>
 
     <p class="hero__lead" data-reveal data-reveal-delay="1">
-      Ethereum needs productive ETH demand beyond issuance-funded staking. Polaris makes pETH a yield-bearing reserve asset whose ETH-denominated floor only rises as Polaris is used.
+      An ETH-backed reserve. Decentralized dollars and gold.
+      An open foundation for whatever comes next.
     </p>
 
     <div class="hero__actions" data-reveal data-reveal-delay="2">
-      <a class="btn btn--solid btn--lg" href="https://app.testnet.polarisfinance.io" rel="noopener">
-        Open the testnet app
-        <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a class="btn btn--solid btn--lg" href="#start">
+        Try Polaris on testnet
+        <span aria-hidden="true">↓</span>
       </a>
-      <a class="link" href="https://docs.polaris.finance/testnet/guide" rel="noopener">Follow the testnet walkthrough</a>
+      <a class="link" href="#floor">See how it works <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 
-  <!-- The constellation IS the hero: the reserve at the fixed centre and every
-       pAsset wheeling around it, seen edge-on. It replaced a row of text chips
-       that restated §04 and a sky caption that belonged in the footer. The floor
-       and premium pair those chips carried now lives in §02's defuse ledger,
-       beside the Olympus comparison it exists to answer. -->
 
   <!-- silent cue that the page continues; gone once the visitor moves -->
   <svg class="hero__cue" viewBox="0 0 12 12" aria-hidden="true">
@@ -139,71 +137,17 @@
 </section>
 
 
-<!-- ═══════════════════════════ 01 · WHY POLARIS ═══════════════════════════ -->
-<section class="section section--vectors" id="why">
-  <div class="wrap">
-    <header class="shead">
-      <p class="eyebrow" data-reveal>Why Polaris</p>
-      <h2 class="shead__title" data-reveal="lines" data-reveal-delay="1">
-        <span class="line">Two problems Ethereum</span>
-        <span class="line line--em">cannot ignore.</span>
-      </h2>
-    </header>
-    <ol class="vectors">
-      <li class="vector vector--peth" data-reveal data-reveal-delay="1">
-        <p class="vector__problem"><img class="vector__cue" src="assets/tokens/peth.webp" alt="" width="44" height="44" decoding="async"><span>Roughly a third of all ETH is locked in staking, and issuance is designed to bend down.</span></p>
-        <h3 class="vector__answer">Polaris makes pETH a scalable ETH yield engine outside staking.</h3>
-        <!-- the ratchet, drawn across the column: each burn is a permanent
-             step, proven by the mechanism schematic one section down -->
-        <svg class="vector__glyph" viewBox="0 0 360 40" aria-hidden="true">
-          <path d="M2 37H62V29H122V21H182V13H242V6H358" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
-          <circle cx="62" cy="29" r="2.75"/><circle cx="122" cy="21" r="2.75"/><circle cx="182" cy="13" r="2.75"/><circle cx="242" cy="6" r="2.75"/>
-        </svg>
-        <p class="vector__detail">The Fee Router burns protocol fees at the floor, so Polaris usage itself raises pETH's ETH-denominated backing. <a href="/blog/path-to-the-north-star/">Why Ethereum needs yield beyond staking</a>.</p>
-      </li>
-      <li class="vector vector--usdp" data-reveal data-reveal-delay="2">
-        <p class="vector__problem"><img class="vector__cue" src="assets/tokens/usdp.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>USDC and USDT dominate stablecoin liquidity, and both are liabilities of centralized issuers.</span></p>
-        <h3 class="vector__answer">Polaris lets trustless stablecoins scale from raw ETH.</h3>
-        <!-- one reserve fanning into many assets, drawn across the column:
-             the constellation in miniature, drawn in full two sections down -->
-        <svg class="vector__glyph" viewBox="0 0 360 40" aria-hidden="true">
-          <circle cx="8" cy="20" r="4.5"/>
-          <path d="M13 20C140 20 200 4 350 4M13 20H350M13 20C140 20 200 36 350 36" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <circle cx="353" cy="4" r="2.75"/><circle cx="353" cy="20" r="2.75"/><circle cx="353" cy="36" r="2.75"/>
-        </svg>
-        <p class="vector__detail">Immutable code captures ETH as pETH, and overcollateralized pETH positions issue USDp and GOLDp, counterparty-free. <a href="/blog/why-polaris/">Why trustless pAssets matter</a>.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-
 <!-- ═══════════════════════════ 02 · FLOOR ═══════════════════════════ -->
 <section class="section section--floor" id="floor">
-  <div class="wrap">
+  <div class="wrap" id="why">
     <header class="shead">
-      <p class="eyebrow" data-reveal>Floor price</p>
       <h2 class="shead__title" data-reveal="lines">
         <span class="line">The market breathes.</span>
         <span class="line line--em">The floor ratchets.</span>
       </h2>
-      <p class="shead__deck" data-reveal>Premium is market. Floor is residual.</p>
+      <p class="shead__deck">Meet pETH, Polaris’s ETH-backed reserve. Its market price moves. Protocol fee burns raise the ETH floor beneath it.</p>
     </header>
 
-    <!-- "the floor only rises" is also the backing-price pitch of a generation
-         of rebase protocols. Inheriting that association for free is a choice;
-         this is the page refusing it, in the same ledger form as §04. -->
-    <div class="defuse" data-reveal>
-      <div class="defuse__side">
-        <h3>What people hear</h3>
-        <p>A treasury backing price. Governance can revise it. The floor is a promise.</p>
-      </div>
-      <div class="defuse__side defuse__side--is">
-        <h3>What the contracts do</h3>
-        <p>An immutable two-way bonding curve. The floor is the ETH residual after burns at that curve. Stewards cannot reach the curve, the collateral set, or liquidations.</p>
-      </div>
-    </div>
-    <p class="defuse__line" data-reveal>Polaris does not rebase. The premium can go to zero. The floor is residual ETH.</p>
   </div>
 
   <figure class="chart" id="chart">
@@ -257,76 +201,75 @@
       </noscript>
     </div>
     <figcaption class="chart__cap" data-reveal>
-      The floor is ETH per pETH on the curve. Stewards cannot edit the curve, the collateral set, or liquidations. The premium above it can go to zero. <a href="/blog/bonding-curve/">See how the bonding curve works</a>.
+      Mechanism illustration, not a price forecast. The floor is measured in ETH per pETH, not dollars. The market premium can go to zero, and ETH itself can lose value. <a href="/blog/bonding-curve/">Explore the curve</a>.
     </figcaption>
   </figure>
 
-  <div class="routes-wrap" id="flows">
-    <div class="routes">
-      <div class="routes__body" data-reveal>
-        <div class="routes__text">
-          <h2 class="routes__title">Revenue has<br>nowhere else to go.</h2>
-          <p class="routes__note">
-            Two routes, and no junction between them. Fees collected in pETH are
-            burned at the floor; pAsset minter interest funds yield.
-            <a href="/blog/polaris-flows/">Trace every value flow</a>.
-          </p>
-        </div>
-
-        <!-- Two enforced lanes, drawn as the flows they are, in the same
-             grammar as §01's capture fan. Three fee streams MERGE into the Fee
-             Router and terminate at the floor bar; minter interest SPLITS
-             toward yield. The split is dashed because its weights are the one
-             thing stewards may tune; the merge is solid because policy cannot
-             reroute it. A single junction would imply stewards may route pETH
-             fees toward yield; they cannot — hence the barrier between lanes. -->
-        <div class="lanes">
-          <div class="lane lane--floor">
-            <div class="flow">
-              <ul class="flow__srcs">
-                <li><img src="assets/tokens/peth.webp" alt="" width="16" height="16" loading="lazy" decoding="async">Bonding curve swap fees</li>
-                <li><img src="assets/tokens/fpeth.webp" alt="" width="16" height="16" loading="lazy" decoding="async">Reserve Loan fees</li>
-                <li><img src="assets/tokens/polar.webp" alt="" width="16" height="16" loading="lazy" decoding="async">pETH→POLAR conversions</li>
-              </ul>
-              <!-- 1:1 with the source column (rows of 1.5rem, two 0.75rem gaps
-                   = 6rem = 96 units); the heavy vertical stroke is the floor
-                   the merged fees burn into -->
-              <svg class="flow__lines" viewBox="0 0 120 96" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 12C46 12 62 48 112 48"/>
-                <path d="M0 48H112"/>
-                <path d="M0 84C46 84 62 48 112 48"/>
-                <path class="flow__bar" d="M114 30V66"/>
-              </svg>
-              <p class="flow__via" aria-hidden="true">↓</p>
-              <a class="flow__hub" href="https://docs.polaris.finance/design/fee-router" rel="noopener">
-                <b>The Fee Router burns them at the floor</b>
-                <span>Every unit raises the ETH residual behind pETH.</span>
-              </a>
-            </div>
-          </div>
-
-          <p class="lanes__gap">No junction</p>
-
-          <div class="lane lane--yield">
-            <div class="flow">
-              <p class="flow__src">pAsset minter interest</p>
-              <svg class="flow__lines flow__lines--tunable" viewBox="0 0 120 96" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M8 48C50 48 64 12 120 12"/>
-                <path d="M8 48H120"/>
-                <path d="M8 48C50 48 64 84 120 84"/>
-              </svg>
-              <p class="flow__via" aria-hidden="true">↓</p>
-              <ul class="flow__dests">
-                <li>Stability Pools</li>
-                <li>Liquidity Pools</li>
-                <li><img src="assets/tokens/polar.webp" alt="" width="16" height="16" loading="lazy" decoding="async">vePOLAR</li>
-              </ul>
-            </div>
-            <p class="flow__note">Stewards tune the split weights <a href="https://docs.polaris.finance/architecture/earn-vaults" rel="noopener">inside this lane</a>, within predefined bounds.</p>
-          </div>
-        </div>
+  <div class="wrap mechanism" id="flows">
+    <div class="mechanism__heading">
+      <div>
+        <p class="eyebrow">The return journey</p>
+        <h3 class="mechanism__title">One fee. A stronger foundation.</h3>
+      </div>
+      <div class="mechanism__controls" hidden>
+        <button class="btn btn--solid" id="followFee" type="button">Follow a fee <span aria-hidden="true">→</span></button>
+        <button class="link mechanism__pause" id="pauseFee" type="button" hidden>Pause</button>
       </div>
     </div>
+    <div class="mechanism__stage" aria-hidden="true">
+      <div class="mechanism__orbit"></div>
+      <img class="mechanism__reserve" src="assets/tokens/peth-lg.webp" alt="" width="256" height="256" loading="lazy">
+      <svg class="mechanism__ratchet" viewBox="0 0 800 200" preserveAspectRatio="none">
+        <path class="mechanism__baseline" d="M0 150H800"/>
+        <path class="mechanism__floor" pathLength="1" d="M0 150H240V95H800"/>
+        <circle class="mechanism__spark" cx="240" cy="95" r="5"/>
+      </svg>
+      <p class="mechanism__floor-label">pETH floor <span class="mechanism__rise">strengthened</span></p>
+      <span class="mechanism__traveler"></span>
+      <div class="mechanism__fees">
+        <img src="assets/tokens/peth.webp" alt="" width="28" height="28">
+        <img src="assets/tokens/peth.webp" alt="" width="28" height="28">
+        <img src="assets/tokens/peth.webp" alt="" width="28" height="28">
+      </div>
+      <span class="mechanism__shockwave"></span>
+      <svg class="mechanism__released" viewBox="0 0 24 32" width="36" height="48"><path d="M12 1L2 17l10 6 10-6L12 1ZM2 20l10 11 10-11-10 6L2 20Z" fill="currentColor"/></svg>
+      <img class="mechanism__minted" src="assets/tokens/peth.webp" alt="" width="64" height="64">
+      <div class="mechanism__rewards">
+        <img src="assets/tokens/peth.webp" alt="" width="24" height="24">
+        <img src="assets/tokens/peth.webp" alt="" width="24" height="24">
+        <img src="assets/tokens/peth.webp" alt="" width="24" height="24">
+      </div>
+      <div class="mechanism__stations">
+        <div><img src="assets/tokens/peth.webp" alt="" width="28" height="28"><span>pETH<br>fees</span></div>
+        <div><span class="mechanism__burn" aria-hidden="true">↓</span><span>Burn at<br>the floor</span></div>
+        <div><svg viewBox="0 0 24 32" width="24" height="32" aria-hidden="true"><path d="M12 1L2 17l10 6 10-6L12 1ZM2 20l10 11 10-11-10 6L2 20Z" fill="currentColor"/></svg><span>Released<br>ETH</span></div>
+        <div><img src="assets/tokens/peth.webp" alt="" width="28" height="28"><span>Newly minted<br>pETH</span></div>
+        <div><span class="mechanism__recipients"><img src="assets/tokens/usdp.webp" alt="" width="24" height="24"><img src="assets/tokens/goldp.webp" alt="" width="24" height="24"></span><span>Market<br>rewards</span></div>
+      </div>
+    </div>
+    <ol class="mechanism__steps">
+      <li data-fee-step>
+        <h4><span>01</span> Collect pETH</h4>
+        <p>Bonding curve swaps, Reserve Loans and pETH→POLAR conversions generate fees in pETH.</p>
+      </li>
+      <li data-fee-step>
+        <h4><span>02</span> Burn at the floor</h4>
+        <p>The Fee Router burns collected pETH at the floor. The ETH floor of each remaining pETH rises.</p>
+      </li>
+      <li data-fee-step>
+        <h4><span>03</span> Release ETH</h4>
+        <p>That burn releases the corresponding ETH from the bonding curve reserve.</p>
+      </li>
+      <li data-fee-step>
+        <h4><span>04</span> Buy new pETH</h4>
+        <p>The released ETH immediately buys newly minted pETH, increasing the bonding curve spot price.</p>
+      </li>
+      <li data-fee-step>
+        <h4><span>05</span> Distribute rewards</h4>
+        <p>The new pETH flows to configured markets and recipients. The floor was strengthened first.</p>
+      </li>
+    </ol>
+    <p class="mechanism__status" id="feeStatus" role="status" hidden></p>
   </div>
 </section>
 
@@ -335,79 +278,67 @@
 <section class="section section--reserve" id="reserve">
   <div class="wrap">
     <header class="shead shead--center">
-      <p class="eyebrow" data-reveal>One reserve</p>
       <h2 class="shead__title" data-reveal="lines">
-        <span class="line">One pETH reserve backs</span>
-        <span class="line line--em">every pAsset market.</span>
+        <span class="line">Start with dollars and gold.</span>
+        <span class="line line--em">Imagine what comes next.</span>
       </h2>
-      <p class="shead__deck shead__deck--center" data-reveal>The next pAsset is not ours to choose.</p>
+      <p class="shead__deck shead__deck--center">One ETH-backed asset, pETH, supplies the collateral. Each market opens another possibility.</p>
     </header>
 
-    <div class="constel" id="constel">
-      <!-- endpoints are measured from the real node positions in app.js -->
-      <svg class="constel__lines" aria-hidden="true">
-        <line data-link="usdp"/>
-        <line data-link="goldp"/>
-        <line data-link="polar"/>
-        <line data-link="vpeth"/>
-        <line data-link="fpeth"/>
-        <line data-link="open"/>
-      </svg>
-
-      <div class="constel__core" data-reveal>
-        <span class="constel__halo" aria-hidden="true"></span>
-        <a href="https://docs.polaris.finance/core-assets/peth" rel="noopener">
-          <img class="constel__orb" src="assets/tokens/peth-lg.webp" alt="" width="256" height="256" decoding="async">
-          <b>pETH</b>
-          <em>Shared collateral</em>
+    <div class="markets" id="markets">
+      <div class="markets__map">
+        <a class="markets__reserve" href="https://docs.polaris.finance/core-assets/peth">
+          <span class="markets__orbit" aria-hidden="true"></span>
+          <img src="assets/tokens/peth-lg.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+          <span>pETH</span><small>The shared collateral</small>
         </a>
+        <div class="markets__selector" hidden>
+          <svg class="markets__threads" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V24L100 100M300 24V100M300 24L500 100"/></svg>
+          <div class="markets__choices" role="group" aria-label="Explore a Polaris market">
+            <button class="markets__choice" type="button" aria-controls="market-usdp" aria-pressed="true">
+              <img src="assets/tokens/usdp.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span>USDp</span><small>Dollars</small>
+            </button>
+            <button class="markets__choice" type="button" aria-controls="market-goldp" aria-pressed="false">
+              <img src="assets/tokens/goldp.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span>GOLDp</span><small>Gold</small>
+            </button>
+            <button class="markets__choice" type="button" aria-controls="market-yours" aria-pressed="false">
+              <span class="markets__open" aria-hidden="true">+</span><span>Yours</span><small>What’s next?</small>
+            </button>
+          </div>
+          <p class="markets__hint">Choose a market to explore</p>
+        </div>
       </div>
-
-      <!-- every body is a door to its own spec in the docs -->
-      <ul class="constel__nodes">
-        <li class="node" style="--x:50%;--y:12%"   data-node="usdp"  data-reveal data-reveal-delay="1">
-          <a href="https://docs.polaris.finance/core-assets/usdp" rel="noopener">
-            <img class="node__orb" src="assets/tokens/usdp.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
-            <b>USDp</b><em>The Polaris dollar</em><span class="node__meta">overcollateralized by pETH</span>
-          </a>
-        </li>
-        <li class="node" style="--x:82.9%;--y:31%" data-node="goldp" data-reveal data-reveal-delay="2">
-          <a href="https://docs.polaris.finance/core-assets/goldp" rel="noopener">
-            <img class="node__orb" src="assets/tokens/goldp.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
-            <b>GOLDp</b><em>Polaris digital gold</em><span class="node__meta">overcollateralized by pETH</span>
-          </a>
-        </li>
-        <li class="node" style="--x:82.9%;--y:69%" data-node="polar" data-reveal data-reveal-delay="3">
-          <a href="https://docs.polaris.finance/core-assets/polar" rel="noopener">
-            <img class="node__orb" src="assets/tokens/polar.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
-            <b>POLAR</b><em>Protocol utility</em><span class="node__meta">pETH→POLAR is one-way</span>
-          </a>
-        </li>
-        <li class="node" style="--x:17.1%;--y:69%" data-node="vpeth" data-reveal data-reveal-delay="4">
-          <a href="https://docs.polaris.finance/core-assets/vpeth" rel="noopener">
-            <img class="node__orb" src="assets/tokens/vpeth.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
-            <b>vpETH</b><em>Market-premium component</em><span class="node__meta">can go to zero</span>
-          </a>
-        </li>
-        <li class="node" style="--x:17.1%;--y:31%" data-node="fpeth" data-reveal data-reveal-delay="5">
-          <a href="https://docs.polaris.finance/core-assets/fpeth" rel="noopener">
-            <img class="node__orb" src="assets/tokens/fpeth.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
-            <b>fpETH</b><em>Floor component</em><span class="node__meta">the ETH residual claim</span>
-          </a>
-        </li>
-        <li class="node node--open" style="--x:50%;--y:88%" data-node="open" data-reveal data-reveal-delay="6">
-          <a href="https://docs.polaris.finance/architecture/passet-markets" rel="noopener">
-            <span class="node__slot" aria-hidden="true"></span>
-            <b>Yours</b><em>Issue your own</em><span class="node__meta">permissionless</span>
-          </a>
-        </li>
-      </ul>
+      <div class="markets__reading" aria-live="polite" aria-atomic="true">
+        <article class="markets__panel" id="market-usdp" aria-labelledby="market-usdp-title">
+          <p class="markets__kind">USDp · The Polaris dollar</p>
+          <h3 id="market-usdp-title">Your collateral.<br>Your dollars.</h3>
+          <p>Deposit pETH to mint a digital dollar designed to track USD. Hold it or send it, with backing you can verify onchain.</p>
+          <p class="markets__note">Minting opens a debt position. Interest accrues, and insufficient collateral can lead to liquidation.</p>
+          <div class="markets__links"><a class="continuation-link" href="#start">Mint your first test dollars <span aria-hidden="true">↗</span></a><a href="https://docs.polaris.finance/core-assets/usdp">How USDp works <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="markets__panel" id="market-goldp" aria-labelledby="market-goldp-title">
+          <p class="markets__kind">GOLDp · Polaris digital gold</p>
+          <h3 id="market-goldp-title">Gold exposure.<br>Ethereum foundations.</h3>
+          <p>Mint an asset designed to track the price of gold, using pETH as collateral. GOLDp brings that exposure onchain, ready to transfer and build with.</p>
+          <p class="markets__note">Synthetic gold, not a claim on physical bullion. Minting positions accrue interest and can be liquidated.</p>
+          <div class="markets__links"><a class="continuation-link" href="https://app.testnet.polarisfinance.io">Explore GOLDp on testnet <span aria-hidden="true">↗</span></a><a href="https://docs.polaris.finance/core-assets/goldp">How GOLDp works <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="markets__panel" id="market-yours" aria-labelledby="market-yours-title">
+          <p class="markets__kind">Your market · Open infrastructure</p>
+          <h3 id="market-yours-title">The next pAsset<br>is not ours to choose.</h3>
+          <p>A currency. A commodity. An index. With a reliable price oracle, builders can launch a pAsset market on the same pETH foundation—permissionlessly.</p>
+          <p class="markets__note">Each market has its own oracle and risk parameters. Launching is open; receiving pETH flows is separately stewarded through vePOLAR.</p>
+          <div class="markets__links"><a class="continuation-link" href="https://docs.polaris.finance/architecture/passet-markets">Build a pAsset market <span aria-hidden="true">↗</span></a><a href="/blog/polaris-mints-anything/">Explore the possibilities <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
     </div>
-
-    <p class="section__cap has-continuation" data-reveal>
-      <span>One collateral base. Dollars, gold, and whatever is issued next.</span>
-      <a class="continuation-link" href="/blog/polaris-mints-anything/">See how Polaris mints permissionlessly.</a>
-    </p>
+    <div class="markets__architecture">
+      <div class="markets__primitives">
+        <a href="https://docs.polaris.finance/core-assets/polar"><img src="assets/tokens/polar.webp" alt="" width="48" height="48" loading="lazy"><span><b>POLAR</b>Protocol utility. Lock into vePOLAR to participate in bounded stewardship and protocol flows.</span><span aria-hidden="true">↗</span></a>
+        <a href="https://docs.polaris.finance/core-assets/fpeth"><img src="assets/tokens/fpeth.webp" alt="" width="48" height="48" loading="lazy"><span><b>fpETH</b>The ETH-denominated floor component of pETH, separated from its market premium.</span><span aria-hidden="true">↗</span></a>
+        <a href="https://docs.polaris.finance/core-assets/vpeth"><img src="assets/tokens/vpeth.webp" alt="" width="48" height="48" loading="lazy"><span><b>vpETH</b>The variable market-premium component of pETH. Its value can fall to zero.</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -421,11 +352,12 @@
   <div class="slab">
     <div class="wrap">
       <header class="shead">
-        <p class="eyebrow" data-reveal>Invariants</p>
+        <p class="eyebrow" data-reveal>The rules behind the experience</p>
         <h2 class="shead__title" data-reveal="lines">
           <span class="line">Immutable settlement.</span>
           <span class="line line--em">Bounded policy.</span>
         </h2>
+        <p class="proof__intro">These are the protocol’s documented properties. Follow each one to its specification, then explore the working Sepolia testnet.</p>
       </header>
 
       <!-- each clause links to the docs section that specifies it. Deployment
@@ -442,29 +374,48 @@
         <li data-reveal><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">v</span><p>pAssets are issued directly by protocol rules.</p></a></li>
         <li data-reveal><a href="https://docs.polaris.finance/architecture/passet-minting" rel="noopener"><span class="laws__n">vi</span><p>Every pAsset is fully collateralized at minting.</p></a></li>
       </ol>
+      <div class="proof__context">
+        <p>Stewardship can adjust a limited set of parameters, including oracle feeds and reward flows. It cannot rewrite the bonding curve or upgrade the core contracts. Smart-contract, oracle, market and liquidation risks remain.</p>
+        <div class="proof__links">
+          <a class="link" href="https://docs.polaris.finance/risks/security-properties" rel="noopener">Read the security properties</a>
+          <a class="link" href="https://docs.polaris.finance/risks" rel="noopener">Understand the risks</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 
 <!-- ═══════════════════════════ CLOSING ═══════════════════════════ -->
-<section class="closing">
+<section class="closing closing--testnet" id="start" aria-labelledby="testnet-title">
   <canvas class="closing__canvas" id="closingCanvas" aria-hidden="true"></canvas>
   <div class="wrap closing__inner">
     <!-- the sky has turned; the star is exactly where you left it -->
     <svg class="closing__mark" viewBox="0 0 28 28" data-reveal aria-hidden="true"><use href="#emblem"/></svg>
-    <h2 class="closing__title" data-reveal data-reveal-delay="1">Use the protocol. Inspect the rules.</h2>
-    <div class="closing__actions" data-reveal data-reveal-delay="2">
-      <a class="btn btn--solid btn--lg" href="https://app.testnet.polarisfinance.io" rel="noopener">
-        Open the testnet app
-        <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn btn--ghost btn--lg" href="https://docs.polaris.finance" rel="noopener">
-        Inspect the protocol
-        <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <p class="eyebrow">Your first orbit · Sepolia testnet</p>
+    <h2 class="closing__title" id="testnet-title">Mint your first Polaris dollar on testnet.</h2>
+    <div class="testnet__journey">
+      <div class="testnet__start">
+        <p class="testnet__lead">Take the mechanism into your own hands. Start with test ETH. Finish with a USDp position you can explore.</p>
+        <ol class="testnet__steps">
+          <li><span aria-hidden="true">01</span><div><h3>Get test ETH</h3><p>Connect a wallet on Sepolia. Find faucet access in the dashboard.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>Get pETH</h3><p>Use Swap to exchange test ETH for the reserve asset.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>Mint USDp</h3><p>Deposit pETH as collateral. Review the collateral ratio and interest rate before confirming.</p></div></li>
+        </ol>
+        <div class="closing__actions">
+          <a class="btn btn--solid btn--lg" href="https://app.testnet.polarisfinance.io" rel="noopener">Start on testnet<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M13 3H5.5M13 3v7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="link" href="https://docs.polaris.finance/testnet/guide" rel="noopener">Follow the walkthrough</a>
+        </div>
+        <p class="testnet__notice">You’ll need a wallet with Sepolia enabled. Testnet assets have no monetary value and no mainnet claim.</p>
+      </div>
+      <!-- Documentation screenshot, converted to WebP without content edits:
+           https://docs.polaris.finance/_next/static/media/mint.5165fed6.png -->
+      <figure class="testnet__preview">
+        <a href="assets/testnet-mint.webp" aria-label="View the full-size Polaris Mint interface preview"><img src="assets/testnet-mint.webp" width="1600" height="990" loading="lazy" decoding="async" alt="Polaris Mint interface: select USDp, enter pETH collateral, review the loan-to-value and interest, then mint USDp."></a>
+        <figcaption>The Mint interface · <a href="https://docs.polaris.finance/testnet/mint" rel="noopener">Preview from the docs</a>. Example balances and rates, not live data.</figcaption>
+      </figure>
     </div>
-    <a class="link" href="https://docs.polaris.finance/overview/manifesto" rel="noopener" data-reveal data-reveal-delay="3">Read the manifesto</a>
+    <div class="testnet__follow"><p>Be here for what comes next.</p><a class="link" href="https://t.me/polaris_ann" rel="noopener">Follow launch updates <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
