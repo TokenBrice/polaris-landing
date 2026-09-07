@@ -1,0 +1,146 @@
+/* The same pETH at the centre of the sky becomes the economic mechanism. */
+.section--floor > .wrap > .shead { display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: 20px 48px; }
+.section--floor .shead__deck { font: 300 var(--t-lead)/1.6 var(--sans); max-width: 38ch; color: var(--ink-2); }
+.section--floor .shead__title { max-width: 18ch; }
+.section--floor .chart__frame { border-color: var(--line-2); border-radius: 8px; }
+@media (max-width: 760px) {
+  .section--floor > .wrap > .shead { grid-template-columns: 1fr; }
+}
+.mechanism { padding-top: clamp(48px, 7vw, 96px); }
+.mechanism__heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.mechanism__title { max-width: 17ch; margin-top: 12px; font: 400 clamp(2rem, 3.6vw, 3.5rem)/1.1 var(--serif); text-wrap: balance; }
+.mechanism__controls { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+.mechanism [hidden] { display: none !important; }
+.mechanism__pause { min-height: 44px; cursor: pointer; background: none; border: 0; font: inherit; }
+.mechanism__stage { height: clamp(200px, 24vw, 320px); position: relative; overflow: hidden; margin: 20px 0 0; }
+.mechanism__orbit { position: absolute; width: 80%; height: 65%; left: 10%; top: 12%; border: 1px solid var(--line-2); border-radius: 50%; transform: rotate(-8deg); }
+.mechanism__orbit::after { content: ""; position: absolute; inset: 22%; border: 1px solid var(--line); border-radius: inherit; }
+.mechanism__reserve { position: absolute; width: clamp(96px, 15vw, 188px); height: auto; top: 0; left: 30%; transform: translateX(-50%); filter: brightness(.85); transition: filter .7s; }
+.mechanism__ratchet { position: absolute; inset: 0; width: 100%; height: 73.333%; overflow: visible; }
+.mechanism__ratchet path { fill: none; stroke: var(--star); vector-effect: non-scaling-stroke; }
+.mechanism__baseline { opacity: .18; stroke-width: 1; stroke-dasharray: 3 6; }
+.mechanism__floor { stroke-width: 2; }
+.mechanism__spark { fill: var(--star); }
+.mechanism__floor-label { position: absolute; top: 22%; right: 0; font-size: var(--t-micro); color: var(--ink-2); }
+.mechanism__rise { margin-left: 8px; color: var(--star); }
+.mechanism__traveler { position: absolute; left: 10%; top: 55%; width: 10px; height: 10px; border-radius: 50%; background: var(--star); transform: translate(-50%, -50%); transition: left 1s var(--ease), top 1s var(--ease); visibility: hidden; }
+.mechanism.is-ready .mechanism__traveler { visibility: visible; }
+.mechanism.is-ready:not(.has-burned) .mechanism__floor,
+.mechanism.is-ready:not(.has-burned) .mechanism__spark,
+.mechanism.is-ready:not(.has-burned) .mechanism__rise { opacity: 0; }
+.mechanism.has-burned .mechanism__reserve { filter: brightness(1.15); }
+.mechanism[data-step="1"] .mechanism__traveler { left: 30%; top: 34.833%; }
+.mechanism[data-step="2"] .mechanism__traveler { left: 50%; top: 34.833%; }
+.mechanism[data-step="3"] .mechanism__traveler { left: 70%; top: 34.833%; background: var(--peth); }
+.mechanism[data-step="4"] .mechanism__traveler { left: 90%; top: 34.833%; background: var(--peth); }
+.mechanism__stations { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; font-size: var(--t-micro); line-height: 1.4; color: var(--ink-2); }
+.mechanism__stations > div { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 2px; background: var(--abyss); }
+.mechanism__stations > div > :first-child { height: 32px; object-fit: contain; }
+.mechanism__burn { font: 400 28px/32px var(--serif); }
+.mechanism__recipients { display: flex; align-items: center; }
+.mechanism__recipients img + img { margin-left: -7px; }
+.mechanism[data-step="0"] .mechanism__stations > :nth-child(1),
+.mechanism[data-step="1"] .mechanism__stations > :nth-child(2),
+.mechanism[data-step="2"] .mechanism__stations > :nth-child(3),
+.mechanism[data-step="3"] .mechanism__stations > :nth-child(4),
+.mechanism[data-step="4"] .mechanism__stations > :nth-child(5) { color: var(--star-bright); box-shadow: inset 0 -2px var(--star); }
+.mechanism__steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.mechanism__steps li { border-top: 1px solid var(--line-2); padding-top: 16px; }
+.mechanism__steps h4 { font: 400 var(--t-body)/1.5 var(--sans); margin: 0 0 12px; color: var(--star); }
+.mechanism__steps h4 span { display: block; color: var(--ink-3); font-size: var(--t-micro); margin-bottom: 8px; }
+.mechanism__steps p { color: var(--ink-2); font-size: var(--t-micro); line-height: 1.65; }
+.mechanism.is-ready .mechanism__steps h4 { margin: 0; }
+.mechanism.is-ready .mechanism__steps button { background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 44px; width: 100%; }
+.mechanism__steps li.is-active { border-color: var(--star); }
+.mechanism__steps li.is-active h4 span { color: var(--star); }
+.mechanism__status { max-width: 62ch; min-height: 5em; padding-top: 24px; color: var(--star); font-size: var(--t-lead); font-weight: 300; }
+/* Five finite reveals, all driven by the existing step selection. */
+.mechanism__fees, .mechanism__rewards { position: absolute; inset: 0; pointer-events: none; }
+.mechanism__fees img, .mechanism__rewards img { position: absolute; opacity: 0; }
+.mechanism__fees img { left: 10%; top: 55%; --from-x: -70px; --from-y: -70px; }
+.mechanism__fees img:nth-child(2) { --from-x: 0px; --from-y: -110px; animation-delay: .45s !important; }
+.mechanism__fees img:nth-child(3) { --from-x: 70px; --from-y: -45px; animation-delay: .9s !important; }
+.mechanism__shockwave { position: absolute; left: 30%; top: 34.833%; width: clamp(96px, 15vw, 188px); aspect-ratio: 1; border: 1px solid var(--peth); border-radius: 50%; opacity: 0; pointer-events: none; }
+.mechanism__released, .mechanism__minted { position: absolute; left: 50%; top: 34.833%; opacity: 0; color: var(--star); }
+.mechanism__minted { left: 70%; width: clamp(40px, 6vw, 64px); height: auto; }
+.mechanism__rewards img { left: 90%; top: 34.833%; --to-x: -44px; --to-y: -54px; }
+.mechanism__rewards img:nth-child(2) { --to-x: 0px; --to-y: -86px; animation-delay: .25s !important; }
+.mechanism__rewards img:nth-child(3) { --to-x: 44px; --to-y: -54px; animation-delay: .5s !important; }
+.mechanism.has-started[data-step="0"] .mechanism__fees img { animation: fee-gather 2.8s var(--ease) both; }
+.mechanism.has-started[data-step="1"] .mechanism__reserve { animation: fee-burn 3s var(--ease) both; }
+.mechanism.has-started[data-step="1"] .mechanism__shockwave { animation: fee-wave 2.6s .5s ease-out both; }
+.mechanism.has-started[data-step="1"] .mechanism__floor { animation: fee-floor 2.6s .5s var(--ease) both; }
+.mechanism.has-started[data-step="2"] .mechanism__released { animation: fee-release 3.8s var(--ease) both; }
+.mechanism.has-started[data-step="3"] .mechanism__minted { animation: fee-mint 3.8s var(--ease) both; }
+.mechanism.has-started[data-step="4"] .mechanism__rewards img { animation: fee-reward 3.5s var(--ease) both; }
+.mechanism.has-started[data-step="4"] .mechanism__stations > :last-child > :first-child { animation: fee-recipients 3.8s ease-out both; }
+.mechanism__steps li { position: relative; }
+.mechanism.is-playing .mechanism__steps li.is-active::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 2px; background: var(--star); transform-origin: left; animation: fee-progress 4.2s linear both; }
+.mechanism.is-paused .mechanism__stage *, .mechanism.is-paused .mechanism__steps li::before { animation-play-state: paused !important; }
+@keyframes fee-gather {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--from-x)), calc(-50% + var(--from-y))) scale(.55); }
+  20% { opacity: 1; }
+  75% { opacity: 1; transform: translate(-50%, -50%) scale(.8); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.15); }
+}
+@keyframes fee-burn {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  28% { transform: translateX(-50%) scale(.9); filter: brightness(1.45); }
+  65% { transform: translateX(-50%) scale(1.04); filter: brightness(1.2); }
+}
+@keyframes fee-wave {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  20% { opacity: .7; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
+}
+@keyframes fee-floor {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes fee-release {
+  0% { opacity: 0; transform: translate(-50%, 10%) scale(.4); }
+  30%, 65% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -150%) scale(.7); }
+}
+@keyframes fee-mint {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.15) rotate(-35deg); }
+  35%, 70% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.25); }
+}
+@keyframes fee-reward {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  30%, 60% { opacity: 1; transform: translate(calc(-50% + var(--to-x)), calc(-50% + var(--to-y))) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, 55px) scale(.3); }
+}
+@keyframes fee-recipients {
+  0%, 55%, 100% { filter: brightness(1); transform: scale(1); }
+  80% { filter: brightness(1.5); transform: scale(1.15); }
+}
+@keyframes fee-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 700px) {
+  .mechanism__heading { align-items: start; flex-direction: column; }
+  .mechanism__stage { margin-top: 32px; }
+  .mechanism__steps { grid-template-columns: 1fr; gap: 0; }
+  .mechanism__steps li { padding: 8px 0; }
+  .mechanism__steps h4 span { display: inline-block; margin: 0 16px 0 0; }
+  .mechanism__steps p { margin: 8px 0 12px; }
+  .mechanism.is-ready .mechanism__steps { grid-template-columns: repeat(5, 1fr); }
+  .mechanism.is-ready .mechanism__steps li { border-top: 0; padding: 0; }
+  .mechanism.is-ready .mechanism__steps button { font-size: 0; text-align: center; }
+  .mechanism.is-ready .mechanism__steps button span { margin: 0; font-size: var(--t-micro); }
+  .mechanism__stage { height: 240px; }
+  .mechanism__rewards img { --to-x: -12px; }
+  .mechanism__rewards img:nth-child(3) { --to-x: 12px; }
+  .mechanism__rise { display: block; margin: 0; }
+  .mechanism__status { min-height: 7em; padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mechanism__traveler, .mechanism__reserve { transition: none; }
+  .mechanism .mechanism__stage *, .mechanism .mechanism__steps li::before { animation: none !important; }
+}
+@media (forced-colors: active) {
+  .mechanism__steps li.is-active { border-top: 3px solid Highlight; }
+  .mechanism__ratchet path { stroke: CanvasText; }
+  .mechanism__spark { fill: CanvasText; }
+  .mechanism__traveler { background: Highlight; }
+}
