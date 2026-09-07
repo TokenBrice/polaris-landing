@@ -1,7 +1,7 @@
 # Polaris — landing page
 
 A landing site for [Polaris](https://docs.polaris.finance). No build step, no
-runtime dependencies: static HTML, CSS and one JS file. The blog is
+runtime dependencies: static HTML, CSS and browser-native JavaScript. The blog is
 pre-rendered from markdown by a small script whose output is committed, so the
 deployed directory stays plain static files.
 
@@ -13,7 +13,10 @@ Polaris is currently on the Sepolia public testnet. Try the protocol at
 index.html      markup + inlined emblem sprite
 styles.css      design tokens and layout
 blog.css        blog index + article typography (loads after styles.css)
-app.js          canvas scenes, reveals, nav
+app.js          canvas scenes and nav
+mechanism.js / mechanism.css  finite, replayable fee journey
+markets.js / markets.css      progressively enhanced market explorer
+conversion.css               documented properties and testnet walkthrough
 hero-gl.js      WebGL2 sky renderer (analytic star-trail arcs + bloom)
 stars-data.js   real circumpolar star catalogue + sidereal time (HYG v4.4)
 content/blog/   blog posts, markdown + frontmatter (the source of truth)
@@ -80,6 +83,13 @@ python3 -m http.server 4321
 ```
 
 Then open <http://localhost:4321>.
+
+Interaction checks (no additional dependencies):
+
+```sh
+node scripts/check-mechanism.mjs
+node scripts/check-markets.mjs
+```
 
 ## Deploy
 
@@ -155,19 +165,17 @@ Numbers on the floor chart are deliberately absent. Polaris is on a public
 testnet, so any figure would be invented; the chart is a diagram of the ratchet
 mechanism and is labelled *Illustrative*.
 
-Section 01 carries two halves of one argument. The chart shows the floor
-ratcheting upward, one step per burn. The cream slab below it — the page's only
-solid and its only stillness — is that same floor in cross-section: one
-sedimentary band per burn, oldest at the bottom, each band's thickness
-proportional to that burn's step. Both read from a single deterministic series
-(`FLOOR` in `app.js`), so the sediment is provably the same evidence rather than
-a decorative stripe pattern. The slab's reveal is deliberately *not* coupled to
-the chart's scroll scrub: a one-shot fired at scrub-completion would be skipped
-by fling scrolls, hash jumps and bfcache restores, and would never fire at all
-under reduced motion.
+The floor chart introduces the mechanism, followed by a five-step fee journey
+at `#flows`: collect pETH, burn at the floor, release ETH, buy new pETH, and
+distribute rewards. Playback is finite and user-triggered, with pause, replay,
+and direct step selection. Reduced motion uses manual steps.
 
-`#flows` remains an anchor on the slab even though the nav no longer links to
-it — deep links in docs and chat outlive nav labels.
+The reserve explorer presents USDp, GOLDp, and permissionless market creation;
+POLAR, fpETH, and vpETH are always visible beneath it. With no JavaScript, all
+market and fee explanations remain readable. Reading copy is never gated by
+scroll position. The cream surface holds documented protocol properties, and
+`#start` provides the guided testnet path. Its Mint screenshot comes from the
+canonical docs and is labeled as an example, not live balances or rates.
 
 ## Accessibility
 
