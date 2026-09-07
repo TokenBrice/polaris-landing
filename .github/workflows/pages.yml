@@ -36,7 +36,7 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           mkdir _site
-          cp index.html styles.css blog.css app.js hero-gl.js stars-data.js robots.txt sitemap.xml _site/
+          cp index.html styles.css mechanism.css markets.css conversion.css blog.css app.js mechanism.js markets.js hero-gl.js stars-data.js robots.txt sitemap.xml _site/
           cp -R blog _site/
           rsync -a --exclude '/brand/' assets/ _site/assets/
           touch _site/.nojekyll
